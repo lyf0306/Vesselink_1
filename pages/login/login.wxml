@@ -1,0 +1,7 @@
+<!--pages/login/login.wxml-->
+    
+<view class = "login-button">
+    <image src="../../static/login/logo.png" style="height:150px;width:150px;margin: 50px"></image>
+    <t-button class = "login" theme="primary" icon="app" shape="round" bindtap="patientLogin">患者登陆</t-button>
+    <t-button class = "login" theme="primary" icon="app" shape="round">医生登陆</t-button>
+</view>

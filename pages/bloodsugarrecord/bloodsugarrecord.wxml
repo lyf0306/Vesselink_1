@@ -1,0 +1,83 @@
+<!--pages/bloodsugarrecord/bloodsugarrecord.wxml-->
+<t-input
+  label="最高血糖"
+  placeholder="0.0"
+  suffix="mmol/L"
+  type = "number"
+  align="right"
+  bindchange="onPriceInput1"
+  tips="{{priceError1 ? '请输入正确的血糖指标' : ''}}"
+  t-class-tips="tips"
+/>
+<t-input
+  label="最低血糖"
+  placeholder="0.0"
+  suffix="mmol/L"
+  align="right"
+  bindchange="onPriceInput2"
+  tips="{{priceError2 ? '请输入正确的血糖指标' : ''}}"
+  t-class-tips="tips"
+/>
+<t-input
+  label="血糖（扫）"
+  placeholder="0.0"
+  suffix="mmol/L"
+  align="right"
+  bindchange="onPriceInput3"
+  tips="{{priceError3 ? '请输入正确的血糖指标' : ''}}"
+  t-class-tips="tips"
+/>
+<t-input
+  label="血糖（指血）"
+  placeholder="0.0"
+  suffix="mmol/L"
+  align="right"
+  bindchange="onPriceInput4"
+  tips="{{priceError4 ? '请输入正确的血糖指标' : ''}}"
+  t-class-tips="tips"
+/>
+
+<t-cell class="block" title="类型" arrow hover note="{{typeText}}" bind:click="onTypePicker" />
+
+<t-picker
+  visible="{{typeVisible}}"
+  value="{{typeValue}}"
+  data-key="type"
+  title="选择类型"
+  cancelBtn="取消"
+  confirmBtn="确认"
+  bindchange="onPickerChange"
+  bindpick="onColumnChange1"
+  bindcancel="onPickerCancel"
+>
+  <t-picker-item options="{{types}}"></t-picker-item>
+</t-picker>
+
+
+<t-cell
+  title="记录时间"
+  hover
+  note="{{minuteText}}"
+  arrow
+  data-mode="minute"
+  bindtap="showPicker"
+  t-class="pannel-item"
+/>
+<!-- 时分 -->
+<t-date-time-picker
+  title="选择时间"
+  visible="{{minuteVisible}}"
+  mode="{{['null', 'minute']}}"
+  value="{{minute}}"
+  format="HH:mm"
+  bindchange="onConfirm"
+  bindpick="onColumnChange"
+  bindcancel="hidePicker"
+/>
+
+<view class = "button">
+    <t-button theme="primary" size="large" bindtap="submit">提交信息</t-button>
+</view>
+
+
+

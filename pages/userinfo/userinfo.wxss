@@ -1,0 +1,84 @@
+/* pages/userinfo/userinfo.wxss */
+/* padding-x1 radius shadow-warp bg-white margin-top */
+.row {
+    margin: 20rpx 0;
+  }
+
+.user-card{
+    height: 300rpx;
+    background-color: rgb(145, 71, 71);
+    display: flex;
+    flex-direction: column;
+    padding: 20rpx;
+    border-bottom-left-radius: 20%;
+    border-bottom-right-radius: 20%;
+    border-top-left-radius: 2%;
+    border-top-right-radius: 2%;
+    justify-content: center; 
+    align-items: center;
+}
+.user-name {
+    font-size: 12px;
+    color: antiquewhite;
+    font-family: "宋体";
+}
+
+.function-list {
+    margin: 30rpx;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    height: 160rpx;
+    flex-direction: row;
+    justify-content: center; 
+    align-items: center;
+    border-radius: 3%;
+    border-style: solid;
+    border-width: 2rpx;
+    border-color: rgb(224, 224, 224);
+}
+.display-list {
+    margin: 30rpx;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    border-style: solid;
+    border-width: 3rpx;
+    border-color: rgb(224, 224, 224);
+    flex-direction: column;
+}
+.function {
+    margin: 40rpx;
+    display: flex;
+    flex-direction: column;
+}
+.function-name {
+    font-size: 23rpx;
+    color: rgb(27, 26, 25);
+    font-family: "宋体";
+    align-items: center;
+    justify-content: center; 
+    display: flex;
+}
+.function-image {
+    height: 90rpx;
+    width: 90rpx;
+    border-radius: 30rpx;
+    align-items: center;
+    justify-content: center; 
+    display: flex;
+}
+.log-out {
+    margin: 25rpx;
+    display: flex;
+    size: small;
+    align-items: center; /**子view垂直居中*/
+    /* vertical-align: center; *垂直居中 */
+    flex-direction: row; /*子view排列方式row--水平 column--垂直*/
+    justify-content: center; /* 内容居中 */
+}
+
+.log-out-button {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center; 
+}

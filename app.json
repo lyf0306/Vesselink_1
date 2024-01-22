@@ -1,0 +1,54 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/foodrecord/foodrecord",
+        "pages/login/login",
+        "pages/userinfo/userinfo",
+        "pages/bloodsugar/bloodsugar",
+        
+        "pages/sportrecord/sportrecord",
+        "pages/infoedit/infoedit",
+        "pages/report/report",
+        "pages/foodrecordresult/foodrecordresult",
+        "pages/bloodsugarrecord/bloodsugarrecord"
+    ],
+    "tabBar": {
+        "color": "#666666",
+        "selectedColor": "#FF5F15",
+        "backgroundColor": "#ffffff",
+        "borderStyle": "black",
+        "list": [
+            {
+                "selectedIconPath": "static/tabbar/selectedbloodsugar.png",
+                "iconPath": "static/tabbar/bloodsugar.png",
+                "pagePath": "pages/bloodsugar/bloodsugar",
+                "text": "血糖"
+            },
+            {
+                "selectedIconPath": "static/tabbar/selectedfoodrecord.png",
+                "iconPath": "static/tabbar/foodrecord.png",
+                "pagePath": "pages/foodrecord/foodrecord",
+                "text": "食物"
+            },
+            {
+                "selectedIconPath": "static/tabbar/selectedsportrecord.png",
+                "iconPath": "static/tabbar/sportrecord.png",
+                "pagePath": "pages/sportrecord/sportrecord",
+                "text": "运动"
+            },
+            {
+                "selectedIconPath": "static/tabbar/selecteduserinfo.png",
+                "iconPath": "static/tabbar/userinfo.png",
+                "pagePath": "pages/userinfo/userinfo",
+                "text": "我的"
+            }
+        ]
+    },
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#fff",
+        "navigationBarTitleText": "Weixin",
+        "navigationBarTextStyle": "black"
+    },
+    "sitemapLocation": "sitemap.json"
+}

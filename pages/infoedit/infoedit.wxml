@@ -1,0 +1,19 @@
+<text>pages/infoedit/infoedit.wxml</text>
+
+<!-- pages/infoedit/infoedit.wxml
+
+<t-cell class="block" title="类型" arrow hover note="{{typeText}}" bind:click="onTypePicker" />
+
+<t-picker
+  visible="{{typeVisible}}"
+  value="{{typeValue}}"
+  data-key="type"
+  title="选择类型"
+  cancelBtn="取消"
+  confirmBtn="确认"
+  bindchange="onPickerChange"
+  bindpick="onColumnChange1"
+  bindcancel="onPickerCancel"
+>
+  <t-picker-item options="{{types}}"></t-picker-item>
+</t-picker> -->

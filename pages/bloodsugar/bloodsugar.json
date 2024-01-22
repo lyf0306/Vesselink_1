@@ -1,0 +1,9 @@
+{
+    "component": true,
+    "usingComponents": {
+        "mpProgress": "mp-progress/component/mp-progress",
+        "t-button": "tdesign-miniprogram/button/button",
+        "t-icon": "tdesign-miniprogram/icon/icon",
+        "ec-canvas": "../../ec-canvas/ec-canvas"
+    }
+}

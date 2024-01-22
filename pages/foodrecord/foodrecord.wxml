@@ -1,0 +1,84 @@
+<view class="wrapper">
+    <view class="upload">
+        <view class = "upload1">
+            俯视图拍摄：
+            <view class = "interface">
+                <t-upload
+                    mediaType="{{['video','image']}}"
+                    max="{{1}}"
+                    files="{{fileList}}"
+                    bind:add="upload"
+                    bind:remove="handleRemove"
+                >
+                </t-upload>  
+            </view>         
+        </view>
+        <view class="stepper-example">
+            选择食物种类数：
+            <view class="stepper">
+                <t-stepper value="{{foodval}}" defaultValue="3" theme="filled" size="large" bind:change="handleChange" />
+            </view>
+        </view>
+        <view class="button" hidden = "{{predHid}}">
+            <t-button theme="primary" size="large" bind:tap="result">食物识别与质量估计</t-button>
+        </view>
+        <view class = "show" hidden="{{showHid}}">
+            <t-cell class="mb-16" title="选择食物1" arrow hover note="{{oneText}}" bind:click="onOnePicker" />
+            <t-picker
+                visible="{{oneVisible}}"
+                value="{{oneValue}}"
+                data-key="one"
+                title="选择食物1"
+                cancelBtn="取消"
+                confirmBtn="确认"
+                bindchange="onPickerChange"
+                bindpick="onColumnChange"
+                bindcancel="onPickerCancel"
+            >
+            <t-picker-item options="{{ones}}" />
+            </t-picker>
+            <t-cell class="mb-16" title="选择食物2" arrow hover note="{{twoText}}" bind:click="onTwoPicker" />
+            <t-picker
+                visible="{{twoVisible}}"
+                value="{{twoValue}}"
+                data-key="two"
+                title="选择食物2"
+                cancelBtn="取消"
+                confirmBtn="确认"
+                bindchange="onPickerChange"
+                bindpick="onColumnChange"
+                bindcancel="onPickerCancel"
+            >
+            <t-picker-item options="{{twos}}" />
+            </t-picker>
+            <t-cell class="mb-16" title="选择食物3" arrow hover note="{{threeText}}" bind:click="onThreePicker" />
+            <t-picker
+                visible="{{threeVisible}}"
+                value="{{threeValue}}"
+                data-key="three"
+                title="选择食物3"
+                cancelBtn="取消"
+                confirmBtn="确认"
+                bindchange="onPickerChange"
+                bindpick="onColumnChange"
+                bindcancel="onPickerCancel"
+            >
+            <t-picker-item options="{{threes}}" />
+            </t-picker>
+            <view class = "f1" hidden="{{f1Hid}}">
+                <t-input label="食物1" value = "{{f1val}}" placeholder="请输入名称" align="right" />
+             </view>
+             <view class = "f2" hidden="{{f2Hid}}">
+                <t-input label="食物2" value = "{{f2val}}" placeholder="请输入名称" align="right" />
+             </view>
+             <view class = "f3" hidden="{{f3Hid}}">
+                <t-input label="食物3" value = "{{f3val}}" placeholder="请输入名称" align="right" />
+             </view>
+            <view class="button">
+            <t-button theme="primary" size="large" bind:tap="submitres">提交</t-button>
+            </view>
+
+         </view>
+
+    </view>
+</view>

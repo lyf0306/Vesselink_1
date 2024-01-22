@@ -1,0 +1,13 @@
+{
+    "usingComponents": {
+        "t-avatar": "tdesign-miniprogram/avatar/avatar",
+        "t-avatar-group": "tdesign-miniprogram/avatar-group/avatar-group",
+        "t-grid": "tdesign-miniprogram/grid/grid",
+        "t-grid-item": "tdesign-miniprogram/grid-item/grid-item",
+        "t-switch": "tdesign-miniprogram/switch/switch",
+        "t-cell": "tdesign-miniprogram/cell/cell",
+        "t-badge": "tdesign-miniprogram/badge/badge",
+        "t-icon": "tdesign-miniprogram/icon/icon",
+        "t-button": "tdesign-miniprogram/button/button"
+      }
+}

@@ -1,0 +1,24 @@
+/* pages/bloodsugarrecord/bloodsugarrecord.wxss */
+
+
+.tips {
+    text-align: right !important;
+}
+
+.pannel-item {
+    margin: 32rpx 0;
+}
+
+
+.block {
+    display: block;
+    margin-bottom: 32rpx;
+}
+
+.button {
+    margin: 20px;
+    flex-direction: row; /*子view排列方式row--水平 column--垂直*/
+    justify-content: center; /* 内容居中 */
+    display: flex;
+    align-items: center; /**子view垂直居中*/
+}

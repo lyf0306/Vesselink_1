@@ -1,0 +1,32 @@
+/* pages/foodrecord/foodrecord.wxss */
+page {
+    background-color: rgb(255, 255, 255);
+}
+.upload {
+    display: flex;
+    margin-top: 40rpx;
+    margin-bottom: 40rpx;
+    margin-left: 15rpx;
+    min-height:100%;
+    flex-direction: column;
+}
+.interface {
+    margin-left: 250rpx;
+    margin-top: 40rpx;
+    margin-bottom: 40rpx;
+    width: 1000rpx;
+}
+.button {
+    margin: 50rpx;
+    margin-left: 200rpx;
+}
+
+.stepper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.mb-16 {
+    margin-bottom: 32rpx;
+}

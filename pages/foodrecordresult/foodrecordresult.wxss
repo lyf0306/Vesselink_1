@@ -1,0 +1,12 @@
+.total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.text {
+    margin: 40rpx;
+    font-size: 40rpx;
+}
+.button {
+    margin: 40rpx;
+}

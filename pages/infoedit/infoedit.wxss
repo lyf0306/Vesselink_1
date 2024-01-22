@@ -1,0 +1,6 @@
+/* pages/infoedit/infoedit.wxss */
+
+.block {
+    display: block;
+    margin-bottom: 32rpx;
+}
