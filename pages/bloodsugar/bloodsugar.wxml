@@ -8,13 +8,26 @@
         <view class = "value">{{avg_sugar}}</view>
         <view class = "unit">mmol/L</view>
     </view>
-    <view class = "add-record"><t-button theme="primary" size="large" icon="add" shape="circle" bind:tap="recordSugar"></t-button></view>
-    
+    <view class = "add-record">
+    <!-- <t-button theme="primary" size="large" icon="add" shape="circle" bind:tap="handleAdd"  >
+    </t-button> -->
+    <uploadWay ></uploadWay>
+    </view>
+
+
+
     <view class = "bottom-circle">
         <view class = "bottom-circle-text">目标：3.9-7.8mmol/L</view>
     </view>
     <!-- <t-icon class = "add-record" name="add-circle" size="100rpx" color = "#56b37f" bind:click="recordSugar" /> -->
+
 </view>
-<view class="line-display">
-  <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+<t-calendar visible="{{calendar.visible}}" first-day-of-week='1'  bind:confirm="handleConfirm" bind:close="onClose" />
+<t-cell arrow title="选择日期" bind:tap="handleCalendar" note="{{calendar.note}}" />
+
+<view class="line-display" >
+  <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}" ></ec-canvas>
 </view>
+
+<!-- min-date="{{calendarDate.minDate}}" max-date="{{calendarDate.maxDate}}" default-value="{{calendarDate.maxDate}}" -->
+

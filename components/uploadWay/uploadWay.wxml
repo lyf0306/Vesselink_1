@@ -1,0 +1,26 @@
+<!--components/uploadWay/uploadWay.wxml-->
+<!-- <t-button
+  t-class="wrapper"
+  theme="primary"
+  size="large"
+  variant="outline"
+  data-key="showMultiBtn"
+  bind:tap="showDialog"
+  block
+>
+  多按钮
+</t-button> -->
+<t-button theme="primary" size="large" icon="add" shape="circle"   data-key="showMultiBtn"
+  bind:tap="showDialog"  >
+    </t-button>
+<t-dialog
+  visible="{{showMultiBtn}}"
+  title="选择上传方式"
+  button-layout="vertical"
+  actions="{{ multiBtnList }}"
+  bind:action="handleButtonClick"
+  close-btn="true"
+  close-on-overlay-click="true"
+>
+
+</t-dialog>

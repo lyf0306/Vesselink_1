@@ -4,6 +4,9 @@
         "mpProgress": "mp-progress/component/mp-progress",
         "t-button": "tdesign-miniprogram/button/button",
         "t-icon": "tdesign-miniprogram/icon/icon",
-        "ec-canvas": "../../ec-canvas/ec-canvas"
+        "ec-canvas": "../../ec-canvas/ec-canvas",
+        "t-calendar": "tdesign-miniprogram/calendar/calendar",
+        "t-cell": "tdesign-miniprogram/cell/cell",
+        "uploadWay": "/components/uploadWay/uploadWay"
     }
 }

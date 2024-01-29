@@ -34,7 +34,7 @@ App({
     userInfo: null,
     protocol: "http",
     ip: "47.116.193.81",
-    port: "8765",
+    port: "52963",
     domainName: null
 
   },
