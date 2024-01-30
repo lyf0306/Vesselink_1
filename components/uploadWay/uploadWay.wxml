@@ -10,9 +10,8 @@
 >
   多按钮
 </t-button> -->
-<t-button theme="primary" size="large" icon="add" shape="circle"   data-key="showMultiBtn"
-  bind:tap="showDialog"  >
-    </t-button>
+<!-- <t-button theme="primary" size="large" icon="add" shape="circle"   bind:tap="showDialog"  >
+    </t-button> -->
 <t-dialog
   visible="{{showMultiBtn}}"
   title="选择上传方式"
@@ -21,6 +20,7 @@
   bind:action="handleButtonClick"
   close-btn="true"
   close-on-overlay-click="true"
+
 >
 
 </t-dialog>

@@ -1,0 +1,18 @@
+<!--pages/bloodsugarhome/bloodsugarhome.wxml-->
+
+<view class="surrounding-box">
+    <view class="line-display">
+        <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+    </view>
+    <view class="data-statistics">
+        <view>
+            今日平均血糖：8 mmol/L
+        </view>
+        <view>
+            TIR：30%
+        </view>
+    </view>
+    <button class="goDetail" bind:tap="goDetail">
+    查看详情
+    </button>
+</view>

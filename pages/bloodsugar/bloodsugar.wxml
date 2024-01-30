@@ -1,33 +1,45 @@
 <!--pages/bloodsugar/bloodsugar.wxml-->
-<view class = "number-display">
-    <view class = "top-circle">
-        <view class = "top-circle-text">{{curTime}}</view>
-    </view>
-    <mpProgress class = "circle" config="{{config}}" percentage="{{percentage}}"></mpProgress>
-    <view class = "text">
-        <view class = "value">{{avg_sugar}}</view>
-        <view class = "unit">mmol/L</view>
-    </view>
-    <view class = "add-record">
-    <!-- <t-button theme="primary" size="large" icon="add" shape="circle" bind:tap="handleAdd"  >
-    </t-button> -->
-    <uploadWay ></uploadWay>
-    </view>
+<wxs src="bloodsugar.wxs" module="tools" />
 
-
-
-    <view class = "bottom-circle">
-        <view class = "bottom-circle-text">目标：3.9-7.8mmol/L</view>
-    </view>
-    <!-- <t-icon class = "add-record" name="add-circle" size="100rpx" color = "#56b37f" bind:click="recordSugar" /> -->
-
-</view>
-<t-calendar visible="{{calendar.visible}}" first-day-of-week='1'  bind:confirm="handleConfirm" bind:close="onClose" />
-<t-cell arrow title="选择日期" bind:tap="handleCalendar" note="{{calendar.note}}" />
+<t-tabs  defaultValue="6" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs" sticky='true'>
+  <t-tab-panel wx:for="{{dateList}}" wx:key="index" class="date-item" label="{{dateList[index].date}}" value="{{index}}" />
+</t-tabs>
 
 <view class="line-display" >
   <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}" ></ec-canvas>
 </view>
 
-<!-- min-date="{{calendarDate.minDate}}" max-date="{{calendarDate.maxDate}}" default-value="{{calendarDate.maxDate}}" -->
 
+<t-fab icon="add" bind:click="handleClick" aria-label="增加"></t-fab>
+
+<!-- <t-drawer
+  visible="{{drawer.visible}}"
+  placement="{{drawer.placement}}"
+  items="{{drawer.sidebar}}"
+  bind:overlay-click="overlayClick"
+  bind:item-click="itemClick"
+  close-on-overlay-click="true"
+
+></t-drawer> -->
+
+<uploadWay showMultiBtn="{{showUploadWay}}"></uploadWay>
+
+<t-popup visible="{{popup.visible}}" placement="bottom" bind:visible-change="onVisibleChange">
+    <t-cell title="记录血糖"  bind:tap="bloodSugarClick" image="/static/fab/bloodSugar-middle.png" hover arrow />
+    <t-cell title="记录饮食"  image="/static/fab/food-middle.png" hover arrow />
+    <t-cell title="记录运动"  image="/static/fab/sport-middle.png" hover arrow />
+</t-popup>
+<!-- {{drawer.visible}} -->
+
+<view wx:for="{{showdata}}" wx:key="index" class="bloodSugarItem">
+<view class="bloodSugarTime">
+{{tools.transToHourMinute(item.value[0])}}
+</view >
+<view class="bloodSugarProgress">
+<!-- 注意percentage取值范围0-100 -->
+<t-progress   percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}"  color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
+</view>
+</view>
+<!-- '#c6ffdd', '#fbd786', '#f7797d' -->
+<!-- {{tools.getDynamicColor(0.3)}} -->
+<!-- ariaLabel="{{ item.value[1] + 'mmol/L' }}" -->

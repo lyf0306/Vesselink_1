@@ -3,15 +3,15 @@
         "pages/login/login",
         "pages/index/index",
         "pages/foodrecord/foodrecord",
-        
         "pages/userinfo/userinfo",
         "pages/bloodsugar/bloodsugar",
-        
         "pages/sportrecord/sportrecord",
         "pages/infoedit/infoedit",
         "pages/report/report",
         "pages/foodrecordresult/foodrecordresult",
-        "pages/bloodsugarrecord/bloodsugarrecord"
+        "pages/bloodsugarrecord/bloodsugarrecord",
+        "pages/bloodsugarhome/bloodsugarhome"
+
     ],
     "tabBar": {
         "color": "#666666",
@@ -22,7 +22,7 @@
             {
                 "selectedIconPath": "static/tabbar/selectedbloodsugar.png",
                 "iconPath": "static/tabbar/bloodsugar.png",
-                "pagePath": "pages/bloodsugar/bloodsugar",
+                "pagePath": "pages/bloodsugarhome/bloodsugarhome",
                 "text": "血糖"
             },
             {

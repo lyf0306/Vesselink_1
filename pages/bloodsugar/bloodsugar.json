@@ -7,6 +7,12 @@
         "ec-canvas": "../../ec-canvas/ec-canvas",
         "t-calendar": "tdesign-miniprogram/calendar/calendar",
         "t-cell": "tdesign-miniprogram/cell/cell",
-        "uploadWay": "/components/uploadWay/uploadWay"
+        "uploadWay": "/components/uploadWay/uploadWay",
+        "t-fab": "tdesign-miniprogram/fab/fab",
+        "t-drawer": "tdesign-miniprogram/drawer/drawer",
+        "t-tabs": "tdesign-miniprogram/tabs/tabs",
+        "t-tab-panel": "tdesign-miniprogram/tab-panel/tab-panel",
+        "t-popup": "tdesign-miniprogram/popup/popup",
+        "t-progress": "tdesign-miniprogram/progress/progress"
     }
 }

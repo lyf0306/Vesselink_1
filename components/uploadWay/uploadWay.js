@@ -5,7 +5,7 @@ Component({
      * 组件的属性列表
      */
     properties: {
-
+        showMultiBtn: false,
     },
 
     /**
@@ -13,11 +13,10 @@ Component({
      */
     data: {
         confirmBtn: { content: '确定', variant: 'base' },
-        dialogKey: '',
         showConfirm: false,
         showWarnConfirm: false,
         showTooLongBtnContent: false,
-        showMultiBtn: false,
+        
         multiBtnList: [
           { content: '文件上传', theme: 'primary' },
           { content: '手动输入', theme: 'primary' },
@@ -30,13 +29,11 @@ Component({
      */
     methods: {
         showDialog(e) {
-            const { key } = e.currentTarget.dataset;
-            this.setData({ [key]: true, dialogKey: key });
+            this.setData({ showMultiBtn: true});
           },
       
           closeDialog() {
-            const { dialogKey } = this.data;
-            this.setData({ [dialogKey]: false });
+            this.setData({ showMultiBtn: false });
           },
           handleButtonClick: function(event) {
             const index = event.detail.index;
@@ -49,7 +46,7 @@ Component({
                         url: '../../pages/bloodsugarrecord/bloodsugarrecord',
                     })
                     break;
-                case '手动输入':
+                case '仪器扫描':
                     break;
                 default:
                     break;
