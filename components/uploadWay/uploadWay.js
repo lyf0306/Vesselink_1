@@ -38,6 +38,7 @@ Component({
           handleButtonClick: function(event) {
             const index = event.detail.index;
             const buttonInfo = this.data.multiBtnList[index];
+            this.setData({ showMultiBtn: false });
             switch(buttonInfo.content){
                 case '文件上传':
                     break;
@@ -55,11 +56,5 @@ Component({
             }
 
           },
-          recordSugar(){
-              console.log(111)
-            wx.navigateTo({
-                url: '../../pages/bloodsugarrecord/bloodsugarrecord',
-            })
-        },
     }
 })

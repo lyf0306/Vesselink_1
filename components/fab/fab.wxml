@@ -1,0 +1,10 @@
+<!--components/fab/fab.wxml-->
+<t-fab icon="add" bind:click="handleClick" aria-label="增加"></t-fab>
+
+<uploadWay showMultiBtn="{{showUploadWay}}"></uploadWay>
+
+<t-popup visible="{{popup.visible}}" placement="bottom" bind:visible-change="onVisibleChange">
+    <t-cell title="记录血糖"  bind:tap="bloodSugarClick" image="/static/fab/bloodSugar-middle.png" hover arrow />
+    <t-cell title="记录饮食"  image="/static/fab/food-middle.png" hover arrow />
+    <t-cell title="记录运动"  image="/static/fab/sport-middle.png" hover arrow />
+</t-popup>

@@ -1,0 +1,9 @@
+{
+    "component": true,
+    "usingComponents": {
+        "uploadWay": "/components/uploadWay/uploadWay",
+        "t-cell": "tdesign-miniprogram/cell/cell",
+        "t-fab": "tdesign-miniprogram/fab/fab",
+        "t-popup": "tdesign-miniprogram/popup/popup"
+    }
+}

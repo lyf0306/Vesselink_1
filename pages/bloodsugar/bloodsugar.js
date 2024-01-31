@@ -84,16 +84,18 @@ function jsTimeTrans(d) {
 
 
 function time_label_formatter(value, index) {
-
-    let remainder = index % 2;
-    if (index == 0) {
-        remainder = 0;
-    }
-    if (remainder == 0) {
-        return "{HH}:{mm}";
-    } else {
-        return "";
-    }
+    // console.log(value)
+    // return "{HH}:{mm}";
+    return "{H}点";
+    // let remainder = index % 2;
+    // if (index == 0) {
+    //     remainder = 0;
+    // }
+    // if (remainder == 0) {
+    //     return "{HH}:{mm}";
+    // } else {
+    //     return "";
+    // }
 }
 
 function formatDate(date) {
@@ -136,14 +138,19 @@ let option = {
         min: '',
         max: '',
         interval: 3600,
+        maxInterval: 4*60*60 * 1000,
         axisLabel: { //  如果这个字段不设置，echarts会根据屏宽及横坐标数据自动给出间隔
             // minInterval: 14400000, // 间隔长度，可自定义（如果是时间格式，echarts会自动处理） 不行感觉没用
             // maxInterval: 14400000,
+            interval: 0,
             formatter: time_label_formatter,
-            rotate: 40 // 横坐标上label的倾斜度
+            rotate: 0, // 横坐标上label的倾斜度
+            showMinLabel: false,
+            showMaxLabel: false,
+            hideOverlap: false
         },
         axisLine: {
-            show: true // 显示纵轴线
+            show: true // 显示横轴线
         },
     },
     yAxis: {
@@ -151,13 +158,24 @@ let option = {
         name: 'mmol/L',
         min: 0,
         max: 20,
-        interval: 5,
+        interval: 3,
+        
         boundaryGap: false, // 距离坐标原点是否有间隙
         axisLabel: {
-            formatter: '{value}'
+            formatter: '{value}',
+            showMinLabel: false,
+            showMaxLabel: false,
         },
         axisLine: {
-            show: false // 显示纵轴线
+            show: true, // 显示纵轴线
+            // symbol:'arrow',
+            lineStyle: {
+                width:1,
+                type:[3, 5],//'dotted'
+                dashOffset:0,
+            },
+            symbol: ['none','arrow'],
+            symbolSize:[5, 10]
         },
         axisPointer: {
             snap: true
@@ -169,7 +187,7 @@ let option = {
         data: showdata,
         lineStyle: {
             // 阴影部分
-            width: 3, // 线条颜色、粗细
+            width: 2, // 线条颜色、粗细
             color: '#6dd4ee',
             shadowOffsetX: 0, // 折线的X偏移
             shadowOffsetY: 0, // 折线的Y偏移
@@ -194,7 +212,33 @@ let option = {
                     global: false // 缺省为 false
                 },
             }
-        }
+        },
+        markLine : {
+            symbol: ['none','none'], //['none']表示是一条横线；['arrow', 'none']表示线的左边是箭头，右边没右箭头；['none','arrow']表示线的左边没有箭头，右边有箭头
+            label:{
+                  position:"end" //将警示值放在哪个位置，三个值“start”,"middle","end" 开始 中点 结束
+            },
+            data : [
+                {
+                  silent:false, //鼠标悬停事件 true没有，false有
+                  lineStyle:{ //警戒线的样式 ，虚实 颜色
+                        type:"solid", //样式  solid 和 dotted
+                        color:"#6eba99",
+                        width: 2   //宽度
+                   },
+                  yAxis: 3.9 // 警戒线的标注值，可以有多个yAxis,多条警示线 或者采用 {type : 'average', name: '平均值'}，type值有 max min average，分为最大，最小，平均值
+            },
+            {
+                silent:false, //鼠标悬停事件 true没有，false有
+                lineStyle:{ //警戒线的样式 ，虚实 颜色
+                      type:"solid", //样式  solid 和 dotted
+                      color:"#6eba99",
+                      width: 2   //宽度
+                 },
+                yAxis: 10
+            }]
+
+       }
 
     }]
 }
@@ -266,9 +310,7 @@ Page({
         //         },
         //     ]
         // },
-        popup: {
-            visible: false,
-        },
+ 
         // calendar: {
         //     visible: true,
         //     note: '',
@@ -277,7 +319,6 @@ Page({
             minTime: '',
             maxTime: ''
         },
-        showUploadWay: false,
         dateList: [],
 
     },
@@ -331,26 +372,7 @@ Page({
         this.getBloodSugarData(time);
     },
 
-    handleClick(e) {
-        this.setData({
-            ['popup.visible']: true,
-        });
-    },
-    bloodSugarClick(e) {
-        this.setData({
-            ['popup.visible']: false,
-        });
-        this.setData({
-            showUploadWay: true
-        });
-    },
 
-    //点击遮罩层或关闭按钮时触发
-    onVisibleChange(e) {
-        this.setData({
-            ['popup.visible']: false,
-        });
-    },
 
     // overlayClick(e) {
     //     this.setData({
