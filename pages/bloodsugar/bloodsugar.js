@@ -336,7 +336,7 @@ Page({
                 "end": time + 24 * 60 * 60 - 1
             },
             success: (res) => { // 接口调用成功，获取token并缓存
-                console.log(res);
+                // console.log(res);
                 if (res.statusCode == 200) {
 
                     bgsToJSData(res.data.message.bgs);
@@ -346,7 +346,7 @@ Page({
                         showdata: showdata
                     });
                     option.series[0].data = showdata;
-                    console.log(showdata);
+                    // console.log(showdata);
                     // if (chart) {
                     console.log("yes");
                     chart.setOption(option); // 得重新设置Option才会生效

@@ -33,7 +33,11 @@ function bgsToJSData(bgs) {
     var len = 0;
     // console.log("rawBgs:",bgs);
     // 按时间排序
-    bgs.sort(sortBy('time'));
+    if (bgs && bgs.length > 0) {
+        bgs.sort(sortBy('time'));
+    } else {
+        console.log('bgs 是 null 或空数组');
+    }
     // console.log("sortedBgs:",bgs);
     for (let i in bgs) {
         len += 1;
