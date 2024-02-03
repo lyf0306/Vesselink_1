@@ -32,10 +32,10 @@ App({
   },
   globalData: {
     userInfo: null,
-    protocol: "http",
+    protocol: "https",
     ip: "47.116.193.81",
     host: "ericwvi.site",
-    port: "52963",
+    port: "443",
     domainName: null
 
   },
