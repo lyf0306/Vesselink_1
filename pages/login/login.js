@@ -18,7 +18,7 @@ Page({
                 console.log(app.globalData.protocol);
                 wx.request({ // 调用登录接口，获取用户登录凭证token
                 //   url: 'http://47.116.193.81:8765/bgmp/auth?Action=LogIn',
-                  url: `${app.globalData.protocol}://${app.globalData.ip}:${app.globalData.port}/bgmp/auth?Action=LogIn`,
+                  url: `${app.globalData.protocol}://${app.globalData.host}:${app.globalData.port}/bgmp/auth?Action=LogIn`,
                   method: 'POST',
                   header: {
                     "Content-Type": "application/json"

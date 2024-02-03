@@ -62,8 +62,8 @@ function bgsToJSData(bgs) {
         tmpval.value.push(processedBgs[i].value);
         showdata.push(tmpval);
     }
-    console.log("showdata");
-    console.info(showdata);
+    // console.log("showdata");
+    // console.info(showdata);
 
 }
 
@@ -234,7 +234,7 @@ Page({
                 "end": Date.parse(new Date(new Date().setHours(0, 0, 0, 0) + 24 * 60 * 60 * 1000 - 1)) / 1000
             },
             success: (res) => { // 接口调用成功，获取token并缓存
-                console.log(res);
+                // console.log(res);
                 if (res.statusCode == 200) {
 
                     bgsToJSData(res.data.message.bgs);
@@ -246,10 +246,10 @@ Page({
                     });
                     option.series[0].data = showdata;
                     // if (chart) {
-                    console.log("yes");
+                    // console.log("yes");
                     chart.setOption(option); // 得重新设置Option才会生效
                     // }
-                    console.log("ec:", this.data.ec);
+                    // console.log("ec:", this.data.ec);
                 } else {
 
                 }
