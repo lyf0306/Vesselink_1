@@ -34,6 +34,7 @@ App({
     userInfo: null,
     protocol: "http",
     ip: "47.116.193.81",
+    host: "ericwvi.site",
     port: "52963",
     domainName: null
 

@@ -145,7 +145,7 @@ Page({
 
       submit: function() {
         wx.request({ // 调用接口
-            url: `${app.globalData.protocol}://${app.globalData.ip}:${app.globalData.port}/bgmp/api/user?Action=AddBg`,
+            url: `${app.globalData.protocol}://${app.globalData.host}:${app.globalData.port}/bgmp/api/user?Action=AddBg`,
             // url: 'https://124.220.110.138:443/bgmp/api/user?Action=AddBg',            
             method: 'POST',
             header: {
@@ -199,7 +199,7 @@ Page({
             }
         });  
         wx.request({ // 调用接口
-            url: `${app.globalData.protocol}://${app.globalData.ip}:${app.globalData.port}/bgmp/api/user?Action=ListTags`,
+            url: `${app.globalData.protocol}://${app.globalData.host}:${app.globalData.port}/bgmp/api/user?Action=ListTags`,
             // url: 'https://124.220.110.138:443/bgmp/api/user?Action=ListTags',           
             method: 'POST',
             header: {

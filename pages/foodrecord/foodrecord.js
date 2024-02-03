@@ -167,7 +167,7 @@ Page({
         var that = this;
         // var predictURL = 'https://124.220.110.138:443/bgmp/api/files/predict?Sid=' + String(that.data.imgId) + '&' + 'Num=' + String(that.data.foodval)
         wx.request({ // 调用接口
-            url: `${app.globalData.protocol}://${app.globalData.ip}:${app.globalData.port}/bgmp/api/files/predict`,
+            url: `${app.globalData.protocol}://${app.globalData.host}:${app.globalData.port}/bgmp/api/files/predict`,
             // url: 'https://124.220.110.138:443/bgmp/api/files/predict',
             method: 'GET',
             header: {
