@@ -18,13 +18,13 @@ App({
         // 解决方案：给reLaunch和reDirect加上定时延迟
         setTimeout(()=>{
             wx.reLaunch({
-                url:'/pages/foodrecord/foodrecord',
+                url:'/pages/login/login',
             })
         },300)
     } else {
         setTimeout(()=>{
             wx.switchTab({
-                url: '/pages/bloodsugar/bloodsugar',
+                url: '/pages/bloodsugarhome/bloodsugarhome',
             })
         },300)
     }
@@ -34,6 +34,9 @@ App({
     userInfo: null,
     protocol: "https",
     ip: "47.116.193.81",
+    //以后切回ip:port格式也在host里改
+    //启用域名校验：https://ericwvi.site/bgmp/...  不能带端口号
+    //不启用域名校验：http://ip:port/bgmp/...
     host: "ericwvi.site",
     port: "443",
     domainName: null

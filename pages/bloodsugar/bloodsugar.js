@@ -1,21 +1,21 @@
 import * as echarts from '../../ec-canvas/echarts';
 
-const week = {
-    1: '星期一',
-    2: '星期二',
-    3: '星期三',
-    4: '星期四',
-    5: '星期五',
-    6: '星期六',
-    7: '星期日',
-}
+// var week = {
+//     1: '星期一',
+//     2: '星期二',
+//     3: '星期三',
+//     4: '星期四',
+//     5: '星期五',
+//     6: '星期六',
+//     7: '星期日',
+// }
 var app = getApp();
 
 // pages/bloodsugar/bloodsugar.js
-// var 声明是全局作用域或函数作用域，而 let 和 const 是块作用域。 var 变量可以在其范围内更新和重新声明； let 变量可以被更新但不能重新声明； const 变量既不能更新也不能重新声明。
+// var 声明是全局作用域或函数作用域，而 let 和 var 是块作用域。 var 变量可以在其范围内更新和重新声明； let 变量可以被更新但不能重新声明； var 变量既不能更新也不能重新声明。
 
 function goTimeTrans(date) {
-    var date = new Date(date * 1000); //如果date为13位不需要乘1000
+    var date = new Date(parseInt(date * 1000)); //如果date为13位不需要乘1000
     var Y = date.getFullYear() + '-';
     var M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
     var D = (date.getDate() < 10 ? '0' + (date.getDate()) : date.getDate()) + ' ';
@@ -25,8 +25,8 @@ function goTimeTrans(date) {
     return Y + M + D + h + m + s;
 }
 let processedBgs = []
-let avg_bg = "0.0"
-let percentage_ = "0"
+// let avg_bg = "0.0"
+// let percentage_ = "0"
 // 将获得到的bg数据放到js的各项数据上
 function sortBy(field) {
     //根据传过来的字段进行排序
@@ -35,45 +35,61 @@ function sortBy(field) {
     }
 }
 
-function bgsToJSData(bgs) {
-    showdata = [];
+function bgsToJSData(bgs, predict = false) {
+    if (predict)
+        showPredictedData = [];
+    else
+        showExistedData = [];
+
     processedBgs = [];
-    var avgbg = 0;
-    var len = 0;
+    // var avgbg = 0;
+    // var len = 0;
+    // var currentDayStart = parseInt(new Date().getTime() / 1000);
 
     // 按时间排序
     if (bgs && bgs.length > 0) {
         bgs.sort(sortBy('time'));
+        // bgs = bgs.filter(item => item.time <= currentTime);
     } else {
         console.log('bgs 是 null 或空数组');
     }
 
-    for (let i in bgs) {
-        len += 1;
-        var tmpbg = bgs[i];
-        tmpbg.time = goTimeTrans(tmpbg.time);
-        processedBgs.push(tmpbg);
-        avgbg += bgs[i].value;
-    }
-    if (len == 0) {
-        avgbg = 0;
-    } else {
-        avgbg = avgbg / len;
-    }
+    // for (let i in bgs) {
+    //     len += 1;
+    //     var tmpbg = bgs[i];
+    //     tmpbg.time = goTimeTrans(tmpbg.time);
+    //     processedBgs.push(tmpbg);
+    //     avgbg += bgs[i].value;
+    // }
+    // if (len == 0) {
+    //     avgbg = 0;
+    // } else {
+    //     avgbg = avgbg / len;
+    // }
 
-    // 保留一位小数
-    avg_bg = avgbg.toFixed(1).toString();
-    // 至此今日平均血糖值数据更新完毕
-    percentage_ = Math.round(avg_bg / 20 * 100);
+    // // 保留一位小数
+    // avg_bg = avgbg.toFixed(1).toString();
+    // // 至此今日平均血糖值数据更新完毕
+    // percentage_ = Math.round(avg_bg / 20 * 100);
 
 
     // 折线图数据更新完毕
+    for (let i in bgs) {
+        var tmpbg = bgs[i];
+        // console.log(tmpbg.time);
+        // console.log(typeof(tmpbg.time));
+        tmpbg.time = goTimeTrans(tmpbg.time);
+        processedBgs.push(tmpbg);
+    }
     for (let i in processedBgs) {
         var tmpval = new Object();
         tmpval.value = [];
         tmpval.value.push(processedBgs[i].time);
         tmpval.value.push(processedBgs[i].value);
-        showdata.push(tmpval);
+        if (predict)
+            showPredictedData.push(tmpval);
+        else
+            showExistedData.push(tmpval);
     }
 
 }
@@ -99,17 +115,76 @@ function time_label_formatter(value, index) {
 }
 
 function formatDate(date) {
-    // const year = date.getFullYear();
-    // const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    // const day = date.getDate().toString().padStart(2, '0');
+    // var year = date.getFullYear();
+    // var month = (date.getMonth() + 1).toString().padStart(2, '0');
+    // var day = date.getDate().toString().padStart(2, '0');
     // return `${year}-${month}-${day}`;
-    const month = (date.getMonth() + 1).toString();
-    const day = date.getDate().toString();
+    var month = (date.getMonth() + 1).toString();
+    var day = date.getDate().toString();
     return `${month}月${day}日`;
 }
 
+function startToCurrentFilter(bgs) {
 
-let showdata = []
+    // 获取当前时间的时间戳（以秒为单位）
+    var currentTime = parseInt(new Date().getTime() / 1000);
+
+    // // 获取今天零时的时间戳
+    // var startOfDay = new Date();
+    // startOfDay.setHours(0, 0, 0, 0);
+    // var startOfDayTimestamp = parseInt(startOfDay.getTime() / 1000);
+
+    // 按时间排序并过滤出当前时间以前的数据
+    if (bgs && bgs.length > 0) {
+        // bgs = bgs.filter(item => item.time >= startOfDayTimestamp && item.time <= currentTime);
+        bgs = bgs.filter(item => item.time <= currentTime);
+    } else {
+        console.log('bgs 是 null 或空数组');
+    }
+    return bgs;
+}
+
+function currentToEndFilter(bgs) {
+
+    // 获取当前时间的时间戳（以秒为单位）
+    var currentTime = parseInt(new Date().getTime() / 1000);
+
+    // 获取今天23:59的时间戳
+    var endOfDay = new Date();
+    endOfDay.setHours(23, 59, 59, 999);
+    var endOfDayTimestamp = parseInt(endOfDay.getTime() / 1000);
+
+    // 按时间排序并过滤出当天的数据
+    if (bgs && bgs.length > 0) {
+        bgs = bgs.filter(item => {
+            var itemTimestamp = item.time;
+            return itemTimestamp > currentTime && itemTimestamp <= endOfDayTimestamp;
+        });
+    } else {
+        console.log('bgs 是 null 或空数组');
+    }
+    return bgs;
+
+}
+
+
+
+function initChart(canvas, width, height, dpr) {
+    chart = echarts.init(canvas, null, {
+        width: width,
+        height: height,
+        devicePixelRatio: dpr // new
+    });
+    option.series[0].data = showExistedData;
+    option.series[1].data = showPredictedData;
+    canvas.setChart(chart);
+    chart.setOption(option);
+    return chart;
+}
+
+
+let showExistedData = []
+let showPredictedData = []
 let chart;
 let option = {
     grid: {
@@ -138,7 +213,7 @@ let option = {
         min: '',
         max: '',
         interval: 3600,
-        maxInterval: 4*60*60 * 1000,
+        maxInterval: 4 * 60 * 60 * 1000,
         axisLabel: { //  如果这个字段不设置，echarts会根据屏宽及横坐标数据自动给出间隔
             // minInterval: 14400000, // 间隔长度，可自定义（如果是时间格式，echarts会自动处理） 不行感觉没用
             // maxInterval: 14400000,
@@ -159,7 +234,7 @@ let option = {
         min: 0,
         max: 20,
         interval: 3,
-        
+
         boundaryGap: false, // 距离坐标原点是否有间隙
         axisLabel: {
             formatter: '{value}',
@@ -170,89 +245,116 @@ let option = {
             show: true, // 显示纵轴线
             // symbol:'arrow',
             lineStyle: {
-                width:1,
-                type:[3, 5],//'dotted'
-                dashOffset:0,
+                width: 1,
+                type: [3, 5], //'dotted'
+                dashOffset: 0,
             },
-            symbol: ['none','arrow'],
-            symbolSize:[5, 10]
+            symbol: ['none', 'arrow'],
+            symbolSize: [5, 10]
         },
         axisPointer: {
             snap: true
         }
     },
     series: [{
-        type: 'line',
-        smooth: true,
-        data: showdata,
-        lineStyle: {
-            // 阴影部分
-            width: 2, // 线条颜色、粗细
-            color: '#6dd4ee',
-            shadowOffsetX: 0, // 折线的X偏移
-            shadowOffsetY: 0, // 折线的Y偏移
-            shadowBlur: 0, // 折线模糊
-            // shadowColor: 'rgba(255, 181, 102, 0.4)' //折线颜色
-        },
-        areaStyle: {
-            normal: {
+            type: 'line',
+            smooth: true,
+            data: showExistedData,
+            lineStyle: {
+                // 阴影部分
+                width: 2, // 线条颜色、粗细
+                color: '#6dd4ee',
+                shadowOffsetX: 0, // 折线的X偏移
+                shadowOffsetY: 0, // 折线的Y偏移
+                shadowBlur: 0, // 折线模糊
+                // shadowColor: 'rgba(255, 181, 102, 0.4)' //折线颜色
+            },
+            areaStyle: {
                 color: {
                     type: 'linear',
-                    x: 0,
-                    y: 0,
+                    x1: 0,
+                    y1: 0,
                     x2: 0,
                     y2: 1,
                     colorStops: [{
-                        offset: 0,
-                        color: 'rgba(18, 176, 207, 0.7)' // 0% 处的颜色
-                    }, {
-                        offset: 1,
-                        color: 'rgba(18, 176, 207, 0)' // 100% 处的颜色
-                    }],
+                            offset: 0,
+                            color: 'rgba(18, 176, 207, 1)' // 0% 处的颜色
+                        },
+                        {
+                            offset: 1,
+                            color: 'rgba(18, 176, 207, 0)' // 100% 处的颜色
+                        }
+                    ],
                     global: false // 缺省为 false
                 },
+            },
+
+        },
+        {
+            type: 'line',
+            smooth: true,
+            data: showPredictedData,
+            lineStyle: {
+                // 阴影部分
+                width: 2, // 线条颜色、粗细
+                color: '#6dd4ee',
+                shadowOffsetX: 0, // 折线的X偏移
+                shadowOffsetY: 0, // 折线的Y偏移
+                shadowBlur: 0, // 折线模糊
+                // shadowColor: 'rgba(255, 181, 102, 0.4)' //折线颜色
+            },
+            areaStyle: {
+                color: {
+                    type: 'linear',
+                    x1: 0,
+                    y1: 0,
+                    x2: 0,
+                    y2: 1,
+                    colorStops: [{
+                            offset: 0,
+                            color: 'rgba(150, 255, 209, 1)' // 0% 处的颜色
+                        },
+                        {
+                            offset: 1,
+                            color: 'rgba(150, 255, 209, 0)' // 100% 处的颜色
+                        }
+                    ],
+                    global: false // 缺省为 false
+                },
+            },
+
+        },
+        {
+            //标识线放在最后，否则遮挡渐变效果
+            type: 'line',
+            markLine: {
+                symbol: ['none', 'none'], //['none']表示是一条横线；['arrow', 'none']表示线的左边是箭头，右边没右箭头；['none','arrow']表示线的左边没有箭头，右边有箭头
+                label: {
+                    position: "end" //将警示值放在哪个位置，三个值“start”,"middle","end" 开始 中点 结束
+                },
+                data: [{
+                        silent: false, //鼠标悬停事件 true没有，false有
+                        lineStyle: { //警戒线的样式 ，虚实 颜色
+                            type: "solid", //样式  solid 和 dotted
+                            color: "#6eba99",
+                            width: 2 //宽度
+                        },
+                        yAxis: 3.9 // 警戒线的标注值，可以有多个yAxis,多条警示线 或者采用 {type : 'average', name: '平均值'}，type值有 max min average，分为最大，最小，平均值
+                    },
+                    {
+                        silent: false, //鼠标悬停事件 true没有，false有
+                        lineStyle: { //警戒线的样式 ，虚实 颜色
+                            type: "solid", //样式  solid 和 dotted
+                            color: "#6eba99",
+                            width: 2 //宽度
+                        },
+                        yAxis: 10
+                    }
+                ]
+
             }
         },
-        markLine : {
-            symbol: ['none','none'], //['none']表示是一条横线；['arrow', 'none']表示线的左边是箭头，右边没右箭头；['none','arrow']表示线的左边没有箭头，右边有箭头
-            label:{
-                  position:"end" //将警示值放在哪个位置，三个值“start”,"middle","end" 开始 中点 结束
-            },
-            data : [
-                {
-                  silent:false, //鼠标悬停事件 true没有，false有
-                  lineStyle:{ //警戒线的样式 ，虚实 颜色
-                        type:"solid", //样式  solid 和 dotted
-                        color:"#6eba99",
-                        width: 2   //宽度
-                   },
-                  yAxis: 3.9 // 警戒线的标注值，可以有多个yAxis,多条警示线 或者采用 {type : 'average', name: '平均值'}，type值有 max min average，分为最大，最小，平均值
-            },
-            {
-                silent:false, //鼠标悬停事件 true没有，false有
-                lineStyle:{ //警戒线的样式 ，虚实 颜色
-                      type:"solid", //样式  solid 和 dotted
-                      color:"#6eba99",
-                      width: 2   //宽度
-                 },
-                yAxis: 10
-            }]
-
-       }
-
-    }]
-}
-
-function initChart(canvas, width, height, dpr) {
-    chart = echarts.init(canvas, null, {
-        width: width,
-        height: height,
-        devicePixelRatio: dpr // new
-    });
-    option.series[0].data = showdata;
-    canvas.setChart(chart);
-    chart.setOption(option);
-    return chart;
+    ]
 }
 
 
@@ -289,8 +391,10 @@ Page({
                 fillStyle: '#56B37F'
             }]
         },
-        percentage: 0,
-        showdata: '',
+        percentage: 0,        
+        showExistedData: '',
+        showPredictedData: '',
+        showPredictNote:false,
         bloodSugarMin: 0,
         bloodSugarMax: 20,
         ec: {
@@ -310,7 +414,7 @@ Page({
         //         },
         //     ]
         // },
- 
+
         // calendar: {
         //     visible: true,
         //     note: '',
@@ -324,7 +428,7 @@ Page({
     },
     getBloodSugarData(time) {
         wx.request({ // 调用接口
-            url: `${app.globalData.protocol}://${app.globalData.host}:${app.globalData.port}/bgmp/api/user?Action=ListBgs`,
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=ListBgs`,
             // url: 'https://124.220.110.138:443/bgmp/api/user?Action=ListBgs',
             method: 'POST',
             header: {
@@ -338,19 +442,18 @@ Page({
             success: (res) => { // 接口调用成功，获取token并缓存
                 // console.log(res);
                 if (res.statusCode == 200) {
-
-                    bgsToJSData(res.data.message.bgs);
+                    var bgs = startToCurrentFilter(res.data.message.bgs);
+                    console.log(bgs);
+                    bgsToJSData(bgs);
                     this.setData({
-                        avg_sugar: avg_bg,
-                        percentage: percentage_,
-                        showdata: showdata
+                        // avg_sugar: avg_bg,
+                        // percentage: percentage_,
+                        showExistedData: showExistedData,
                     });
-                    option.series[0].data = showdata;
-                    // console.log(showdata);
-                    // if (chart) {
-                    console.log("yes");
+                    // console.log(this.data.showExistedData);
+                    option.series[0].data = showExistedData;
+                    console.log("获取血糖数据完成");
                     chart.setOption(option); // 得重新设置Option才会生效
-                    // }
                 } else {
 
                 }
@@ -371,6 +474,47 @@ Page({
         option.xAxis.max = this.data.selectedTime.maxTime;
         this.getBloodSugarData(time);
     },
+    getPredictedBloodSugarData(time) {
+        wx.request({ // 调用接口
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/algorithm?Action=BgPredict`,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token')
+            },
+            data: {
+                "time": time
+            },
+            success: (res) => { // 接口调用成功，获取token并缓存
+                // console.log(res);
+                if (res.statusCode == 200) {
+                    var results = res.data.message;
+                    results = results.filter(item => {
+                        var currentTime = parseInt(new Date().getTime() / 1000);
+                        var res = item.time > currentTime;
+                        item.value = (item.value / 18).toFixed(1);
+                        return res;
+                    });
+                    var todayResults = currentToEndFilter(results);
+                    bgsToJSData(todayResults, true);
+
+                    this.setData({
+                        showPredictedData: showPredictedData
+                    });
+                    // console.log(this.data.showPredictedData);
+                    option.series[1].data = showPredictedData;
+                    console.log("获取血糖预测数据完成");
+                    chart.setOption(option);
+
+                } else {
+
+                }
+            },
+            fail() {
+                console.log("登录出现错误！");
+            }
+        })
+    },
 
 
 
@@ -384,8 +528,20 @@ Page({
     },
 
     onTabsClick(e) {
-        const selectedDate = this.data.dateList[e.detail.value].timeStamp;
+        var selectedDate = this.data.dateList[e.detail.value].timeStamp;
         this.showBloodSugarData(selectedDate);
+        if (e.detail.value == this.data.dateList.length - 1) {
+            this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000),true);
+            this.setData({
+                showPredictNote: true,
+            });
+        }
+        else{
+            this.setData({
+                showPredictNote: false,
+                showPredictedData:""
+            });
+        }
     },
 
 
@@ -393,16 +549,16 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        const currentDate = new Date();
+        var currentDate = new Date();
         currentDate.setHours(0, 0, 0, 0);
 
         // 生成七天前的日期
-        const dateList = [];
+        var dateList = [];
         for (let i = 6; i >= 0; i--) {
-            const oneDay = {};
-            const date = new Date(currentDate);
+            var oneDay = {};
+            var date = new Date(currentDate);
             date.setDate(currentDate.getDate() - i);
-            const dateString = formatDate(date);
+            var dateString = formatDate(date);
             oneDay.date = dateString;
             oneDay.timeStamp = parseInt(date.getTime() / 1000);
             dateList.push(oneDay);
@@ -425,8 +581,12 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
-        const lastDate = this.data.dateList[this.data.dateList.length - 1].timeStamp;
+        var lastDate = this.data.dateList[this.data.dateList.length - 1].timeStamp;
         this.showBloodSugarData(lastDate);
+        this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000));
+        this.setData({
+            showPredictNote: true,
+        });
     },
 
     /**

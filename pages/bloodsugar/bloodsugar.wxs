@@ -63,9 +63,13 @@ var getDynamicColor = function (percentage) {
 }
 
 var transToHourMinute= function(timeString){
-    var date = getDate(timeString);
+//   console.log(timeString)
+  var date = getDate(timeString);
   var hours = date.getHours();
   var minutes = date.getMinutes();
+
+
+//   console.log(date)
 
   // 将小时和分钟转换为字符串形式，并保证它们始终有两位数
   var formattedHours = hours < 10 ? '0' + hours : '' + hours;

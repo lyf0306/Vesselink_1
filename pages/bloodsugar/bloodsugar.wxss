@@ -94,7 +94,7 @@ ec-canvas {
     /* background-color: #6dd4ee; */
 }
 
-.bloodSugarItem{
+.bloodSugarItem , .predictedBloodSugarItem{
     height: 35px;
 }
 

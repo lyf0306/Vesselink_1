@@ -26,48 +26,55 @@ function sortBy(field) {
     }
 }
 
-function bgsToJSData(bgs) {
-    showdata = [];
+function bgsToJSData(bgs, append = false) {
+    if (!append)
+        showdata = [];
     processedBgs = [];
-    var avgbg = 0;
-    var len = 0;
+    var currentTime = parseInt(new Date().getTime() / 1000);
+    // var avgbg = 0;
+    // var len = 0;
     // console.log("rawBgs:",bgs);
     // 按时间排序
     if (bgs && bgs.length > 0) {
         bgs.sort(sortBy('time'));
+        bgs = bgs.filter(item => item.time <= currentTime);
     } else {
         console.log('bgs 是 null 或空数组');
     }
     // console.log("sortedBgs:",bgs);
-    for (let i in bgs) {
-        len += 1;
-        var tmpbg = bgs[i];
-        tmpbg.time = goTimeTrans(tmpbg.time);
-        processedBgs.push(tmpbg);
-        avgbg += bgs[i].value;
-    }
-    if (len == 0) {
-        avgbg = 0;
-    } else {
-        avgbg = avgbg / len;
-    }
+    // for (let i in bgs) {
+    //     len += 1;
+    //     var tmpbg = bgs[i];
+    //     tmpbg.time = goTimeTrans(tmpbg.time);
+    //     processedBgs.push(tmpbg);
+    //     avgbg += bgs[i].value;
+    // }
+    // if (len == 0) {
+    //     avgbg = 0;
+    // } else {
+    //     avgbg = avgbg / len;
+    // }
 
-    // 保留一位小数
-    avg_bg = avgbg.toFixed(1).toString();
-    // 至此今日平均血糖值数据更新完毕
-    percentage_ = Math.round(avg_bg / 20 * 100);
+    // // 保留一位小数
+    // avg_bg = avgbg.toFixed(1).toString();
+    // // 至此今日平均血糖值数据更新完毕
+    // percentage_ = Math.round(avg_bg / 20 * 100);
 
 
     // 折线图数据更新完毕
+    for (let i in bgs) {
+        var tmpbg = bgs[i];
+        tmpbg.time = goTimeTrans(tmpbg.time);
+        processedBgs.push(tmpbg);
+    }
     for (let i in processedBgs) {
         var tmpval = new Object();
         tmpval.value = [];
         tmpval.value.push(processedBgs[i].time);
         tmpval.value.push(processedBgs[i].value);
         showdata.push(tmpval);
+
     }
-    // console.log("showdata");
-    // console.info(showdata);
 
 }
 
@@ -75,7 +82,7 @@ function jsTimeTrans(d) {
     return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ':' + d.getMinutes() + ':' + d.getSeconds();
 }
 let showdata = [
-    
+
 ]
 
 function time_label_formatter(value, index) {
@@ -100,7 +107,7 @@ let option = {
             type: 'cross'
         }
     },
-   
+
     dataZoom: [{
         type: 'inside',
         xAxisIndex: 0,
@@ -201,9 +208,9 @@ Page({
         },
 
     },
-    goDetail(){
+    goDetail() {
         wx.navigateTo({
-          url: '/pages/bloodsugar/bloodsugar',
+            url: '/pages/bloodsugar/bloodsugar',
         })
     },
 
@@ -211,7 +218,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        
+
     },
 
     /**
@@ -226,7 +233,7 @@ Page({
      */
     onShow() {
         wx.request({ // 调用接口
-            url: `${app.globalData.protocol}://${app.globalData.ip}:${app.globalData.port}/bgmp/api/user?Action=ListBgs`,
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=ListBgs`,
             // url: 'https://124.220.110.138:443/bgmp/api/user?Action=ListBgs',
             method: 'POST',
             header: {
