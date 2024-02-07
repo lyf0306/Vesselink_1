@@ -193,9 +193,9 @@ let option = {
     },
     tooltip: {
         show: true,
-        axisPointer: {
-            type: 'cross'
-        }
+        // axisPointer: {
+        //     type: 'cross'
+        // }
     },
 
     dataZoom: [{
@@ -257,12 +257,15 @@ let option = {
         }
     },
     series: [{
+            name: "existed",
             type: 'line',
             smooth: true,
+            symbol: "none",
+            // triggerLineEvent:false,
             data: showExistedData,
             lineStyle: {
                 // 阴影部分
-                width: 2, // 线条颜色、粗细
+                width: 3, // 线条颜色、粗细
                 color: '#6dd4ee',
                 shadowOffsetX: 0, // 折线的X偏移
                 shadowOffsetY: 0, // 折线的Y偏移
@@ -272,8 +275,9 @@ let option = {
             areaStyle: {
                 color: {
                     type: 'linear',
-                    x1: 0,
-                    y1: 0,
+                    // 线性渐变，前四个参数分别是 x0, y0, x2, y2, 范围从 0 - 1，相当于在图形包围盒中的百分比，如果 globalCoord 为 `true`，则该四个值是绝对的像素位置
+                    x: 0,
+                    y: 0,
                     x2: 0,
                     y2: 1,
                     colorStops: [{
@@ -291,13 +295,15 @@ let option = {
 
         },
         {
+            name: "predicted",
             type: 'line',
             smooth: true,
+            symbol: "none",
             data: showPredictedData,
             lineStyle: {
                 // 阴影部分
-                width: 2, // 线条颜色、粗细
-                color: '#6dd4ee',
+                width: 3, // 线条颜色、粗细
+                color: '#84e0b8',
                 shadowOffsetX: 0, // 折线的X偏移
                 shadowOffsetY: 0, // 折线的Y偏移
                 shadowBlur: 0, // 折线模糊
@@ -306,8 +312,8 @@ let option = {
             areaStyle: {
                 color: {
                     type: 'linear',
-                    x1: 0,
-                    y1: 0,
+                    x: 0,
+                    y: 0,
                     x2: 0,
                     y2: 1,
                     colorStops: [{
@@ -325,6 +331,7 @@ let option = {
 
         },
         {
+            name: "markline",
             //标识线放在最后，否则遮挡渐变效果
             type: 'line',
             markLine: {
@@ -333,7 +340,7 @@ let option = {
                     position: "end" //将警示值放在哪个位置，三个值“start”,"middle","end" 开始 中点 结束
                 },
                 data: [{
-                        silent: false, //鼠标悬停事件 true没有，false有
+                        silent: true, //鼠标悬停事件 true没有，false有
                         lineStyle: { //警戒线的样式 ，虚实 颜色
                             type: "solid", //样式  solid 和 dotted
                             color: "#6eba99",
@@ -342,7 +349,7 @@ let option = {
                         yAxis: 3.9 // 警戒线的标注值，可以有多个yAxis,多条警示线 或者采用 {type : 'average', name: '平均值'}，type值有 max min average，分为最大，最小，平均值
                     },
                     {
-                        silent: false, //鼠标悬停事件 true没有，false有
+                        silent: true, //鼠标悬停事件 true没有，false有
                         lineStyle: { //警戒线的样式 ，虚实 颜色
                             type: "solid", //样式  solid 和 dotted
                             color: "#6eba99",
@@ -391,10 +398,10 @@ Page({
                 fillStyle: '#56B37F'
             }]
         },
-        percentage: 0,        
+        percentage: 0,
         showExistedData: '',
         showPredictedData: '',
-        showPredictNote:false,
+        showPredictNote: false,
         bloodSugarMin: 0,
         bloodSugarMax: 20,
         ec: {
@@ -531,15 +538,14 @@ Page({
         var selectedDate = this.data.dateList[e.detail.value].timeStamp;
         this.showBloodSugarData(selectedDate);
         if (e.detail.value == this.data.dateList.length - 1) {
-            this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000),true);
+            this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000), true);
             this.setData({
                 showPredictNote: true,
             });
-        }
-        else{
+        } else {
             this.setData({
                 showPredictNote: false,
-                showPredictedData:""
+                showPredictedData: ""
             });
         }
     },
