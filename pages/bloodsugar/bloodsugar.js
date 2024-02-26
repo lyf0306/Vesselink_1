@@ -37,9 +37,9 @@ function sortBy(field) {
 
 function bgsToJSData(bgs, predict = false) {
     if (predict)
-        showPredictedData = [];
+        predictedData = [];
     else
-        showExistedData = [];
+        existedData = [];
 
     processedBgs = [];
     // var avgbg = 0;
@@ -87,9 +87,9 @@ function bgsToJSData(bgs, predict = false) {
         tmpval.value.push(processedBgs[i].time);
         tmpval.value.push(processedBgs[i].value);
         if (predict)
-            showPredictedData.push(tmpval);
+            predictedData.push(tmpval);
         else
-            showExistedData.push(tmpval);
+            existedData.push(tmpval);
     }
 
 }
@@ -175,16 +175,16 @@ function initChart(canvas, width, height, dpr) {
         height: height,
         devicePixelRatio: dpr // new
     });
-    option.series[0].data = showExistedData;
-    option.series[1].data = showPredictedData;
+    option.series[0].data = existedData;
+    option.series[1].data = predictedData;
     canvas.setChart(chart);
     chart.setOption(option);
     return chart;
 }
 
 
-let showExistedData = []
-let showPredictedData = []
+let existedData = []
+let predictedData = []
 let chart;
 let option = {
     grid: {
@@ -262,7 +262,7 @@ let option = {
             smooth: true,
             symbol: "none",
             // triggerLineEvent:false,
-            data: showExistedData,
+            data: existedData,
             lineStyle: {
                 // 阴影部分
                 width: 3, // 线条颜色、粗细
@@ -299,7 +299,7 @@ let option = {
             type: 'line',
             smooth: true,
             symbol: "none",
-            data: showPredictedData,
+            data: predictedData,
             lineStyle: {
                 // 阴影部分
                 width: 3, // 线条颜色、粗细
@@ -399,9 +399,10 @@ Page({
             }]
         },
         percentage: 0,
-        showExistedData: '',
-        showPredictedData: '',
+        existedData: '',
+        predictedData: '',
         showPredictNote: false,
+        showNoContentNote: false,
         bloodSugarMin: 0,
         bloodSugarMax: 20,
         ec: {
@@ -455,10 +456,10 @@ Page({
                     this.setData({
                         // avg_sugar: avg_bg,
                         // percentage: percentage_,
-                        showExistedData: showExistedData,
+                        existedData: existedData,
                     });
-                    // console.log(this.data.showExistedData);
-                    option.series[0].data = showExistedData;
+                    // console.log(this.data.existedData);
+                    option.series[0].data = existedData;
                     console.log("获取血糖数据完成");
                     chart.setOption(option); // 得重新设置Option才会生效
                 } else {
@@ -506,10 +507,10 @@ Page({
                     bgsToJSData(todayResults, true);
 
                     this.setData({
-                        showPredictedData: showPredictedData
+                        predictedData: predictedData
                     });
-                    // console.log(this.data.showPredictedData);
-                    option.series[1].data = showPredictedData;
+                    // console.log(this.data.predictedData);
+                    option.series[1].data = predictedData;
                     console.log("获取血糖预测数据完成");
                     chart.setOption(option);
 
@@ -537,15 +538,28 @@ Page({
     onTabsClick(e) {
         var selectedDate = this.data.dateList[e.detail.value].timeStamp;
         this.showBloodSugarData(selectedDate);
+        if (this.data.existedData.length > 0)
+            this.setData({
+                showNoContentNote: false,
+            });
+        else
+            this.setData({
+                showNoContentNote: true,
+            });
         if (e.detail.value == this.data.dateList.length - 1) {
             this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000), true);
-            this.setData({
-                showPredictNote: true,
-            });
+            if (this.data.predictedData.length > 0)
+                this.setData({
+                    showPredictNote: true,
+                });
+            else
+                this.setData({
+                    showPredictNote: false,
+                });
         } else {
             this.setData({
                 showPredictNote: false,
-                showPredictedData: ""
+                predictedData: ""
             });
         }
     },
@@ -589,10 +603,23 @@ Page({
     onShow() {
         var lastDate = this.data.dateList[this.data.dateList.length - 1].timeStamp;
         this.showBloodSugarData(lastDate);
+        if (this.data.existedData.length > 0)
+            this.setData({
+                showNoContentNote: false,
+            });
+        else
+            this.setData({
+                showNoContentNote: true,
+            });
         this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000));
-        this.setData({
-            showPredictNote: true,
-        });
+        if (this.data.predictedData.length > 0)
+            this.setData({
+                showPredictNote: true,
+            });
+        else
+            this.setData({
+                showPredictNote: false,
+            });
     },
 
     /**

@@ -36,7 +36,7 @@ Page({
                         wx.setStorageSync('username', res.data.message.username);
                         setTimeout(()=>{
                             wx.switchTab({
-                                url: '../bloodsugarhome/bloodsugarhome',
+                                url: '../foodrecordhome/foodrecordhome',
                             });
                         },300)
                     } else {

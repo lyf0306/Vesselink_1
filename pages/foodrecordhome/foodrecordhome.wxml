@@ -1,0 +1,12 @@
+<!--pages/foodrecordhome/foodrecordhome.wxml-->
+<view class="surrounding-box">
+
+    <view class="data-statistics">
+        食物界面
+    </view>
+    <button class="goDetail" bind:tap="goDetail">
+        查看详情
+    </button>
+</view>
+
+<fab></fab>
