@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "t-textarea": "tdesign-miniprogram/textarea/textarea",
+    "t-calendar": "tdesign-miniprogram/calendar/calendar",
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-date-time-picker": "tdesign-miniprogram/date-time-picker/date-time-picker",
+    "t-upload": "tdesign-miniprogram/upload/upload",
+    "t-stepper": "tdesign-miniprogram/stepper/stepper"
+  }
+}
