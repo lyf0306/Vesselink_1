@@ -24,7 +24,7 @@
 
 ></t-drawer> -->
 
-<view wx:for="{{showExistedData}}" wx:key="index" class="bloodSugarItem">
+<view wx:for="{{existedData}}" wx:key="index" class="bloodSugarItem">
     <view class="bloodSugarTime">
         {{tools.transToHourMinute(item.value[0])}}
     </view>
@@ -37,7 +37,7 @@
 <t-divider class="predictNote" wx:if="{{showPredictNote}}" content="以下为预测的未来血糖值，仅供参考" />
 <t-divider class="noContentNote" wx:if="{{showNoContentNote}}" content="当前日期无数据" />
 
-<view wx:for="{{showPredictedData}}" wx:key="index" class="predictedBloodSugarItem">
+<view wx:for="{{predictedData}}" wx:key="index" class="predictedBloodSugarItem">
 
     <view class="bloodSugarTime">
         {{tools.transToHourMinute(item.value[0])}}
