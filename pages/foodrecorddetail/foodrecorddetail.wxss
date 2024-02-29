@@ -49,7 +49,7 @@
 
 .picker-button{
   width: 40%;
-  --td-button-default-bg-color: #c3e0ce; 
+  --td-button-default-bg-color: #b6dac4; 
 }
 
 .upload{

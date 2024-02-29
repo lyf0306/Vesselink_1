@@ -84,51 +84,49 @@ Component({
       const { protocol, host, port } = this.data;
       const uploadUrl = `${protocol}://${host}:${port}/bgmp/api/files/upload?Name=avatar`;
 
-      const { fileList } = this.data;
+      // const { fileList } = this.data;
 
-      this.setData({
-        fileList: [...fileList, { ...file, status: 'loading' }],
-      });
-      const { length } = fileList;
+      // this.setData({
+      //   fileList: [...fileList, { ...file, status: 'loading' }],
+      // });
+      // const { length } = fileList;
 
-      const task = wx.uploadFile({
-        url: uploadUrl,
-        filePath: file.url,
-        name: 'file',
-        formData: { user: 'test' },
-        success: () => {
-          this.setData({
-            [`fileList[${length}].status`]: 'done',
-          });
+      // const task = wx.uploadFile({
+      //   url: uploadUrl,
+      //   filePath: file.url,
+      //   name: 'file',
+      //   formData: { user: 'test' },
+      //   success: () => {
+      //     this.setData({
+      //       [`fileList[${length}].status`]: 'done',
+      //     });
+      //   },
+      // });
+      // task.onProgressUpdate((res) => {
+      //   this.setData({
+      //     [`fileList[${length}].percent`]: res.progress,
+      //   });
+      // });
+      wx.chooseImage()({
+        success (res) {
+          const tempFilePaths = res.tempFilePaths
+          wx.uploadFile({
+            url: uploadUrl,
+            filePath: tempFilePaths[0],
+            name: 'file',
+            formData: {
+              'user': 'test'
+            },
+            success (res){
+              const data = res.data
+              //do something
+              console.log(data);
+            }
+          })
         },
-      });
-      task.onProgressUpdate((res) => {
-        this.setData({
-          [`fileList[${length}].percent`]: res.progress,
-        });
-      });
-    },
-    uploadImg() {
-      const { protocol, host, port } = this.data;
-      const uploadUrl = `${protocol}://${host}:${port}/bgmp/api/files/upload?Name=avatar`;
 
-      // 遍历图片列表，逐个上传
-      this.data.fileList.forEach((file) => {
-        wx.uploadFile({
-          url: uploadUrl,
-          filePath: file.url, // 图片路径
-          name: 'file', // 后端接受文件的参数名
-          formData: {}, // 可选的额外的 form data
-          success(res) {
-            const data = JSON.parse(res.data);
-            console.log('上传成功:', data);
-          },
-          fail(err) {
-            console.error('上传失败:', err);
-          }
-        });
-      });
-    }
+      })
+    },
   }
 });
 

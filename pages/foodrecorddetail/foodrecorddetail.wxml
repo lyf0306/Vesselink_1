@@ -56,7 +56,7 @@
     </t-upload>
   <view class="upload">
     <t-stepper defaultValue="3" theme="filled" bind:change="updateImgNum"/>
-    <t-button bind:tap="uploadImg">确认上传</t-button>
+    <t-button bind:tap="uploadFile">确认上传</t-button>
   </view>
 
 </view>
