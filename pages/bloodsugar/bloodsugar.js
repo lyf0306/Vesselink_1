@@ -457,6 +457,7 @@ Page({
                         // avg_sugar: avg_bg,
                         // percentage: percentage_,
                         existedData: existedData,
+                        showNoContentNote: existedData.length > 0?false:true,
                     });
                     // console.log(this.data.existedData);
                     option.series[0].data = existedData;
@@ -507,7 +508,8 @@ Page({
                     bgsToJSData(todayResults, true);
 
                     this.setData({
-                        predictedData: predictedData
+                        predictedData: predictedData,
+                        showPredictNote: predictedData.length > 0?true:false,
                     });
                     // console.log(this.data.predictedData);
                     option.series[1].data = predictedData;
@@ -538,29 +540,15 @@ Page({
     onTabsClick(e) {
         var selectedDate = this.data.dateList[e.detail.value].timeStamp;
         this.showBloodSugarData(selectedDate);
-        if (this.data.existedData.length > 0)
-            this.setData({
-                showNoContentNote: false,
-            });
-        else
-            this.setData({
-                showNoContentNote: true,
-            });
+
         if (e.detail.value == this.data.dateList.length - 1) {
             this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000), true);
-            if (this.data.predictedData.length > 0)
-                this.setData({
-                    showPredictNote: true,
-                });
-            else
-                this.setData({
-                    showPredictNote: false,
-                });
         } else {
             this.setData({
                 showPredictNote: false,
                 predictedData: ""
             });
+
         }
     },
 
