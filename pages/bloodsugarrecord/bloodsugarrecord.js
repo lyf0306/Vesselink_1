@@ -145,8 +145,7 @@ Page({
 
       submit: function() {
         wx.request({ // 调用接口
-            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=AddBg`,
-            // url: 'https://124.220.110.138:443/bgmp/api/user?Action=AddBg',            
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=AddBg`,          
             method: 'POST',
             header: {
               "Content-Type": "application/json",

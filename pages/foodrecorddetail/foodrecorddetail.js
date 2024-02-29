@@ -1,3 +1,4 @@
+var app = getApp();
 Component({
   options: {
     styleIsolation: 'apply-shared',
@@ -15,6 +16,8 @@ Component({
 
     fileList: [],
     imageNum:3,
+    imgId:'',//上传图片的id
+    predHid: false
   },
   methods: {
     // 处理用户输入事件
@@ -60,9 +63,57 @@ Component({
       this.setData({
         fileList: [...fileList, ...files], // 此时设置了 fileList 之后才会展示选择的图片
       });
+      console.log("upload begin");
+      this.data.fileList.forEach(file => this.uploadFile(file))
+    },
+    uploadFile(file) {
+      var that = this;
+      // const file = this.data.fileList[0]; 
 
-      // 方法2：每次选择图片都上传，展示每次上传图片的进度
-      // files.forEach(file => this.uploadFile(file))
+      const fs = wx.getFileSystemManager()
+      const ab = new ArrayBuffer(file.size);
+      // 打开文件
+      fs.open({
+          filePath: file.url,
+          flag: 'a+',
+          success(res) {
+              // 读取文件到 ArrayBuffer 中
+              fs.read({
+                  fd: res.fd,
+                  arrayBuffer: ab,
+                  length: file.size,
+                  success(res) {
+                      console.log("read successfully");
+                      console.log(res);
+                      wx.request({ // 调用接口
+                          url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
+                          method: 'POST',
+                          header: {
+                              "Content-Type": "image/jpeg",
+                              "x-api-key": wx.getStorageSync('token')
+                          },
+                          data: ab,
+                          success:(res) => { // 接口调用成功，获取token并缓存
+                          if(res.statusCode == 200) {
+                              console.log("request");
+                              console.log(res.data.message);
+                              that.setData({
+                                  imgId: res.data.message,
+                                  predHid: false
+                              });
+                              console.log("upload successfully");
+                            } else {
+                              console.log("upload unsuccessfully");
+                            }
+                          },
+                          fail() {
+                            console.log("upload unsuccessfully");
+                          }
+                      });
+                  }
+              })
+          }
+      });
     },
     handleRemove(e) {
       const { index } = e.detail;
@@ -80,55 +131,99 @@ Component({
       });
       // console.log(this.data.imageNum);
     },
-    uploadFile(file) {
-      const { protocol, host, port } = this.data;
-      const uploadUrl = `${protocol}://${host}:${port}/bgmp/api/files/upload?Name=avatar`;
+    segmentImg(){
+      const { protocol, host } = app.globalData;
+      const segmentUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
+      console.log(segmentUrl);
 
-      const { fileList } = this.data;
-
-      this.setData({
-        fileList: [...fileList, { ...file, status: 'loading' }],
-      });
-      const { length } = fileList;
-
-      const task = wx.uploadFile({
-        url: uploadUrl,
-        filePath: file.url,
-        name: 'file',
-        formData: { user: 'test' },
-        success: () => {
-          this.setData({
-            [`fileList[${length}].status`]: 'done',
-          });
+      // 图片上传成功后进行图片识别
+      // this.data.imgId = JSON.parse(res.data).message;
+      console.log(this.data.imgId);
+      // 显示
+      wx.showLoading({
+        title: '识别中',
+      });      
+      // wx.showToast({
+      //   title: '识别中',
+      //   icon: 'success',
+      // });  
+      wx.request({
+        url: segmentUrl,
+        method: 'POST',
+        header: {
+          "Content-Type": "application/json",
+          "x-api-key": wx.getStorageSync('token')
         },
-      });
-      task.onProgressUpdate((res) => {
-        this.setData({
-          [`fileList[${length}].percent`]: res.progress,
-        });
-      });
-    },
-    uploadImg() {
-      const { protocol, host, port } = this.data;
-      const uploadUrl = `${protocol}://${host}:${port}/bgmp/api/files/upload?Name=avatar`;
-
-      // 遍历图片列表，逐个上传
-      this.data.fileList.forEach((file) => {
-        wx.uploadFile({
-          url: uploadUrl,
-          filePath: file.url, // 图片路径
-          name: 'file', // 后端接受文件的参数名
-          formData: {}, // 可选的额外的 form data
-          success(res) {
-            const data = JSON.parse(res.data);
-            console.log('上传成功:', data);
-          },
-          fail(err) {
-            console.error('上传失败:', err);
-          }
-        });
+        data: {
+          "sid": this.data.imgId,
+          "num": this.data.imageNum
+        },
+        success: (secondApiRes) => {
+          console.log("第二个API调用响应:", secondApiRes);
+          // 隐藏
+          wx.hideLoading();
+          // wx.hideToast();
+        },
+        fail: (secondApiError) => {
+          console.log("第二个API调用失败:", secondApiError);
+          wx.hideLoading();
+        }
       });
     }
+    // uploadFile() {
+    //   const { protocol, host, port } = app.globalData;
+    //   const uploadUrl = `${protocol}://${host}/bgmp/api/files/upload?Name=avatar`;
+    //   const analyseUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
+
+    //   console.log(uploadUrl);
+    //   console.log(this.data.fileList);
+
+
+    //   wx.uploadFile({
+    //     url: uploadUrl,
+    //     filePath: this.data.fileList[0].url,
+    //     name: 'image',
+    //     header: {
+    //       "Content-Type": "image/jpeg", 
+    //       "x-api-key": wx.getStorageSync('token') // 设置请求头中的 token
+    //     },
+    //     // formData: { user: 'test' },
+    //     success: (res) => {
+    //       console.log(res);
+    //       // 检查图片上传是否成功（根据服务器响应调整）
+    //       if (res.statusCode == 200) {
+    //         // 图片上传成功后进行第二个API调用
+    //         this.data.sid = JSON.parse(res.data).message;
+    //         console.log(this.data.sid);            
+    //         wx.request({
+    //           url: analyseUrl,
+    //           method: 'POST',
+    //           header: {
+    //             // "Content-Type": "application/json",
+    //             "x-api-key": wx.getStorageSync('token')
+    //           },
+    //           data: {
+    //             "sid": this.data.sid,
+    //             "num": this.data.imageNum
+    //           },
+    //           success: (secondApiRes) => {
+    //             console.log("第二个API调用响应:", secondApiRes);
+    //             // 在此处理第二个API调用的响应
+    //           },
+    //           fail: (secondApiError) => {
+    //             console.log("第二个API调用失败:", secondApiError);
+    //             // 在此处理第二个API调用的失败
+    //           }
+    //         });
+    //       } else {
+    //         console.log("图片上传失败");
+    //       }
+    //     }
+    //   });
+    // },
+
+
+
   }
 });
 
