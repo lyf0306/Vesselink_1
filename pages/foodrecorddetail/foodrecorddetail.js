@@ -1,4 +1,8 @@
 var app = getApp();
+
+// const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
+// var swiperList = [];
+
 Component({
   options: {
     styleIsolation: 'apply-shared',
@@ -17,7 +21,23 @@ Component({
     fileList: [],
     imageNum:3,
     imgId:'',//上传图片的id
-    predHid: false
+    predHid: false,
+    dietId:43, // 图片时候后返回的dietId
+    segmentResults:[{food: 38, region: "54m154jcxx", top5: ["海参", "紫菜包饭", "玉米棒", "青椒", "皮蛋"]},
+    {food: 135, region: "54m154nb5x", top5: ["荞麦馒头", "馒头", "芝麻糊", "菜包", "南瓜紫薯馒头"]},
+    {food: 203, region: "54m154r685", top5: ["鸡蛋", "牛奶", "双皮奶", "豆浆", "汤圆"]},], // 分割后的识别结果
+
+    // 轮播图
+    swiperList:[],
+    currentImage: 0,
+    autoplay: false,
+    duration: 500,
+    interval: 0,
+
+    current: 0,
+
+    // 单选框
+    results:[],
   },
   methods: {
     // 处理用户输入事件
@@ -29,7 +49,7 @@ Component({
       console.log(this.data.userInput);
     },
     showPicker(e) {
-      const { mode } = e.currentTarget.dataset; // 从事件对象中获取模式值
+      const { mode } = e.currentImageTarget.dataset; // 从事件对象中获取模式值
       this.setData({
         mode,
         [`${mode}Visible`]: true,
@@ -159,71 +179,123 @@ Component({
           "num": this.data.imageNum
         },
         success: (secondApiRes) => {
-          console.log("第二个API调用响应:", secondApiRes);
+          console.log("segment sucessfully:", secondApiRes);
           // 隐藏
           wx.hideLoading();
           // wx.hideToast();
+          this.data.segmentResults = secondApiRes.data.message.results;
+          // this.setData({
+          //   segmentResults:message.results
+          // })
+          console.log(this.data.segmentResults);
+          this.dealImg();
         },
         fail: (secondApiError) => {
-          console.log("第二个API调用失败:", secondApiError);
+          console.log("segment failed:", secondApiError);
           wx.hideLoading();
         }
       });
+    },
+    // 处理图片地址，便于轮播图播放
+    dealImg() {
+      const { protocol, host } = app.globalData;
+      const swiperList = []; // 创建一个新的数组
+    
+      // 遍历 segmentResults 数组
+      this.data.segmentResults.forEach(result => {
+        const imgUrl = `${protocol}://${host}/bgmp/api/files/download?Sid=${result.region}`;
+        console.log(imgUrl);
+        swiperList.push({
+          value: imgUrl
+        });
+        this.data.results.push(0);
+      });
+    
+      // 使用 setData 更新 swiperList
+      this.setData({
+        swiperList: swiperList
+      });
+    
+      console.log(this.data.swiperList);
+    },
+    // 轮播图翻页事件
+    swiperChange(e) {
+      const currentImage = e.detail.current;
+      // console.log(currentImage)
+
+      const currentImageValue = this.data.results[this.data.currentImage];
+      if (currentImageValue !== undefined) {
+        // 将currentImageValue对应的单选框设定为选中状态
+        this.setData({
+          currentImage: currentImage,
+          current: currentImageValue
+        });
+      }else{
+        this.setData({
+          current: 0
+        });
+      }
+
+
+      
+    },
+
+    // 单选框选中事件
+    radioChange(e) {
+      const value = e.detail.value;
+      const results = this.data.results;
+      results[this.data.currentImage] = value; // 根据索引存储选中的值
+      this.setData({
+        results: results,
+        current: value
+      });
+      console.log("results is ", this.data.results);
+    },
+
+    // 进行营养成分分析
+    nutritionAnalysis(){
+      const segmentResults = this.data.segmentResults;
+      const results = this.data.results;
+      const foods = [];
+      for(var i=0;i<segmentResults.length;i++){
+        foods.push({
+          food:segmentResults[i].food,
+          region:segmentResults[i].region,
+          name:segmentResults[i].top5[results[i]]
+        })
+      }
+      // console.log(foods);
+      const queryHeader = {
+        dietId:this.data.dietId,
+        foods:foods
+      };
+      // console.log(queryHeader);
+
+      // 进行营养成分分析
+      const { protocol, host } = app.globalData;
+      const nutritionUrl = `${protocol}://${host}/bgmp/api/diet?Action=Nutrition`
+      console.log(nutritionUrl);
+
+      wx.request({
+        url: nutritionUrl,
+        method: 'POST',
+        header: {
+          "Content-Type": "application/json",
+          "x-api-key": wx.getStorageSync('token')
+        },
+        data: queryHeader,
+        success: (res) => {
+          console.log("analysis nutrition sucessfully:", res);
+          // 隐藏
+          // wx.hideLoading();
+          // wx.hideToast();
+
+        },
+        fail: (res) => {
+          console.log("segment failed:", res);
+        }
+      });
     }
-    // uploadFile() {
-    //   const { protocol, host, port } = app.globalData;
-    //   const uploadUrl = `${protocol}://${host}/bgmp/api/files/upload?Name=avatar`;
-    //   const analyseUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
-
-    //   console.log(uploadUrl);
-    //   console.log(this.data.fileList);
-
-
-    //   wx.uploadFile({
-    //     url: uploadUrl,
-    //     filePath: this.data.fileList[0].url,
-    //     name: 'image',
-    //     header: {
-    //       "Content-Type": "image/jpeg", 
-    //       "x-api-key": wx.getStorageSync('token') // 设置请求头中的 token
-    //     },
-    //     // formData: { user: 'test' },
-    //     success: (res) => {
-    //       console.log(res);
-    //       // 检查图片上传是否成功（根据服务器响应调整）
-    //       if (res.statusCode == 200) {
-    //         // 图片上传成功后进行第二个API调用
-    //         this.data.sid = JSON.parse(res.data).message;
-    //         console.log(this.data.sid);            
-    //         wx.request({
-    //           url: analyseUrl,
-    //           method: 'POST',
-    //           header: {
-    //             // "Content-Type": "application/json",
-    //             "x-api-key": wx.getStorageSync('token')
-    //           },
-    //           data: {
-    //             "sid": this.data.sid,
-    //             "num": this.data.imageNum
-    //           },
-    //           success: (secondApiRes) => {
-    //             console.log("第二个API调用响应:", secondApiRes);
-    //             // 在此处理第二个API调用的响应
-    //           },
-    //           fail: (secondApiError) => {
-    //             console.log("第二个API调用失败:", secondApiError);
-    //             // 在此处理第二个API调用的失败
-    //           }
-    //         });
-    //       } else {
-    //         console.log("图片上传失败");
-    //       }
-    //     }
-    //   });
-    // },
-
-
-
   }
 });
 
@@ -243,7 +315,6 @@ function formatTime(date) {
   var seconds = padZero(date.getSeconds());
   return hours + ':' + minutes + ':' + seconds;
 }
-
 
 // 自定义函数，补零
 function padZero(num) {

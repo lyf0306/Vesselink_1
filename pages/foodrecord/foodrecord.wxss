@@ -12,7 +12,7 @@
 
 .meal-item {
   width: 100%; 
-  height: 80px;
+  /* height: 80px; */
   margin-bottom: 20px;
   background-color: #ffffff; /* 设置小矩形框的背景颜色为浅绿色 */
   border-radius: 10px; /* 设置小矩形框的圆角 */
@@ -23,6 +23,7 @@
   flex-direction: column; /* 设置为纵向布局 */
   justify-content: center; /* 水平居中 */
   align-items: center; 
+  padding:20rpx;
 }
 
 .title {
@@ -30,6 +31,41 @@
 }
 
 .addMealInfo {
-  width: 90%;
-  --td-button-default-bg-color: #9ff3bf; 
+  width: 95%;
+  --td-button-default-bg-color: #b4f0cb; 
 }
+
+.mealCard {
+  width: 87%; 
+  height: 300rpx; 
+  background-color: #ecdecb; 
+  border-radius: 10px; 
+
+  padding: 0 30rpx;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detailedInfoCard{
+  width: 50%; 
+  height: 240rpx; 
+  border-radius: 10px; 
+  /* background-color: rgb(200, 214, 209); */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dietNutritionCard{
+  width: 100%; 
+  height: 65rpx; 
+  /* background-color: rgb(140, 221, 108); */
+
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+}
+

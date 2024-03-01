@@ -6,6 +6,10 @@
     "t-button": "tdesign-miniprogram/button/button",
     "t-date-time-picker": "tdesign-miniprogram/date-time-picker/date-time-picker",
     "t-upload": "tdesign-miniprogram/upload/upload",
-    "t-stepper": "tdesign-miniprogram/stepper/stepper"
+    "t-stepper": "tdesign-miniprogram/stepper/stepper",
+    "t-radio-group": "tdesign-miniprogram/radio-group/radio-group",
+    "t-radio": "tdesign-miniprogram/radio/radio",
+    "t-image": "tdesign-miniprogram/image/image",
+    "t-swiper": "tdesign-miniprogram/swiper/swiper"
   }
 }

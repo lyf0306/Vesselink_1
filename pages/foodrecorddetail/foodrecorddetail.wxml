@@ -1,9 +1,9 @@
 <view class="wrapper">
   <view class="textarea-example">
-    <text class="textarea-example__label">餐食信息</text>
+    <!-- <text class="textarea-example__label">餐食信息</text> -->
     <t-textarea
       t-class="external-class"
-      placeholder="请输入简要描述（例如：两个鸡蛋）"
+      placeholder="请输入简要描述（例如：鸡蛋 牛奶 面包）"
       bordered
       maxlength="50"
       disableDefaultPadding="{{true}}"
@@ -39,7 +39,6 @@
     bindcancel="hidePicker"
   />
 
-
   <view class="button-row">
     <t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
     <t-button size="small" icon="time" bind:tap="showPicker"
@@ -54,9 +53,35 @@
       class="image-upload"
     >
     </t-upload>
-  <view class="upload">
+  <view class="segment">
     <t-stepper defaultValue="3" theme="filled" bind:change="updateImgNum"/>
-    <t-button bind:tap="segmentImg">确认上传</t-button>
+    <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
   </view>
+
+  <!-- <view class="chooseFood">
+    <t-image src="https://ericwvi.site/bgmp/api/files/download?Sid=54h368c11h" width="200" height="200" shape="round" aria-label="食物" />
+  </view> -->
+
+  <t-swiper
+    current="{{currentImage}}"
+    autoplay="{{autoplay}}"
+    duration="{{duration}}"
+    interval="{{interval}}"
+    list="{{swiperList}}"
+    navigation="{{ { type: 'dots-bar',showControls: true } }}"
+    wx:if="{{swiperList.length > 0}}"
+    bind:change="swiperChange"
+  />
+
+  <view wx:if="{{swiperList.length > 0}}">
+    <t-radio-group t-class="theme-card" bind:change="radioChange"  value="{{current}}">
+        <t-radio wx:for="{{5}}" wx:key="index"
+        label="{{segmentResults[currentImage].top5[index]}}" value="{{index}}" />
+    </t-radio-group>
+    <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
+  </view>
+    
+  
+
 
 </view>

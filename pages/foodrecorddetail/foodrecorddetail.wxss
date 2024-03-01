@@ -15,7 +15,7 @@
 
 .textarea-example {
   width: 90%; /* 设置 textarea-example 的宽度为页面宽度的90% */
-  height: 150rpx;
+  height: 100rpx;
   padding: 32rpx 32rpx 48rpx;
   margin-bottom: 30rpx;
 }
@@ -44,19 +44,20 @@
 .button-row {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 30rpx;
+  /* margin-bottom: 30rpx; */
 }
 
 .picker-button{
   width: 40%;
-  --td-button-default-bg-color: #bbd8c6; 
+  --td-button-default-bg-color: #cae2d4; 
 }
 
-.upload{
+.segment{
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 30rpx;
 }
 
 .image-upload{
@@ -65,3 +66,34 @@
   margin-bottom: 40rpx;
   width: 1000rpx;
 }
+
+.segmentButton{
+  width:90%;
+  --td-button-default-bg-color: #bbd8c8; 
+}
+
+.chooseFood {
+  width: 90%;
+  height: 500rpx;
+  background-color: #cee0c6;
+  border-radius: 10rpx;
+  margin: 0 auto; /* 水平居中 */
+  text-align: center;
+}
+
+.theme-card t-radio{
+  --td-radio-bg-color:rgb(194, 219, 194);
+}
+
+.img {
+  width: 50%;
+  height: 100%;
+}
+
+.saveDietButton{
+  /* width:90%; */
+  --td-button-default-bg-color: #b8d4c4; 
+}
+
+
+
