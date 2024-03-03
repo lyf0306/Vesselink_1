@@ -1,31 +1,33 @@
 var app = getApp();
 
-// const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
-// var swiperList = [];
-
 Component({
   options: {
     styleIsolation: 'apply-shared',
   },
   data: {
     userInput: '',
-
     style: 'height: 150rpx',
-
     mode: '',
     dateVisible: false,
     date: formatDate(new Date()), // 使用自定义函数格式化当前时间
     secondVisible: false,
     second: formatTime(new Date()), // 使用自定义函数格式化当前时间
 
+    // 对话框（提示输入title）
+    confirmBtn: { content: '知道了', variant: 'base' },
+    dialogVisibility: false,
+    dialogContent: '',
+
     fileList: [],
     imageNum:3,
     imgId:'',//上传图片的id
     predHid: false,
-    dietId:43, // 图片时候后返回的dietId
-    segmentResults:[{food: 38, region: "54m154jcxx", top5: ["海参", "紫菜包饭", "玉米棒", "青椒", "皮蛋"]},
-    {food: 135, region: "54m154nb5x", top5: ["荞麦馒头", "馒头", "芝麻糊", "菜包", "南瓜紫薯馒头"]},
-    {food: 203, region: "54m154r685", top5: ["鸡蛋", "牛奶", "双皮奶", "豆浆", "汤圆"]},], // 分割后的识别结果
+    dietId: '', // 图片时候后返回的dietId
+    segmentResults:[], // 分割后的识别结果
+
+    // {food: 38, region: "54m154jcxx", top5: ["海参", "紫菜包饭", "玉米棒", "青椒", "皮蛋"]},
+    // {food: 135, region: "54m154nb5x", top5: ["荞麦馒头", "馒头", "芝麻糊", "菜包", "南瓜紫薯馒头"]},
+    // {food: 203, region: "54m154r685", top5: ["鸡蛋", "牛奶", "双皮奶", "豆浆", "汤圆"]},
 
     // 轮播图
     swiperList:[],
@@ -70,11 +72,9 @@ Component({
 
       this.hidePicker();
     },
-
     onColumnChange(e) {
       console.log('pick', e?.detail?.value);
     },
-
     handleAdd(e) {
       const { fileList } = this.data;
       const { files } = e.detail;
@@ -151,7 +151,28 @@ Component({
       });
       // console.log(this.data.imageNum);
     },
+    showDialog(dialogContent){
+      this.setData({
+        dialogVisibility: true,
+        dialogContent: dialogContent
+      });
+    },
+    closeDialog(){
+      this.setData({
+        dialogVisibility: false
+      });
+    },
     segmentImg(){
+      if(this.data.userInput === ''){
+        console.log("input the comment first, please");
+        this.showDialog("请先填写餐食描述信息");
+        return;
+      }
+      if(this.data.imgId === ''){
+        console.log("upload the image first, please");
+        this.showDialog("请先上传图片并选择食物数量");
+        return;
+      }
       const { protocol, host } = app.globalData;
       const segmentUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
       console.log(segmentUrl);
@@ -183,12 +204,18 @@ Component({
           // 隐藏
           wx.hideLoading();
           // wx.hideToast();
-          this.data.segmentResults = secondApiRes.data.message.results;
-          // this.setData({
-          //   segmentResults:message.results
-          // })
-          console.log(this.data.segmentResults);
-          this.dealImg();
+          if(secondApiRes.data.code === 200){
+            this.data.segmentResults = secondApiRes.data.message.results;
+            this.setData({
+              segmentResults:secondApiRes.data.message.results,
+              dietId:secondApiRes.data.message.dietId
+            })
+            console.log(this.data.segmentResults);
+            this.dealImg();
+            
+          }else{
+            console.log(secondApiRes.data.message);
+          }
         },
         fail: (secondApiError) => {
           console.log("segment failed:", secondApiError);
@@ -276,6 +303,11 @@ Component({
       const nutritionUrl = `${protocol}://${host}/bgmp/api/diet?Action=Nutrition`
       console.log(nutritionUrl);
 
+      // 显示
+      wx.showLoading({
+        title: '保存中',
+      });   
+
       wx.request({
         url: nutritionUrl,
         method: 'POST',
@@ -287,9 +319,30 @@ Component({
         success: (res) => {
           console.log("analysis nutrition sucessfully:", res);
           // 隐藏
-          // wx.hideLoading();
+          wx.hideLoading();
           // wx.hideToast();
 
+          // 上传diet的描述信息和时间
+          const detailInfo = {
+            "dietId": this.data.dietId,
+            "comment": this.data.userInput,
+            "eatAt": new Date(this.data.date + ' ' +this.data.second).getTime(),
+          }
+          wx.request({
+            url: `${protocol}://${host}/bgmp/api/diet?Action=SetDetail`,
+            method: 'POST',
+            header: {
+              "Content-Type": "application/json",
+              "x-api-key": wx.getStorageSync('token')
+            },
+            data:detailInfo,
+            success: (res) =>{
+              console.log("detailed diet information upload successfully",res);
+            },
+            fail:(res)=>{
+              console.log("detailed diet information upload failed",res)
+            }
+          })
         },
         fail: (res) => {
           console.log("segment failed:", res);

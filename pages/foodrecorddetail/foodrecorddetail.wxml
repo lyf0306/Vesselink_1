@@ -5,7 +5,7 @@
       t-class="external-class"
       placeholder="请输入简要描述（例如：鸡蛋 牛奶 面包）"
       bordered
-      maxlength="50"
+      maxlength="10"
       disableDefaultPadding="{{true}}"
       indicator
       style="{{style}}"
@@ -43,6 +43,12 @@
     <t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
     <t-button size="small" icon="time" bind:tap="showPicker"
     data-mode="second" class="picker-button">{{second}}</t-button>
+    <t-dialog
+      visible="{{dialogVisibility}}"
+      content="{{dialogContent}}"
+      confirm-btn="{{ confirmBtn }}"
+      bind:confirm="closeDialog"
+    />
   </view>
   <t-upload
       mediaType="{{['video','image']}}"
@@ -52,7 +58,7 @@
       bind:remove="handleRemove"
       class="image-upload"
     >
-    </t-upload>
+  </t-upload>
   <view class="segment">
     <t-stepper defaultValue="3" theme="filled" bind:change="updateImgNum"/>
     <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
