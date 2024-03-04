@@ -1,3 +1,6 @@
+page{
+    --td-button-default-bg-color: #b8d8c4; 
+}
 .wrapper {
   position: absolute;
   top: 50%; /* 将元素顶部定位到屏幕中央 */
@@ -49,7 +52,6 @@
 
 .picker-button{
   width: 40%;
-  --td-button-default-bg-color: #bbd8c6; 
 }
 
 .upload{
@@ -60,8 +62,11 @@
 }
 
 .image-upload{
-  margin-left: 235rpx;
+    margin-top: 40rpx;
+    margin-bottom: 40rpx;
+
+  /* margin-left: 235rpx;
   margin-top: 40rpx;
   margin-bottom: 40rpx;
-  width: 1000rpx;
+  width: 1000rpx; */
 }

@@ -4,6 +4,10 @@ Component({
     styleIsolation: 'apply-shared',
   },
   data: {
+    gridConfig: {
+        column: 1,
+      },
+
     userInput: '',
 
     style: 'height: 150rpx',
