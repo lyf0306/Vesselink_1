@@ -46,20 +46,22 @@
     data-mode="second" class="picker-button">{{second}}</t-button>
   </view>
 
+<view class="image-upload">
   <t-upload
       mediaType="{{['image']}}"
       max="{{2}}"
       files="{{fileList}}"
       bind:add="handleAdd"
       bind:remove="handleRemove"
-      class="image-upload"
+      
       gridConfig="{{gridConfig}}"
     >
     </t-upload>
+</view>
 
   <view class="upload">
     <t-stepper defaultValue="3" theme="filled" bind:change="updateImgNum"/>
-    <t-button bind:tap="segmentImg">确认上传</t-button>
+    <t-button class="upload-button" bind:tap="segmentImg">确认上传</t-button>
   </view>
 
 </view>
