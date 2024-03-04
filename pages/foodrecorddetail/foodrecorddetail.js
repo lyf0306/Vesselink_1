@@ -2,9 +2,13 @@ var app = getApp();
 
 Component({
   options: {
-    styleIsolation: 'apply-shared',
+    // styleIsolation: 'apply-shared',
   },
   data: {
+    gridConfig: {
+        column: 1,
+      },
+
     userInput: '',
     style: 'height: 150rpx',
     mode: '',
@@ -48,7 +52,7 @@ Component({
       this.setData({
         userInput: value // 将用户输入的内容保存到 data 中
       });
-      console.log(this.data.userInput);
+    //   console.log(this.data.userInput);
     },
     showPicker(e) {
       const { mode } = e.currentImageTarget.dataset; // 从事件对象中获取模式值

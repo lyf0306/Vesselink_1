@@ -50,13 +50,16 @@
       bind:confirm="closeDialog"
     />
   </view>
+
+<view class="image-upload">
   <t-upload
-      mediaType="{{['video','image']}}"
+      mediaType="{{['image']}}"
       max="{{1}}"
       files="{{fileList}}"
       bind:add="handleAdd"
       bind:remove="handleRemove"
-      class="image-upload"
+      
+      gridConfig="{{gridConfig}}"
     >
   </t-upload>
   <view class="segment">
