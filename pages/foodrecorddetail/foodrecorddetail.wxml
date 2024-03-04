@@ -58,12 +58,13 @@
       bind:add="handleAdd"
       bind:remove="handleRemove"
       class="image-upload"
+      gridConfig="{{gridConfig}}"
     >
   </t-upload>
 
   <view class="segment">
     <t-stepper defaultValue="3" theme="filled" bind:change="updateImgNum"/>
-    <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
+    <t-button  bind:tap="segmentImg" class="segmentButton">上传</t-button>
   </view>
 
   <t-swiper
