@@ -1,4 +1,5 @@
 var app = getApp();
+import Message from 'tdesign-miniprogram/message/index';
 
 Component({
   options: {
@@ -343,6 +344,15 @@ Component({
             data:detailInfo,
             success: (res) =>{
               console.log("detailed diet information upload successfully",res);
+              Message.success({
+                context: this,
+                offset: [20, 32],
+                duration: 5000,
+                content: '饮食信息保存成功',
+              });
+              wx.navigateTo({
+                url: '/pages/foodrecord/foodrecord',
+              });
             },
             fail:(res)=>{
               console.log("detailed diet information upload failed",res)

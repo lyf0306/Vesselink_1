@@ -11,6 +11,7 @@
     "t-radio": "tdesign-miniprogram/radio/radio",
     "t-image": "tdesign-miniprogram/image/image",
     "t-swiper": "tdesign-miniprogram/swiper/swiper",
-    "t-dialog": "tdesign-miniprogram/dialog/dialog"
+    "t-dialog": "tdesign-miniprogram/dialog/dialog",
+    "t-message": "tdesign-miniprogram/message/message"
   }
 }

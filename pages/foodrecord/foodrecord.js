@@ -68,7 +68,7 @@ Page({
       };
 
       // 输出修改后的 timePeriod 对象
-      console.log(timePeriod);
+      // console.log(timePeriod);
 
       wx.request({
         url: dietsUrl,
@@ -84,7 +84,7 @@ Page({
             const diets = res.data.message;
             diets.forEach(diet =>{
               const mealType = this.getMealType(diet.time);
-              console.log(mealType);
+              // console.log(mealType);
               const comment = diet.comment;
               const dietImgUrl = `${protocol}://${host}/bgmp/api/files/download?Sid=${diet.picId}`;
 
@@ -93,7 +93,7 @@ Page({
               var fatMass = 0;
               // 循环遍历每个食物的营养信息
               const foods = diet.foods;
-              console.log(foods);
+              // console.log(foods);
               if(foods !== null){
                 foods.forEach(food =>{
                   food.nutrition.forEach(nutrient => {
@@ -127,7 +127,7 @@ Page({
                 this.setData({
                   dietInfo:this.data.dietInfo
                 })
-                console.log(this.data.dietInfo);
+                // console.log(this.data.dietInfo);
               }
             })
           }else{
