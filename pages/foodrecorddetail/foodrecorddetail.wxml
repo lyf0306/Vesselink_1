@@ -1,17 +1,16 @@
 <view class="wrapper">
   <view class="textarea-example">
-    <!-- <text class="textarea-example__label">餐食信息</text> -->
     <t-textarea
       t-class="external-class"
       placeholder="请输入简要描述（例如：鸡蛋 牛奶 面包）"
       bordered
-      maxlength="10"
+      maxlength="50"
       disableDefaultPadding="{{true}}"
       indicator
       style="{{style}}"
       value="{{userInput}}"
       clearable
-      bind:change="handleInput"
+      bind:blur="handleInput"
     />
 
   </view>
@@ -51,25 +50,21 @@
     />
   </view>
 
-<view class="image-upload">
+
   <t-upload
-      mediaType="{{['image']}}"
+      mediaType="{{['video','image']}}"
       max="{{1}}"
       files="{{fileList}}"
       bind:add="handleAdd"
       bind:remove="handleRemove"
-      
-      gridConfig="{{gridConfig}}"
+      class="image-upload"
     >
   </t-upload>
+
   <view class="segment">
     <t-stepper defaultValue="3" theme="filled" bind:change="updateImgNum"/>
     <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
   </view>
-
-  <!-- <view class="chooseFood">
-    <t-image src="https://ericwvi.site/bgmp/api/files/download?Sid=54h368c11h" width="200" height="200" shape="round" aria-label="食物" />
-  </view> -->
 
   <t-swiper
     current="{{currentImage}}"
@@ -89,8 +84,4 @@
     </t-radio-group>
     <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
   </view>
-    
-  
-
-
 </view>

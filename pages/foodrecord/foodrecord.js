@@ -92,40 +92,43 @@ Page({
               var carbohydratesMass = 0;
               var fatMass = 0;
               // 循环遍历每个食物的营养信息
-              diet.foods.forEach(food =>{
-                food.nutrition.forEach(nutrient => {
-                  // 去除单位 "g"，然后将营养质量值转换为数值类型
-                  const value = parseFloat(nutrient.value.replace('g', '')); // 将字符串转换为浮点数
-                  // 根据关键字判断营养素类型，并累加到相应的质量变量中
-                  switch (nutrient.key) {
-                      case "蛋白质":
-                          proteinMass += value;
-                          break;
-                      case "碳水化合物":
-                          carbohydratesMass += value;
-                          break;
-                      case "脂肪":
-                          fatMass += value;
-                          break;
-                      default:
-                          // 其他情况忽略
-                          break;
-                  }
-                });
-              })
-
-              // 修改dietInfo
-              this.data.dietInfo[mealType] = {
-                comment: comment,
-                dietImgUrl: dietImgUrl,
-                proteinMass: parseFloat(proteinMass.toFixed(1)),
-                carbohydratesMass: parseFloat(carbohydratesMass.toFixed(1)),
-                fatMass: parseFloat(fatMass.toFixed(1))
+              const foods = diet.foods;
+              console.log(foods);
+              if(foods !== null){
+                foods.forEach(food =>{
+                  food.nutrition.forEach(nutrient => {
+                    // 去除单位 "g"，然后将营养质量值转换为数值类型
+                    const value = parseFloat(nutrient.value.replace('g', '')); // 将字符串转换为浮点数
+                    // 根据关键字判断营养素类型，并累加到相应的质量变量中
+                    switch (nutrient.key) {
+                        case "蛋白质":
+                            proteinMass += value;
+                            break;
+                        case "碳水化合物":
+                            carbohydratesMass += value;
+                            break;
+                        case "脂肪":
+                            fatMass += value;
+                            break;
+                        default:
+                            // 其他情况忽略
+                            break;
+                    }
+                  });
+                })
+                // 修改dietInfo
+                this.data.dietInfo[mealType] = {
+                  comment: comment,
+                  dietImgUrl: dietImgUrl,
+                  proteinMass: parseFloat(proteinMass.toFixed(1)),
+                  carbohydratesMass: parseFloat(carbohydratesMass.toFixed(1)),
+                  fatMass: parseFloat(fatMass.toFixed(1))
+                }
+                this.setData({
+                  dietInfo:this.data.dietInfo
+                })
+                console.log(this.data.dietInfo);
               }
-              this.setData({
-                dietInfo:this.data.dietInfo
-              })
-              console.log(this.data.dietInfo);
             })
           }else{
             console.log("diet got failed",res);

@@ -52,10 +52,10 @@ Component({
       this.setData({
         userInput: value // 将用户输入的内容保存到 data 中
       });
-    //   console.log(this.data.userInput);
+      console.log(this.data.userInput);
     },
     showPicker(e) {
-      const { mode } = e.currentImageTarget.dataset; // 从事件对象中获取模式值
+      const { mode } = e.currentTarget.dataset; // 从事件对象中获取模式值
       this.setData({
         mode,
         [`${mode}Visible`]: true,
@@ -330,8 +330,9 @@ Component({
           const detailInfo = {
             "dietId": this.data.dietId,
             "comment": this.data.userInput,
-            "eatAt": new Date(this.data.date + ' ' +this.data.second).getTime(),
+            "eatAt": Math.floor(new Date(this.data.date + 'T' +this.data.second).getTime() / 1000),
           }
+          console.log(detailInfo);
           wx.request({
             url: `${protocol}://${host}/bgmp/api/diet?Action=SetDetail`,
             method: 'POST',
