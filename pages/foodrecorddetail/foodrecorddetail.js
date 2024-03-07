@@ -88,12 +88,12 @@ Component({
       this.setData({
         fileList: [...fileList, ...files], // 此时设置了 fileList 之后才会展示选择的图片
       });
-      console.log("upload begin");
-      this.data.fileList.forEach(file => this.uploadFile(file))
+      // console.log(this.data.fileList);
+      this.data.fileList.forEach(file => this.uploadFile(file));
     },
     uploadFile(file) {
+      console.log("upload begin", file);
       var that = this;
-      // const file = this.data.fileList[0]; 
 
       const fs = wx.getFileSystemManager()
       const ab = new ArrayBuffer(file.size);
@@ -101,15 +101,14 @@ Component({
       fs.open({
           filePath: file.url,
           flag: 'a+',
-          success(res) {
-              // 读取文件到 ArrayBuffer 中
+          success:(res) => {
+            console.log("open file successfully");
               fs.read({
                   fd: res.fd,
                   arrayBuffer: ab,
                   length: file.size,
-                  success(res) {
-                      console.log("read successfully");
-                      console.log(res);
+                  success:(res) => {
+                      console.log("read successfully",res);
                       wx.request({ // 调用接口
                           url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
                           method: 'POST',
@@ -119,24 +118,30 @@ Component({
                           },
                           data: ab,
                           success:(res) => { // 接口调用成功，获取token并缓存
-                          if(res.statusCode == 200) {
-                              console.log("request");
-                              console.log(res.data.message);
-                              that.setData({
-                                  imgId: res.data.message,
-                                  predHid: false
-                              });
-                              console.log("upload successfully");
-                            } else {
-                              console.log("upload unsuccessfully");
-                            }
-                          },
+                            if(res.statusCode == 200) {
+                                console.log("request");
+                                console.log(res.data.message);
+                                that.setData({
+                                    imgId: res.data.message,
+                                    predHid: false
+                                });
+                                console.log("upload successfully");
+                              } else {
+                                console.log("upload unsuccessfully");
+                              }
+                            },
                           fail() {
                             console.log("upload unsuccessfully");
                           }
                       });
+                  },
+                  fail(res){
+                    console.log("read failed",res);
                   }
               })
+          },
+          fail:(res)=>{
+            console.log("open file failed",res);
           }
       });
     },
