@@ -15,7 +15,7 @@
     height: 95vh;
     border-radius: 20px;
     /* background-color: #dcebe3; */
-    background-color: #e4cfb4;
+    background-color: white;
     display: flex;
     flex-direction: column;
 }
