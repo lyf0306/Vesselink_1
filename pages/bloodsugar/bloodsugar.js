@@ -451,7 +451,8 @@ Page({
                 // console.log(res);
                 if (res.statusCode == 200) {
                     var bgs = startToCurrentFilter(res.data.message.bgs);
-                    console.log(bgs);
+                    // console.log(bgs);
+                    
                     bgsToJSData(bgs);
                     this.setData({
                         // avg_sugar: avg_bg,

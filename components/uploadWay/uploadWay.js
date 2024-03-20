@@ -41,6 +41,9 @@ Component({
             this.setData({ showMultiBtn: false });
             switch(buttonInfo.content){
                 case '文件上传':
+                    wx.navigateTo({
+                        url: '../../pages/bloodsugarfile/bloodsugarfile',
+                    })
                     break;
                 case '手动输入':
                     wx.navigateTo({

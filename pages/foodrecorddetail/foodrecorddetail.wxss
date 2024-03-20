@@ -6,15 +6,11 @@
 .wrapper {
     position: absolute;
     top: 50%;
-    /* 将元素顶部定位到屏幕中央 */
     left: 50%;
-    /* 将元素左侧定位到屏幕中央 */
     transform: translate(-50%, -50%);
-    /* 使用transform将元素向左上方移动自身宽高的一半，使其在屏幕中央 */
     width: 95vw;
     height: 95vh;
     border-radius: 20px;
-    /* background-color: #dcebe3; */
     background-color: white;
     display: flex;
     flex-direction: column;

@@ -1,0 +1,13 @@
+{
+    "usingComponents": {
+        "t-cell": "tdesign-miniprogram/cell/cell",
+        "t-badge": "tdesign-miniprogram/badge/badge",
+        "t-switch": "tdesign-miniprogram/switch/switch",
+        "t-icon": "tdesign-miniprogram/icon/icon",
+        "t-radio-group": "tdesign-miniprogram/radio-group/radio-group",
+        "t-radio": "tdesign-miniprogram/radio/radio",
+        "t-divider": "tdesign-miniprogram/divider/divider",
+        "t-button": "tdesign-miniprogram/button/button",
+        "t-message": "tdesign-miniprogram/message/message"
+    }
+}
