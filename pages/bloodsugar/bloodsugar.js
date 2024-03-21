@@ -193,9 +193,15 @@ let option = {
     },
     tooltip: {
         show: true,
-        // axisPointer: {
-        //     type: 'cross'
-        // }
+        //坐标轴触发
+        //trigger:'cross',
+        trigger:'axis',
+        //指示器线型
+        axisPointer: {
+            type: 'line',
+            axis:'x',
+            snap:true
+        }
     },
 
     dataZoom: [{
@@ -340,7 +346,8 @@ let option = {
                     position: "end" //将警示值放在哪个位置，三个值“start”,"middle","end" 开始 中点 结束
                 },
                 data: [{
-                        silent: true, //鼠标悬停事件 true没有，false有
+                        name: "高值警戒",
+                        silent: false, //鼠标悬停事件 true没有，false有
                         lineStyle: { //警戒线的样式 ，虚实 颜色
                             type: "solid", //样式  solid 和 dotted
                             color: "#6eba99",
@@ -349,7 +356,8 @@ let option = {
                         yAxis: 3.9 // 警戒线的标注值，可以有多个yAxis,多条警示线 或者采用 {type : 'average', name: '平均值'}，type值有 max min average，分为最大，最小，平均值
                     },
                     {
-                        silent: true, //鼠标悬停事件 true没有，false有
+                        name: "低值警戒",
+                        silent: false, //鼠标悬停事件 true没有，false有
                         lineStyle: { //警戒线的样式 ，虚实 颜色
                             type: "solid", //样式  solid 和 dotted
                             color: "#6eba99",
@@ -452,13 +460,13 @@ Page({
                 if (res.statusCode == 200) {
                     var bgs = startToCurrentFilter(res.data.message.bgs);
                     // console.log(bgs);
-                    
+
                     bgsToJSData(bgs);
                     this.setData({
                         // avg_sugar: avg_bg,
                         // percentage: percentage_,
                         existedData: existedData,
-                        showNoContentNote: existedData.length > 0?false:true,
+                        showNoContentNote: existedData.length > 0 ? false : true,
                     });
                     // console.log(this.data.existedData);
                     option.series[0].data = existedData;
@@ -510,7 +518,7 @@ Page({
 
                     this.setData({
                         predictedData: predictedData,
-                        showPredictNote: predictedData.length > 0?true:false,
+                        showPredictNote: predictedData.length > 0 ? true : false,
                     });
                     // console.log(this.data.predictedData);
                     option.series[1].data = predictedData;
