@@ -195,12 +195,12 @@ let option = {
         show: true,
         //坐标轴触发
         //trigger:'cross',
-        trigger:'axis',
+        trigger: 'axis',
         //指示器线型
         axisPointer: {
             type: 'line',
-            axis:'x',
-            snap:true
+            axis: 'x',
+            snap: true
         }
     },
 
@@ -507,12 +507,14 @@ Page({
                 // console.log(res);
                 if (res.statusCode == 200) {
                     var results = res.data.message;
-                    results = results.filter(item => {
-                        var currentTime = parseInt(new Date().getTime() / 1000);
-                        var res = item.time > currentTime;
-                        item.value = (item.value / 18).toFixed(1);
-                        return res;
-                    });
+                    if (results.length > 0) {
+                        results = results.filter(item => {
+                            var currentTime = parseInt(new Date().getTime() / 1000);
+                            var res = item.time > currentTime;
+                            item.value = (item.value / 18).toFixed(1);
+                            return res;
+                        });
+                    }
                     var todayResults = currentToEndFilter(results);
                     bgsToJSData(todayResults, true);
 

@@ -40,7 +40,7 @@ Page({
                             });
                         },300)
                     } else {
-                        console.log("dfsafsdafasdfa");
+                        // console.log("dfsafsdafasdfa");
                         wx.showModal({
                           title: '登陆错误',
                           content: "抱歉，我们将尽快检修",
