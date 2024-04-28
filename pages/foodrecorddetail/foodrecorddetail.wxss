@@ -1,20 +1,19 @@
 /* page {
-    --td-button-default-bg-color: #b8d8c4;  */
-    /* border-color: rgb(231, 189, 189);
+    --td-button-default-bg-color: #b8d8c4; 
+    border-color: rgb(231, 189, 189);
 } */
 
 .wrapper {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 95vw;
-    height: 95vh;
-    border-radius: 20px;
-    /* background-color: #dcebe3; */
-    background-color: #aeafa7;
-    display: flex;
-    flex-direction: column;
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    width: 95vw; 
+    height: 95vh; 
+    border-radius: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    background-color: #ffffff;
 }
 
 .t-grid-item__content {
@@ -87,7 +86,9 @@
   width: 1000rpx; */
 }
 
-
+.progress{
+  color: #adc9ba;
+}
 
 .segmentButton {
     width: 90%;

@@ -7,8 +7,8 @@ Component({
   },
   data: {
     gridConfig: {
-        column: 1,
-      },
+      column: 1,
+    },
 
     userInput: '',
     style: 'height: 150rpx',
@@ -19,23 +19,25 @@ Component({
     second: formatTime(new Date()), // 使用自定义函数格式化当前时间
 
     // 对话框（提示输入title）
-    confirmBtn: { content: '知道了', variant: 'base' },
+    confirmBtn: {
+      content: '知道了',
+      variant: 'base'
+    },
     dialogVisibility: false,
     dialogContent: '',
 
     fileList: [],
-    imageNum:3,
-    imgId:'',//上传图片的id
+    imageNum: 3,
+    imgId: '', //上传图片的id
     predHid: false,
     dietId: '', // 图片时候后返回的dietId
-    segmentResults:[], // 分割后的识别结果
+    segmentResults: [], // 分割后的识别结果
 
-    // {food: 38, region: "54m154jcxx", top5: ["海参", "紫菜包饭", "玉米棒", "青椒", "皮蛋"]},
-    // {food: 135, region: "54m154nb5x", top5: ["荞麦馒头", "馒头", "芝麻糊", "菜包", "南瓜紫薯馒头"]},
-    // {food: 203, region: "54m154r685", top5: ["鸡蛋", "牛奶", "双皮奶", "豆浆", "汤圆"]},
+    // 图片识别的进度条百分比
+    barPercentage: 0,
 
     // 轮播图
-    swiperList:[],
+    swiperList: [],
     currentImage: 0,
     autoplay: false,
     duration: 500,
@@ -44,33 +46,43 @@ Component({
     current: 0,
 
     // 单选框
-    results:[],
+    results: [],
   },
   methods: {
     // 处理用户输入事件
     handleInput(e) {
-      const { value } = e.detail;
+      const {
+        value
+      } = e.detail;
       this.setData({
         userInput: value // 将用户输入的内容保存到 data 中
       });
       console.log(this.data.userInput);
     },
     showPicker(e) {
-      const { mode } = e.currentTarget.dataset; // 从事件对象中获取模式值
+      const {
+        mode
+      } = e.currentTarget.dataset; // 从事件对象中获取模式值
       this.setData({
         mode,
         [`${mode}Visible`]: true,
       });
     },
     hidePicker() {
-      const { mode } = this.data;
+      const {
+        mode
+      } = this.data;
       this.setData({
         [`${mode}Visible`]: false,
       });
     },
     onConfirm(e) {
-      const { value } = e?.detail;
-      const { mode } = this.data;
+      const {
+        value
+      } = e?.detail;
+      const {
+        mode
+      } = this.data;
       this.setData({
         [mode]: value,
       });
@@ -81,8 +93,12 @@ Component({
       console.log('pick', e?.detail?.value);
     },
     handleAdd(e) {
-      const { fileList } = this.data;
-      const { files } = e.detail;
+      const {
+        fileList
+      } = this.data;
+      const {
+        files
+      } = e.detail;
 
       // 方法1：选择完所有图片之后，统一上传，因此选择完就直接展示
       this.setData({
@@ -99,101 +115,143 @@ Component({
       const ab = new ArrayBuffer(file.size);
       // 打开文件
       fs.open({
-          filePath: file.url,
-          flag: 'r',
-          success:(res) => {
-            console.log("open file successfully");
-              fs.read({
-                  fd: res.fd,
-                  arrayBuffer: ab,
-                  length: file.size,
-                  success:(res) => {
-                      console.log("read successfully",res);
-                      wx.request({ // 调用接口
-                          url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
-                          method: 'POST',
-                          header: {
-                              "Content-Type": "image/jpeg",
-                              "x-api-key": wx.getStorageSync('token')
-                          },
-                          data: ab,
-                          success:(res) => { // 接口调用成功，获取token并缓存
-                            if(res.statusCode == 200) {
-                                console.log("request");
-                                console.log(res.data.message);
-                                that.setData({
-                                    imgId: res.data.message,
-                                    predHid: false
-                                });
-                                console.log("upload successfully");
-                              } else {
-                                console.log("upload unsuccessfully");
-                              }
-                            },
-                          fail() {
-                            console.log("upload unsuccessfully");
-                          }
-                      });
-                  },
-                  fail(res){
-                    console.log("read failed",res);
+        filePath: file.url,
+        flag: 'r',
+        success: (res) => {
+          console.log("open file successfully");
+          fs.read({
+            fd: res.fd,
+            arrayBuffer: ab,
+            length: file.size,
+            success: (res) => {
+              console.log("read successfully", res);
+              wx.request({ // 调用接口
+                url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
+                method: 'POST',
+                header: {
+                  "Content-Type": "image/jpeg",
+                  "x-api-key": wx.getStorageSync('token')
+                },
+                data: ab,
+                success: (res) => { // 接口调用成功，获取token并缓存
+                  if (res.statusCode == 200) {
+                    console.log("request");
+                    console.log(res.data.message);
+                    that.setData({
+                      imgId: res.data.message,
+                      predHid: false
+                    });
+                    console.log("upload successfully");
+                  } else {
+                    console.log("upload unsuccessfully");
                   }
-              })
-          },
-          fail:(res)=>{
-            console.log("open file failed",res);
-          }
+                },
+                fail() {
+                  console.log("upload unsuccessfully");
+                }
+              });
+            },
+            fail(res) {
+              console.log("read failed", res);
+            }
+          })
+        },
+        fail: (res) => {
+          console.log("open file failed", res);
+        }
       });
     },
     handleRemove(e) {
-      const { index } = e.detail;
-      const { fileList } = this.data;
+      const {
+        index
+      } = e.detail;
+      const {
+        fileList
+      } = this.data;
 
       fileList.splice(index, 1);
       this.setData({
         fileList,
       });
     },
-    updateImgNum(e){
-      const { value } = e.detail;
+    updateImgNum(e) {
+      const {
+        value
+      } = e.detail;
       this.setData({
         imageNum: value // 将用户输入的内容保存到 data 中
       });
       // console.log(this.data.imageNum);
     },
-    showDialog(dialogContent){
+    showDialog(dialogContent) {
       this.setData({
         dialogVisibility: true,
         dialogContent: dialogContent
       });
     },
-    closeDialog(){
+    closeDialog() {
       this.setData({
         dialogVisibility: false
       });
     },
-    segmentImg(){
-      if(this.data.userInput === ''){
-        console.log("input the comment first, please");
-        this.showDialog("请先填写餐食描述信息");
-        return;
-      }
-      if(this.data.imgId === ''){
-        console.log("upload the image first, please");
-        this.showDialog("请先上传图片并选择食物数量");
-        return;
-      }
-      const { protocol, host } = app.globalData;
+    segmentImg() {
+      // if (this.data.userInput === '') {
+      //   console.log("input the comment first, please");
+      //   this.showDialog("请先填写餐食描述信息");
+      //   return;
+      // }
+      // if (this.data.imgId === '') {
+      //   console.log("upload the image first, please");
+      //   this.showDialog("请先上传图片并选择食物数量");
+      //   return;
+      // }
+      const {
+        protocol,
+        host
+      } = app.globalData;
       const segmentUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
       console.log(segmentUrl);
 
       // 图片上传成功后进行图片识别
       // this.data.imgId = JSON.parse(res.data).message;
       console.log(this.data.imgId);
-      // 显示
-      wx.showLoading({
-        title: '识别中',
-      });      
+      // // 显示
+      // wx.showLoading({
+      //   title: '识别中',
+      // });
+
+      // 计算每次 loading 的进度增量
+      var delay = 5000; // 一个动画的延时
+      var fps = 50; // 50ms更新一次进度条
+      var increment = 100 / this.data.imageNum / (delay/fps);
+      var progress = 0;
+
+      // 定义更新进度条的函数
+      function updateProgress() {
+        progress += increment;
+        // 如果进度达到100%，则停止更新进度条
+        if (progress >= 99) {
+          clearInterval(interval);
+          progress = 99;
+        }
+        this.setData({
+          barPercentage: progress.toFixed(1)
+        });
+      }
+      // 循环遍历显示 loading
+      var interval = setInterval(updateProgress.bind(this), fps);
+      for (var i = 1; i <= this.data.imageNum; i++) {
+        // 使用闭包来保存当前循环变量的值
+        (function (index) {
+          // 延迟显示 loading，并设置标题
+          setTimeout(function () {
+            wx.hideLoading(); // 先隐藏之前的 loading
+            wx.showLoading({
+              title: '识别食物' + index, // 根据当前循环变量设置标题
+            });
+          }.bind(this), (index - 1) * delay); // 每隔5秒显示一个标题
+        }.bind(this))(i); // 传入当前循环变量的值
+      }
       // wx.showToast({
       //   title: '识别中',
       //   icon: 'success',
@@ -213,31 +271,40 @@ Component({
           console.log("segment sucessfully:", secondApiRes);
           // 隐藏
           wx.hideLoading();
+          this.setData({
+            barPercentage:0
+          })
           // wx.hideToast();
-          if(secondApiRes.data.code === 200){
+          if (secondApiRes.data.code === 200) {
             this.data.segmentResults = secondApiRes.data.message.results;
             this.setData({
-              segmentResults:secondApiRes.data.message.results,
-              dietId:secondApiRes.data.message.dietId
+              segmentResults: secondApiRes.data.message.results,
+              dietId: secondApiRes.data.message.dietId
             })
             console.log(this.data.segmentResults);
             this.dealImg();
-            
-          }else{
+
+          } else {
             console.log(secondApiRes.data.message);
           }
         },
         fail: (secondApiError) => {
           console.log("segment failed:", secondApiError);
+          this.setData({
+            barPercentage:0
+          })
           wx.hideLoading();
         }
       });
     },
     // 处理图片地址，便于轮播图播放
     dealImg() {
-      const { protocol, host } = app.globalData;
+      const {
+        protocol,
+        host
+      } = app.globalData;
       const swiperList = []; // 创建一个新的数组
-    
+
       // 遍历 segmentResults 数组
       this.data.segmentResults.forEach(result => {
         const imgUrl = `${protocol}://${host}/bgmp/api/files/download?Sid=${result.region}`;
@@ -247,12 +314,12 @@ Component({
         });
         this.data.results.push(0);
       });
-    
+
       // 使用 setData 更新 swiperList
       this.setData({
         swiperList: swiperList
       });
-    
+
       console.log(this.data.swiperList);
     },
     // 轮播图翻页事件
@@ -267,14 +334,14 @@ Component({
           currentImage: currentImage,
           current: currentImageValue
         });
-      }else{
+      } else {
         this.setData({
           current: 0
         });
       }
 
 
-      
+
     },
 
     // 单选框选中事件
@@ -290,33 +357,36 @@ Component({
     },
 
     // 进行营养成分分析
-    nutritionAnalysis(){
+    nutritionAnalysis() {
       const segmentResults = this.data.segmentResults;
       const results = this.data.results;
       const foods = [];
-      for(var i=0;i<segmentResults.length;i++){
+      for (var i = 0; i < segmentResults.length; i++) {
         foods.push({
-          food:segmentResults[i].food,
-          region:segmentResults[i].region,
-          name:segmentResults[i].top5[results[i]]
+          food: segmentResults[i].food,
+          region: segmentResults[i].region,
+          name: segmentResults[i].top5[results[i]]
         })
       }
       // console.log(foods);
       const queryHeader = {
-        dietId:this.data.dietId,
-        foods:foods
+        dietId: this.data.dietId,
+        foods: foods
       };
       // console.log(queryHeader);
 
       // 进行营养成分分析
-      const { protocol, host } = app.globalData;
+      const {
+        protocol,
+        host
+      } = app.globalData;
       const nutritionUrl = `${protocol}://${host}/bgmp/api/diet?Action=Nutrition`
       console.log(nutritionUrl);
 
       // 显示
       wx.showLoading({
         title: '保存中',
-      });   
+      });
 
       wx.request({
         url: nutritionUrl,
@@ -336,7 +406,7 @@ Component({
           const detailInfo = {
             "dietId": this.data.dietId,
             "comment": this.data.userInput,
-            "eatAt": Math.floor(new Date(this.data.date + 'T' +this.data.second).getTime() / 1000),
+            "eatAt": Math.floor(new Date(this.data.date + 'T' + this.data.second).getTime() / 1000),
           }
           console.log(detailInfo);
           wx.request({
@@ -346,9 +416,9 @@ Component({
               "Content-Type": "application/json",
               "x-api-key": wx.getStorageSync('token')
             },
-            data:detailInfo,
-            success: (res) =>{
-              console.log("detailed diet information upload successfully",res);
+            data: detailInfo,
+            success: (res) => {
+              console.log("detailed diet information upload successfully", res);
               Message.success({
                 context: this,
                 offset: [20, 32],
@@ -359,8 +429,8 @@ Component({
                 url: '/pages/foodrecord/foodrecord',
               });
             },
-            fail:(res)=>{
-              console.log("detailed diet information upload failed",res)
+            fail: (res) => {
+              console.log("detailed diet information upload failed", res)
             }
           })
         },

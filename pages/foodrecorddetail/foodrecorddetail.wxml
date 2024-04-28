@@ -67,6 +67,12 @@
     <t-button  bind:tap="segmentImg" class="segmentButton">上传</t-button>
   </view>
 
+  <t-progress
+  color="#adc9ba"
+  theme="plump" 
+  percentage="{{barPercentage}}"
+  wx:if="{{barPercentage>0}}" />
+
   <t-swiper
     current="{{currentImage}}"
     autoplay="{{autoplay}}"
