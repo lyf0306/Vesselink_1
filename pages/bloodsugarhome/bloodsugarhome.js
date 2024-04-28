@@ -255,10 +255,10 @@ Page({
                     this.setData({
                         percentage: percentage_,
                     });
-                    option.series[0].data = showdata;
+                    // option.series[0].data = showdata;
                     // if (chart) {
                     // console.log("yes");
-                    chart.setOption(option); // 得重新设置Option才会生效
+                    // chart.setOption(option); // 得重新设置Option才会生效
                     // }
                     // console.log("ec:", this.data.ec);
                 } else {
