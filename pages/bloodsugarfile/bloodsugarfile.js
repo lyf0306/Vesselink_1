@@ -70,7 +70,7 @@ Page({
                     setTimeout(function () {
                         wx.switchTab({
                             //注意要回到根目录，pages前加/
-                            url: '/pages/bloodsugarhome/bloodsugarhome',
+                            url: '/pages/bloodsugar/bloodsugar',
                         });
                     }, 2000)
 

@@ -19,7 +19,7 @@ Page({
         type:'',
         recordTime: 0,
         mode: '',
-        minute: '23:59',
+        minute: new Date().getHours().toString()+':'+new Date().getMinutes().toString(),
         types: [
             { label: '空腹', value: '空腹' },
             { label: '早餐后', value: '早餐后' },

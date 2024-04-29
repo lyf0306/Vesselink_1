@@ -30,10 +30,20 @@ Component({
         bloodSugarClick(e) {
             this.setData({
                 ['popup.visible']: false,
-            });
-            this.setData({
                 showUploadWay: true
             });
+        },
+
+        foodClick(e) {
+            wx.switchTab({
+              url: '/pages/foodrecord/foodrecord',
+            })
+        },
+
+        sportClick(e) {
+            wx.switchTab({
+              url: '/pages/sportrecord/sportrecord',
+            })
         },
     
         //点击遮罩层或关闭按钮时触发

@@ -11,9 +11,8 @@ import * as echarts from '../../ec-canvas/echarts';
 // }
 var app = getApp();
 
-var dateString='2024-02-4';
-var date=new Date(dateString)
-console.log(date);
+var dateStringConstant='2024-02-04';
+var date=new Date()
 var fullYear=date.getFullYear();
 var fullMonth=date.getMonth();
 var fullDay=date.getDate();
@@ -134,14 +133,15 @@ function formatDate(date) {
 function startToCurrentFilter(bgs) {
 
     // 获取当前时间的时间戳（以秒为单位）
-    // var currentTime = parseInt(new Date().getTime() / 1000);
+    var currentTime = parseInt(new Date().getTime() / 1000);
 
-    var date=new Date();//测试后删除
-    date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
-    var currentTime = parseInt(date.getTime() / 1000);//测试后删除
+    // var date=new Date();//测试后删除
+    // date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+    // var currentTime = parseInt(date.getTime() / 1000);//测试后删除
 
     // // 获取今天零时的时间戳
-    var startOfDay = new Date(fullYear,fullMonth,fullDay);
+    // var startOfDay = new Date(fullYear,fullMonth,fullDay);
+    var startOfDay = new Date();
     startOfDay.setHours(0, 0, 0, 0);
     var startOfDayTimestamp = parseInt(startOfDay.getTime() / 1000);
 
@@ -157,15 +157,15 @@ function startToCurrentFilter(bgs) {
 function currentToEndFilter(bgs) {
 
     // 获取当前时间的时间戳（以秒为单位）
-    // var currentTime = parseInt(new Date().getTime() / 1000);
+    var currentTime = parseInt(new Date().getTime() / 1000);
     
-    var time=new Date();//测试后删除
-    time.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
-    var currentTime = parseInt(time.getTime() / 1000);//测试后删除
+    // var time=new Date();//测试后删除
+    // time.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+    // var currentTime = parseInt(time.getTime() / 1000);//测试后删除
 
     // 获取今天23:59的时间戳
     var endOfDay = new Date();
-    endOfDay.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+    // endOfDay.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
     endOfDay.setHours(23, 59, 59, 999);
     var endOfDayTimestamp = parseInt(endOfDay.getTime() / 1000);
     
@@ -194,7 +194,7 @@ function initChart(canvas, width, height, dpr) {
     option.series[0].data = existedData;
     option.series[1].data = predictedData;
     canvas.setChart(chart);
-    chart.setOption(option);
+    chart.setOption(option,true); 
     return chart;
 }
 
@@ -494,7 +494,7 @@ Page({
                     // console.log(this.data.existedData);
                     option.series[0].data = existedData;
                     console.log("获取血糖数据完成");
-                    chart.setOption(option); // 得重新设置Option才会生效
+                    chart.setOption(option,true); // 得重新设置Option才会生效
                 } else {
 
                 }
@@ -549,7 +549,7 @@ Page({
                     // console.log(this.data.predictedData);
                     option.series[1].data = predictedData;
                     console.log("获取血糖预测数据完成");
-                    chart.setOption(option);
+                    chart.setOption(option,true); // 得重新设置Option才会生效
 
                 } else {
 
@@ -577,11 +577,9 @@ Page({
         this.showBloodSugarData(selectedDate);
 
         if (e.detail.value == this.data.dateList.length - 1) {
-            // this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000), true);
-            var date=new Date();//测试后删除
-            date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
-            console.log(date);
-            this.getPredictedBloodSugarData(parseInt(date.getTime() / 1000), true);//测试后删除
+            var date=new Date();
+            // date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+            this.getPredictedBloodSugarData(parseInt(date.getTime() / 1000), true);
         } else {
             this.setData({
                 showPredictNote: false,
@@ -596,8 +594,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        var currentDate = new Date(fullYear,fullMonth,fullDay);//测试
-        // var currentDate = new Date();
+        // var currentDate = new Date(fullYear,fullMonth,fullDay);//测试后删除
+        var currentDate = new Date();
         currentDate.setHours(0, 0, 0, 0);
 
         // 生成七天前的日期
@@ -642,10 +640,10 @@ Page({
             this.setData({
                 showNoContentNote: true,
             });
-        // this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000));
-        var nowTime=new Date();//测试
-        nowTime.setFullYear(fullYear,fullMonth,fullDay);//测试
-        this.getPredictedBloodSugarData(parseInt(nowTime.getTime() / 1000));//测试
+        this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000));
+        // var nowTime=new Date();//测试
+        // nowTime.setFullYear(fullYear,fullMonth,fullDay);//测试
+        // this.getPredictedBloodSugarData(parseInt(nowTime.getTime() / 1000));//测试
 
         if (this.data.predictedData.length > 0)
             this.setData({

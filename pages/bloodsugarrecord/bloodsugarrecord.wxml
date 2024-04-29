@@ -1,5 +1,5 @@
 <!--pages/bloodsugarrecord/bloodsugarrecord.wxml-->
-<t-input
+<!-- <t-input
   label="最高血糖"
   placeholder="0.0"
   suffix="mmol/L"
@@ -17,8 +17,8 @@
   bindchange="onPriceInput2"
   tips="{{priceError2 ? '请输入正确的血糖指标' : ''}}"
   t-class-tips="tips"
-/>
-<t-input
+/> -->
+<!-- <t-input
   label="血糖（扫）"
   placeholder="0.0"
   suffix="mmol/L"
@@ -26,9 +26,9 @@
   bindchange="onPriceInput3"
   tips="{{priceError3 ? '请输入正确的血糖指标' : ''}}"
   t-class-tips="tips"
-/>
+/> -->
 <t-input
-  label="血糖（指血）"
+  label="血糖"
   placeholder="0.0"
   suffix="mmol/L"
   align="right"
@@ -73,6 +73,7 @@
   bindchange="onConfirm"
   bindpick="onColumnChange"
   bindcancel="hidePicker"
+  default-value=""
 />
 
 <view class = "button">
