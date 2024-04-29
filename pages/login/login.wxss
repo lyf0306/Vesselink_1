@@ -22,3 +22,34 @@ page {
     flex-direction: row; /*子view排列方式row--水平 column--垂直*/
     justify-content: center; /* 内容居中 */
 }
+.block {
+  position: relative;
+  width: 300px;
+  height: 100px;
+  background: var(--td-bg-color-container);
+  border-radius: 16rpx;
+}
+
+.close-btn {
+  position: absolute;
+  left: 50%;
+  margin-left: -32rpx;
+  bottom: calc(-1 * (48rpx + 64rpx));
+}
+
+.wrapper {
+  margin: 32rpx;
+  display: block;
+}
+
+.input-example {
+  margin: 0 32rpx;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 36rpx;
+  color: var(--td-text-color-primary);
+}

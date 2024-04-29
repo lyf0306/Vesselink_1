@@ -1,6 +1,8 @@
 {
     "component": true,
     "usingComponents": {
-        "t-button": "tdesign-miniprogram/button/button"
+        "t-button": "tdesign-miniprogram/button/button",
+        "t-popup": "tdesign-miniprogram/popup/popup",
+        "t-input": "tdesign-miniprogram/input/input"
     }
 }

@@ -195,16 +195,16 @@ Component({
       });
     },
     segmentImg() {
-      // if (this.data.userInput === '') {
-      //   console.log("input the comment first, please");
-      //   this.showDialog("请先填写餐食描述信息");
-      //   return;
-      // }
-      // if (this.data.imgId === '') {
-      //   console.log("upload the image first, please");
-      //   this.showDialog("请先上传图片并选择食物数量");
-      //   return;
-      // }
+      if (this.data.userInput === '') {
+        console.log("input the comment first, please");
+        this.showDialog("请先填写餐食描述信息");
+        return;
+      }
+      if (this.data.imgId === '') {
+        console.log("upload the image first, please");
+        this.showDialog("请先上传图片并选择食物数量");
+        return;
+      }
       const {
         protocol,
         host
