@@ -1,5 +1,6 @@
 // pages/login/login.js
 var app = getApp();
+var tokenConstant="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nn0.0C-pklGl8S9T6aiJgxZAudKW3x2gbisxKUaxiRj2WbA";
 Page({
 
     /**
@@ -31,7 +32,8 @@ Page({
                     console.log(res);
                     if(res.statusCode == 200) {
                         console.log(res.data.message.token);                        
-                        wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
+                        // wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
+                        wx.setStorageSync('token', tokenConstant);
                         wx.setStorageSync('avatar', res.data.message.avatar);
                         wx.setStorageSync('username', res.data.message.username);
                         setTimeout(()=>{

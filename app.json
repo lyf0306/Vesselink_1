@@ -24,13 +24,13 @@
             {
                 "selectedIconPath": "static/tabbar/selectedfoodrecord.png",
                 "iconPath": "static/tabbar/foodrecord.png",
-                "pagePath": "pages/foodrecordhome/foodrecordhome",
+                "pagePath": "pages/foodrecord/foodrecord",
                 "text": "食物"
             },
             {
                 "selectedIconPath": "static/tabbar/selectedbloodsugar.png",
                 "iconPath": "static/tabbar/bloodsugar.png",
-                "pagePath": "pages/bloodsugarhome/bloodsugarhome",
+                "pagePath": "pages/bloodsugar/bloodsugar",
                 "text": "血糖"
             },
             {

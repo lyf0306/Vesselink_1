@@ -1,5 +1,6 @@
 {
     "usingComponents": {
-      "t-image": "tdesign-miniprogram/image/image"
+      "t-image": "tdesign-miniprogram/image/image",
+      "fab": "/components/fab/fab"
     }
 }

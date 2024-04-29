@@ -11,6 +11,13 @@ import * as echarts from '../../ec-canvas/echarts';
 // }
 var app = getApp();
 
+var dateString='2024-02-4';
+var date=new Date(dateString)
+console.log(date);
+var fullYear=date.getFullYear();
+var fullMonth=date.getMonth();
+var fullDay=date.getDate();
+
 // pages/bloodsugar/bloodsugar.js
 // var 声明是全局作用域或函数作用域，而 let 和 var 是块作用域。 var 变量可以在其范围内更新和重新声明； let 变量可以被更新但不能重新声明； var 变量既不能更新也不能重新声明。
 
@@ -127,17 +134,20 @@ function formatDate(date) {
 function startToCurrentFilter(bgs) {
 
     // 获取当前时间的时间戳（以秒为单位）
-    var currentTime = parseInt(new Date().getTime() / 1000);
+    // var currentTime = parseInt(new Date().getTime() / 1000);
+
+    var date=new Date();//测试后删除
+    date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+    var currentTime = parseInt(date.getTime() / 1000);//测试后删除
 
     // // 获取今天零时的时间戳
-    // var startOfDay = new Date();
-    // startOfDay.setHours(0, 0, 0, 0);
-    // var startOfDayTimestamp = parseInt(startOfDay.getTime() / 1000);
+    var startOfDay = new Date(fullYear,fullMonth,fullDay);
+    startOfDay.setHours(0, 0, 0, 0);
+    var startOfDayTimestamp = parseInt(startOfDay.getTime() / 1000);
 
     // 按时间排序并过滤出当前时间以前的数据
     if (bgs && bgs.length > 0) {
-        // bgs = bgs.filter(item => item.time >= startOfDayTimestamp && item.time <= currentTime);
-        bgs = bgs.filter(item => item.time <= currentTime);
+        bgs = bgs.filter(item => item.time >= startOfDayTimestamp && item.time <= currentTime);
     } else {
         console.log('bgs 是 null 或空数组');
     }
@@ -147,12 +157,18 @@ function startToCurrentFilter(bgs) {
 function currentToEndFilter(bgs) {
 
     // 获取当前时间的时间戳（以秒为单位）
-    var currentTime = parseInt(new Date().getTime() / 1000);
+    // var currentTime = parseInt(new Date().getTime() / 1000);
+    
+    var time=new Date();//测试后删除
+    time.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+    var currentTime = parseInt(time.getTime() / 1000);//测试后删除
 
     // 获取今天23:59的时间戳
     var endOfDay = new Date();
+    endOfDay.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
     endOfDay.setHours(23, 59, 59, 999);
     var endOfDayTimestamp = parseInt(endOfDay.getTime() / 1000);
+    
 
     // 按时间排序并过滤出当天的数据
     if (bgs && bgs.length > 0) {
@@ -278,26 +294,26 @@ let option = {
                 shadowBlur: 0, // 折线模糊
                 // shadowColor: 'rgba(255, 181, 102, 0.4)' //折线颜色
             },
-            areaStyle: {
-                color: {
-                    type: 'linear',
-                    // 线性渐变，前四个参数分别是 x0, y0, x2, y2, 范围从 0 - 1，相当于在图形包围盒中的百分比，如果 globalCoord 为 `true`，则该四个值是绝对的像素位置
-                    x: 0,
-                    y: 0,
-                    x2: 0,
-                    y2: 1,
-                    colorStops: [{
-                            offset: 0,
-                            color: 'rgba(18, 176, 207, 1)' // 0% 处的颜色
-                        },
-                        {
-                            offset: 1,
-                            color: 'rgba(18, 176, 207, 0)' // 100% 处的颜色
-                        }
-                    ],
-                    global: false // 缺省为 false
-                },
-            },
+            // areaStyle: {
+            //     color: {
+            //         type: 'linear',
+            //         // 线性渐变，前四个参数分别是 x0, y0, x2, y2, 范围从 0 - 1，相当于在图形包围盒中的百分比，如果 globalCoord 为 `true`，则该四个值是绝对的像素位置
+            //         x: 0,
+            //         y: 0,
+            //         x2: 0,
+            //         y2: 1,
+            //         colorStops: [{
+            //                 offset: 0,
+            //                 color: 'rgba(18, 176, 207, 1)' // 0% 处的颜色
+            //             },
+            //             {
+            //                 offset: 1,
+            //                 color: 'rgba(18, 176, 207, 0)' // 100% 处的颜色
+            //             }
+            //         ],
+            //         global: false // 缺省为 false
+            //     },
+            // },
 
         },
         {
@@ -309,31 +325,32 @@ let option = {
             lineStyle: {
                 // 阴影部分
                 width: 3, // 线条颜色、粗细
-                color: '#84e0b8',
+                // color: '#84e0b8',
+                color: '#ff6c37',
                 shadowOffsetX: 0, // 折线的X偏移
                 shadowOffsetY: 0, // 折线的Y偏移
                 shadowBlur: 0, // 折线模糊
                 // shadowColor: 'rgba(255, 181, 102, 0.4)' //折线颜色
             },
-            areaStyle: {
-                color: {
-                    type: 'linear',
-                    x: 0,
-                    y: 0,
-                    x2: 0,
-                    y2: 1,
-                    colorStops: [{
-                            offset: 0,
-                            color: 'rgba(150, 255, 209, 1)' // 0% 处的颜色
-                        },
-                        {
-                            offset: 1,
-                            color: 'rgba(150, 255, 209, 0)' // 100% 处的颜色
-                        }
-                    ],
-                    global: false // 缺省为 false
-                },
-            },
+            // areaStyle: {
+            //     color: {
+            //         type: 'linear',
+            //         x: 0,
+            //         y: 0,
+            //         x2: 0,
+            //         y2: 1,
+            //         colorStops: [{
+            //                 offset: 0,
+            //                 color: 'rgba(150, 255, 209, 1)' // 0% 处的颜色
+            //             },
+            //             {
+            //                 offset: 1,
+            //                 color: 'rgba(150, 255, 209, 0)' // 100% 处的颜色
+            //             }
+            //         ],
+            //         global: false // 缺省为 false
+            //     },
+            // },
 
         },
         {
@@ -443,6 +460,11 @@ Page({
 
     },
     getBloodSugarData(time) {
+        console.log(typeof(time) );
+        var timeStart=time;
+        var timeEnd=time+ 24 * 60 * 60 - 1;
+        console.log(timeStart);
+        console.log(timeEnd);
         wx.request({ // 调用接口
             url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=ListBgs`,
             // url: 'https://124.220.110.138:443/bgmp/api/user?Action=ListBgs',
@@ -453,13 +475,14 @@ Page({
             },
             data: {
                 "start": time,
-                "end": time + 24 * 60 * 60 - 1
+                "end": time+ 24 * 60 * 60 - 1
             },
+            
             success: (res) => { // 接口调用成功，获取token并缓存
-                // console.log(res);
+                console.log(res);
                 if (res.statusCode == 200) {
                     var bgs = startToCurrentFilter(res.data.message.bgs);
-                    // console.log(bgs);
+                    console.log(bgs);
 
                     bgsToJSData(bgs);
                     this.setData({
@@ -509,8 +532,9 @@ Page({
                     var results = res.data.message;
                     if (results.length > 0) {
                         results = results.filter(item => {
-                            var currentTime = parseInt(new Date().getTime() / 1000);
-                            var res = item.time > currentTime;
+                            //测试结束后放开
+                            // var currentTime = parseInt(new Date().getTime() / 1000);
+                            // var res = item.time > currentTime;
                             item.value = (item.value / 18).toFixed(1);
                             return res;
                         });
@@ -553,7 +577,11 @@ Page({
         this.showBloodSugarData(selectedDate);
 
         if (e.detail.value == this.data.dateList.length - 1) {
-            this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000), true);
+            // this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000), true);
+            var date=new Date();//测试后删除
+            date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+            console.log(date);
+            this.getPredictedBloodSugarData(parseInt(date.getTime() / 1000), true);//测试后删除
         } else {
             this.setData({
                 showPredictNote: false,
@@ -568,7 +596,8 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        var currentDate = new Date();
+        var currentDate = new Date(fullYear,fullMonth,fullDay);//测试
+        // var currentDate = new Date();
         currentDate.setHours(0, 0, 0, 0);
 
         // 生成七天前的日期
@@ -576,7 +605,9 @@ Page({
         for (let i = 6; i >= 0; i--) {
             var oneDay = {};
             var date = new Date(currentDate);
+            // console.log(date);
             date.setDate(currentDate.getDate() - i);
+            // console.log(date);
             var dateString = formatDate(date);
             oneDay.date = dateString;
             oneDay.timeStamp = parseInt(date.getTime() / 1000);
@@ -601,6 +632,7 @@ Page({
      */
     onShow() {
         var lastDate = this.data.dateList[this.data.dateList.length - 1].timeStamp;
+        console.log(new Date(lastDate*1000));
         this.showBloodSugarData(lastDate);
         if (this.data.existedData.length > 0)
             this.setData({
@@ -610,7 +642,11 @@ Page({
             this.setData({
                 showNoContentNote: true,
             });
-        this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000));
+        // this.getPredictedBloodSugarData(parseInt(new Date().getTime() / 1000));
+        var nowTime=new Date();//测试
+        nowTime.setFullYear(fullYear,fullMonth,fullDay);//测试
+        this.getPredictedBloodSugarData(parseInt(nowTime.getTime() / 1000));//测试
+
         if (this.data.predictedData.length > 0)
             this.setData({
                 showPredictNote: true,

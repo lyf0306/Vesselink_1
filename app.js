@@ -24,7 +24,7 @@ App({
     } else {
         setTimeout(()=>{
             wx.switchTab({
-                url: '/pages/bloodsugarhome/bloodsugarhome',
+                url: '/pages/bloodsugar/bloodsugar',
             })
         },300)
     }
@@ -33,7 +33,7 @@ App({
   globalData: {
     userInfo: null,
     protocol: "https",
-    ip: "47.116.193.81",
+    // ip: "47.116.193.81",
     //以后切回ip:port格式也在host里改
     //启用域名校验：https://ericwvi.site/bgmp/...  不能带端口号
     //不启用域名校验：http://ip:port/bgmp/...

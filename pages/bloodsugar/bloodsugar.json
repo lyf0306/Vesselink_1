@@ -12,6 +12,8 @@
         "t-tab-panel": "tdesign-miniprogram/tab-panel/tab-panel",
         "t-progress": "tdesign-miniprogram/progress/progress",
         "t-divider": "tdesign-miniprogram/divider/divider",
-        "t-back-top": "tdesign-miniprogram/back-top/back-top"
+        "t-back-top": "tdesign-miniprogram/back-top/back-top",
+
+        "fab": "/components/fab/fab"
     }
 }
