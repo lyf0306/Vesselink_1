@@ -168,9 +168,7 @@ Page({
                       if (res.confirm) {
                         console.log("aaaaaa");
                         //点击确定按钮
-                        wx.switchTab({
-                          url: '../bloodsugar/bloodsugar',
-                        })
+                        wx.navigateBack();
                       } else if (res.cancel) {
                         //点击取消按钮
                       }

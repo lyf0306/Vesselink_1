@@ -1,7 +1,22 @@
 <!--pages/login/login.wxml-->
-    
-<view class = "login-button">
-    <image src="../../static/login/logo.png" style="height:150px;width:150px;margin: 50px"></image>
-    <t-button class = "login" theme="primary" icon="app" shape="round" bindtap="patientLogin">患者登陆</t-button>
-    <t-button class = "login" theme="primary" icon="app" shape="round">医生登陆</t-button>
+
+<view class="login-button">
+  <image src="../../static/login/logo.png" style="height:150px;width:150px;margin: 50px"></image>
+
+  <t-popup visible="{{visible}}" bind:visible-change="onVisibleChange" placement="center">
+    <view class="block">
+      <view class="header">
+        <view class="title">请输入验证</view>
+      </view>
+      <t-icon t-class="close-btn" name="close-circle" size="32" color="#fff" bind:tap="onClose" />
+      <view class="input-example">
+        <t-input label="验证码" placeholder="请输入文字" value="{{veriCode}}"
+        bind:change="handleInput">
+          <t-button slot="suffix" theme="primary" size="extra-small" bind:tap="doctorLogin"> 确认 </t-button>
+        </t-input>
+      </view>
+    </view>
+  </t-popup>
+  <t-button class="login" theme="primary" icon="app" shape="round" bindtap="patientLogin">患者登陆</t-button>
+  <t-button class="login" theme="primary" icon="app" shape="round" bindtap="openPop">医生登陆</t-button>
 </view>

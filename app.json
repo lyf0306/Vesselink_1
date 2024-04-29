@@ -13,7 +13,8 @@
         "pages/bloodsugarhome/bloodsugarhome",
         "pages/foodrecordhome/foodrecordhome",
         "pages/foodrecorddetail/foodrecorddetail",
-        "pages/bloodsugarfile/bloodsugarfile"
+        "pages/bloodsugarfile/bloodsugarfile",
+        "pages/doctor/home/home"
     ],
     "tabBar": {
         "color": "#666666",
