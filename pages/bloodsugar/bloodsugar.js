@@ -11,11 +11,11 @@ import * as echarts from '../../ec-canvas/echarts';
 // }
 var app = getApp();
 
-var dateStringConstant='2024-02-04';
-var date=new Date()
-var fullYear=date.getFullYear();
-var fullMonth=date.getMonth();
-var fullDay=date.getDate();
+// var dateStringConstant='2024-02-04';
+// var date=new Date()
+// var fullYear=date.getFullYear();
+// var fullMonth=date.getMonth();
+// var fullDay=date.getDate();
 
 // pages/bloodsugar/bloodsugar.js
 // var 声明是全局作用域或函数作用域，而 let 和 var 是块作用域。 var 变量可以在其范围内更新和重新声明； let 变量可以被更新但不能重新声明； var 变量既不能更新也不能重新声明。
@@ -141,13 +141,13 @@ function startToCurrentFilter(bgs) {
 
     // // 获取今天零时的时间戳
     // var startOfDay = new Date(fullYear,fullMonth,fullDay);
-    var startOfDay = new Date();
-    startOfDay.setHours(0, 0, 0, 0);
-    var startOfDayTimestamp = parseInt(startOfDay.getTime() / 1000);
+    // var startOfDay = new Date();
+    // startOfDay.setHours(0, 0, 0, 0);
+    // var startOfDayTimestamp = parseInt(startOfDay.getTime() / 1000);
 
     // 按时间排序并过滤出当前时间以前的数据
     if (bgs && bgs.length > 0) {
-        bgs = bgs.filter(item => item.time >= startOfDayTimestamp && item.time <= currentTime);
+        bgs = bgs.filter(item =>  item.time <= currentTime);
     } else {
         console.log('bgs 是 null 或空数组');
     }
