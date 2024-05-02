@@ -1,1 +1,86 @@
 /* pages/sportrecord/sportrecord.wxss */
+.dark {
+  background-color: #fff;
+}
+
+.light {
+  background-color: #fff;
+}
+
+.dark,
+.light {
+  background-clip: content-box;
+  color: #000;
+  font-size: 28rpx;
+  line-height: 96rpx;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.device {
+  background-clip: content-box;
+  color: #000;
+  font-size: 28rpx;
+  line-height: 96rpx;
+  text-align: center;
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+.name {
+  font-size: 16px;
+  font-weight: bold;
+}
+.rssi {
+  font-size: 14px;
+  color: #999;
+}
+.line-display {
+  width: 100%;
+  /* margin: 80rpx 20rpx 60rpx 20rpx; */
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  height: 500rpx;
+  flex-direction: row;
+  justify-content: center; 
+  align-items: center;
+  border-radius: 3%;
+}
+ec-canvas {
+  margin-top: 70rpx;
+  padding-top: 20px;
+  width: 100%;
+  height: 650rpx;
+  /* background-color: #6dd4ee; */
+}
+.container {
+  position: relative;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+} 
+
+.button-example {
+  display: flex;
+}
+
+.buttonCenter {
+  width: 50px;
+  height: 30px;
+  margin-top: 5px;
+  justify-content: center;
+  align-items: center;
+}
