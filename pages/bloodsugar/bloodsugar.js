@@ -549,7 +549,10 @@ Page({
                     // console.log(this.data.predictedData);
                     option.series[1].data = predictedData;
                     console.log("获取血糖预测数据完成");
-                    chart.setOption(option,true); // 得重新设置Option才会生效
+                    if(chart){
+                      chart.setOption(option,true); // 得重新设置Option才会生效
+                    }
+                    
 
                 } else {
 
