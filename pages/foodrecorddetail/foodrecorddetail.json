@@ -12,7 +12,7 @@
     "t-image": "tdesign-miniprogram/image/image",
     "t-swiper": "tdesign-miniprogram/swiper/swiper",
     "t-dialog": "tdesign-miniprogram/dialog/dialog",
-    "t-message": "tdesign-miniprogram/message/message",
-    "t-progress": "tdesign-miniprogram/progress/progress"
+    "t-progress": "tdesign-miniprogram/progress/progress",
+    "t-message": "tdesign-miniprogram/message/message"
   }
 }

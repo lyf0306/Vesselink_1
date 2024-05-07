@@ -422,12 +422,10 @@ Component({
               Message.success({
                 context: this,
                 offset: [20, 32],
-                duration: 5000,
+                duration: 1000,
                 content: '饮食信息保存成功',
               });
-              wx.navigateTo({
-                url: '/pages/foodrecord/foodrecord',
-              });
+              wx.navigateBack();
             },
             fail: (res) => {
               console.log("detailed diet information upload failed", res)

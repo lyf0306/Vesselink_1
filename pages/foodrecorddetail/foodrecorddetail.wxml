@@ -92,3 +92,4 @@
     <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
   </view>
 </view>
+<t-message id="t-message" />
