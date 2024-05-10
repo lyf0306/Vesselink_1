@@ -11,7 +11,7 @@ Page({
         fileName: "选择文件",
         filePath: "",
         sid: "",
-        valueColVName: "",
+        valueColName: "",
         timeColName: "",
         hideChooseCol: true,
 
@@ -28,18 +28,20 @@ Page({
     },
     valueOnChange(event) {
         console.log(event)
+        var that = this;
         var index = event.detail.index
-        this.setData({
+        that.setData({
             ['bloodsugarColumn.current']: index,
-            valueColVName: bloodsugarColumn.options[index].label
+            valueColName: that.data.bloodsugarColumn.options[index].label
         })
     },
     timeOnChange(event) {
         console.log(event)
+        var that = this;
         var index = event.detail.index
-        this.setData({
+        that.setData({
             ['timeColumn.current']: index,
-            timeColName: timeColumn.options[index].label
+            timeColName: that.data.timeColumn.options[index].label
         })
     },
     uploadClick() {
@@ -47,6 +49,9 @@ Page({
         wx.showLoading({
             title: '上传中',
         });
+        console.log( that.data.sid)
+        console.log(that.data.timeColName)
+        console.log(that.data.valueColName)
         wx.request({
             url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=LoadData`,
             method: 'POST',
@@ -57,10 +62,11 @@ Page({
             data: {
                 "sid": that.data.sid,
                 "time": that.data.timeColName,
-                "value": that.data.valueColVName,
+                "value": that.data.valueColName,
             },
             success(res) {
                 if (res.statusCode == 200) {
+                    console.log(res)
                     Message.success({
                         context: this,
                         offset: [0, 0],
@@ -150,7 +156,8 @@ Page({
                                             hideChooseCol: false,
                                             ['bloodsugarColumn.options']: options,
                                             ['timeColumn.options']: options,
-
+                                            valueColName: options[1].label,
+                                            timeColName: options[0].label
                                         })
 
                                     } else {

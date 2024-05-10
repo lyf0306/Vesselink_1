@@ -1,4 +1,5 @@
 // pages/foodrecord/foodrecord.js
+const tabService = require("../../utils/tab-service");
 
 var app = getApp();
 
@@ -7,143 +8,151 @@ Page({
      * 页面的初始数据
      */
     data: {
-      meals:['breakfast','lunch','dinner','snack'],
-      mealNames: {
-        breakfast: '早餐',
-        lunch: '午餐',
-        dinner: '晚餐',
-        snack: '加餐'
-      },
-      dietInfo:{
-        breakfast:undefined,
-        // {
-        //   comment:"鸡蛋 牛奶 面包",
-        //   dietImgUrl:'https://ericwvi.site/bgmp/api/files/download?Sid=54h368c11h',
-        //   proteinMass:15,
-        //   carbohydratesMass:52,
-        //   fatMass:16
-        // },
-        lunch:undefined,
-        dinner:undefined,
-        snack:undefined
-      }
+        meals: ['breakfast', 'lunch', 'dinner', 'snack'],
+        mealNames: {
+            breakfast: '早餐',
+            lunch: '午餐',
+            dinner: '晚餐',
+            snack: '加餐'
+        },
+        dietInfo: {
+            breakfast: undefined,
+            // {
+            //   comment:"鸡蛋 牛奶 面包",
+            //   dietImgUrl:'https://ericwvi.site/bgmp/api/files/download?Sid=54h368c11h',
+            //   proteinMass:15,
+            //   carbohydratesMass:52,
+            //   fatMass:16
+            // },
+            lunch: undefined,
+            dinner: undefined,
+            snack: undefined
+        }
     },
     // 跳转到添加饮食界面
     goDetailPage() {
-      wx.navigateTo({
-          url: '/pages/foodrecorddetail/foodrecorddetail',
-      })
+        wx.navigateTo({
+            url: '/pages/foodrecorddetail/foodrecorddetail',
+        })
     },
     // 根据时间戳判断是早餐、午餐还是晚餐
     getMealType(timestamp) {
-      const date = new Date(timestamp * 1000); // 将秒级时间戳转换为毫秒级
-      const hour = date.getHours();
+        const date = new Date(timestamp * 1000); // 将秒级时间戳转换为毫秒级
+        const hour = date.getHours();
 
-      if (hour >= 6 && hour < 10) {
-        return 'breakfast';
-      } else if (hour >= 11 && hour < 14) {
-        return 'lunch';
-      } else if (hour >= 16 && hour < 20) {
-        return 'dinner';
-      } else {
-        return 'snack'; 
-      }
+        if (hour >= 6 && hour < 10) {
+            return 'breakfast';
+        } else if (hour >= 11 && hour < 14) {
+            return 'lunch';
+        } else if (hour >= 16 && hour < 20) {
+            return 'dinner';
+        } else {
+            return 'snack';
+        }
     },
     // 获取今日内所有饮食信息
-    getTodayDiets(){
-      const { protocol, host } = app.globalData;
-      const dietsUrl = `${protocol}://${host}/bgmp/api/diet?Action=GetBetween`;
-      // 获取当前时间的时间戳（单位：毫秒）
-      const currentTime = new Date().getTime();
+    getTodayDiets() {
+        const {
+            protocol,
+            host
+        } = app.globalData;
+        const dietsUrl = `${protocol}://${host}/bgmp/api/diet?Action=GetBetween`;
+        // 获取当前时间的时间戳（单位：毫秒）
+        const currentTime = new Date().getTime();
 
-      // 获取今日零点的时间戳
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const todayStartTimestamp = today.getTime();
+        // 获取今日零点的时间戳
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const todayStartTimestamp = today.getTime();
 
-      // 更新 timePeriod 对象
-      const timePeriod = {
-        "begin": Math.floor(todayStartTimestamp / 1000), // 使用 Math.floor 舍弃小数部分
-        "end": Math.floor(currentTime / 1000),
-      };
+        // 更新 timePeriod 对象
+        const timePeriod = {
+            "begin": Math.floor(todayStartTimestamp / 1000), // 使用 Math.floor 舍弃小数部分
+            "end": Math.floor(currentTime / 1000),
+        };
 
-      // 输出修改后的 timePeriod 对象
-      // console.log(timePeriod);
+        // 输出修改后的 timePeriod 对象
+        // console.log(timePeriod);
 
-      wx.request({
-        url: dietsUrl,
-        method: 'POST',
-        header: {
-          "Content-Type": "application/json",
-          "x-api-key": wx.getStorageSync('token')
-        },
-        data:timePeriod,
-        success:(res) => {
-          if(res.data.code === 200){
-            console.log("diet got successfully",res);
-            const diets = res.data.message;
-            diets.forEach(diet =>{
-              const mealType = this.getMealType(diet.time);
-              // console.log(mealType);
-              const comment = diet.comment;
-              const dietImgUrl = `${protocol}://${host}/bgmp/api/files/download?Sid=${diet.picId}`;
+        wx.request({
+            url: dietsUrl,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token')
+            },
+            data: timePeriod,
+            success: (res) => {
+                if (res.data.code === 200) {
+                    console.log("diet got successfully", res);
+                    const diets = res.data.message;
+                    diets.forEach(diet => {
+                        const mealType = this.getMealType(diet.time);
+                        // console.log(mealType);
+                        const comment = diet.comment;
+                        const dietImgUrl = `${protocol}://${host}/bgmp/api/files/download?Sid=${diet.picId}`;
 
-              var proteinMass = 0;
-              var carbohydratesMass = 0;
-              var fatMass = 0;
-              // 循环遍历每个食物的营养信息
-              const foods = diet.foods;
-              // console.log(foods);
-              if(foods !== null){
-                foods.forEach(food =>{
-                  food.nutrition.forEach(nutrient => {
-                    // 去除单位 "g"，然后将营养质量值转换为数值类型
-                    const value = parseFloat(nutrient.value.replace('g', '')); // 将字符串转换为浮点数
-                    // 根据关键字判断营养素类型，并累加到相应的质量变量中
-                    switch (nutrient.key) {
-                        case "蛋白质":
-                            proteinMass += value;
-                            break;
-                        case "碳水化合物":
-                            carbohydratesMass += value;
-                            break;
-                        case "脂肪":
-                            fatMass += value;
-                            break;
-                        default:
-                            // 其他情况忽略
-                            break;
-                    }
-                  });
-                })
-                // 修改dietInfo
-                this.data.dietInfo[mealType] = {
-                  comment: comment,
-                  dietImgUrl: dietImgUrl,
-                  proteinMass: parseFloat(proteinMass.toFixed(1)),
-                  carbohydratesMass: parseFloat(carbohydratesMass.toFixed(1)),
-                  fatMass: parseFloat(fatMass.toFixed(1))
+                        var proteinMass = 0;
+                        var carbohydratesMass = 0;
+                        var fatMass = 0;
+                        // 循环遍历每个食物的营养信息
+                        const foods = diet.foods;
+                        // console.log(foods);
+                        if (foods !== null) {
+                            foods.forEach(food => {
+                                food.nutrition.forEach(nutrient => {
+                                    // 去除单位 "g"，然后将营养质量值转换为数值类型
+                                    const value = parseFloat(nutrient.value.replace('g', '')); // 将字符串转换为浮点数
+                                    // 根据关键字判断营养素类型，并累加到相应的质量变量中
+                                    switch (nutrient.key) {
+                                        case "蛋白质":
+                                            proteinMass += value;
+                                            break;
+                                        case "碳水化合物":
+                                            carbohydratesMass += value;
+                                            break;
+                                        case "脂肪":
+                                            fatMass += value;
+                                            break;
+                                        default:
+                                            // 其他情况忽略
+                                            break;
+                                    }
+                                });
+                            })
+                            // 修改dietInfo
+                            this.data.dietInfo[mealType] = {
+                                comment: comment,
+                                dietImgUrl: dietImgUrl,
+                                proteinMass: parseFloat(proteinMass.toFixed(1)),
+                                carbohydratesMass: parseFloat(carbohydratesMass.toFixed(1)),
+                                fatMass: parseFloat(fatMass.toFixed(1))
+                            }
+                            this.setData({
+                                dietInfo: this.data.dietInfo
+                            })
+                            // console.log(this.data.dietInfo);
+                        }
+                    })
+                } else {
+                    console.log("diet got failed", res);
                 }
-                this.setData({
-                  dietInfo:this.data.dietInfo
-                })
-                // console.log(this.data.dietInfo);
-              }
-            })
-          }else{
-            console.log("diet got failed",res);
-          }
-        },
-        fail:(res)=>{
-          console.log("diet got unsuccessfully",res);
-        }
-      })
+            },
+            fail: (res) => {
+                console.log("diet got unsuccessfully", res);
+            }
+        })
     },
 
     /**
      * 生命周期函数--监听页面显示
      */
     onShow() {
-      this.getTodayDiets();
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            this.getTabBar().setData({
+                selected: 0
+            })
+        }
+        this.getTodayDiets();
     },
 })

@@ -5,7 +5,27 @@ Page({
      * 页面的初始数据
      */
     data: {
-
+        patient: [{
+                id: 1,
+                name: "name1",
+                age: "30",
+                type: "一型糖尿病"
+            },
+            {
+                id: 2,
+                name: "name2",
+                age: "31",
+                type: "一型糖尿病"
+            }
+        ]
+    },
+    // 跳转到添加饮食界面
+    goPatient(e) {
+        var id=e.currentTarget.dataset.id;
+        console.log(id);
+        wx.navigateTo({
+            url: '/pages/doctor/patient/patient?id='+id,
+        })
     },
 
     /**
@@ -26,7 +46,11 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
-
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            this.getTabBar().setData({
+                selected: 0
+            })
+        }
     },
 
     /**

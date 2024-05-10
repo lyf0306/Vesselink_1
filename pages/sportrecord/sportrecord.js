@@ -1,5 +1,7 @@
 // pages/sportrecord/sportrecord.js
 import * as echarts from '../../ec-canvas/echarts';
+const tabService = require("../../utils/tab-service");
+
 let c=0;
 let time = new Array();//横坐标
 let heartRate = new Array();//纵坐标
@@ -106,6 +108,12 @@ Page({
   //   clearInterval(timer)//注销定时器
   // },
   onShow(){
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+        this.getTabBar().setData({
+            selected: 2
+        })
+    }
+
     var that=this
     this.init_echart()
     this.setData({

@@ -1,41 +1,67 @@
 <!--pages/userinfo/userinfo.wxml-->
 
-<view class="padding">
-  <view class="user-card">
-    <view>    
-        <t-avatar class = "user-avatar" shape="circle" image="{{useravatar}}" alt="avatar" />
+<view wx:if="{{role === 'patient'}}">
+    <view class="padding">
+        <view class="user-card">
+            <view>
+                <t-avatar class="user-avatar" shape="circle" image="{{useravatar}}" alt="avatar" />
+            </view>
+            <view>
+                <text class="user-name">{{username}}</text>
+            </view>
+        </view>
+        <view class="function-list">
+            <view class="function">
+                <image class="function-image" src="../../static/userinfo/bloodsugar.png" bindtap='goToBloodPage' />
+                <text class="function-name">血糖记录</text>
+            </view>
+            <view class="function">
+                <image class="function-image" src="../../static/userinfo/food.png" bindtap='goToFoodPage' />
+                <text class="function-name">饮食记录</text>
+            </view>
+            <view class="function">
+                <image class="function-image" src="../../static/userinfo/sport.png" bindtap='goToFoodPage' />
+                <text class="function-name">运动记录</text>
+            </view>
+            <view class="function">
+                <image class="function-image" src="../../static/userinfo/list.png" bindtap='goToReportPage' />
+                <text class="function-name">生成报告</text>
+            </view>
+        </view>
+        <view class="display-list">
+            <t-cell title="个人信息编辑" bindtap='goToEditPage' hover arrow>
+                <t-icon name="app" slot="left-icon" />
+            </t-cell>
+            <t-cell title="帮助与反馈" hover arrow>
+                <t-icon name="app" slot="left-icon" />
+            </t-cell>
+        </view>
+        <view class="log-out">
+            <t-button class="log-out-button" t-class="external-class" theme="danger" variant="outline" block disabled="{{disabled}}" bindtap="logout">退出登录</t-button>
+        </view>
     </view>
-    <view>
-      <text class="user-name" >{{username}}</text>
+</view>
+
+
+<view wx:if="{{role === 'doctor'}}">
+    <view class="user-card">
+        <view>
+            <t-avatar class="user-avatar" shape="circle" image="{{useravatar}}" alt="avatar" />
+        </view>
+        <view>
+            <text class="user-name">{{username}}</text>
+        </view>
     </view>
-  </view>
-  <view class = "function-list">
-    <view class = "function">
-        <image class = "function-image" src="../../static/userinfo/bloodsugar.png" bindtap = 'goToBloodPage'/>
-        <text class="function-name">血糖记录</text>
+
+    <view class="display-list">
+        <t-cell title="个人信息编辑" bindtap='goToEditPage' hover arrow>
+            <t-icon name="app" slot="left-icon" />
+        </t-cell>
+        <t-cell title="帮助与反馈" hover arrow>
+            <t-icon name="app" slot="left-icon" />
+        </t-cell>
     </view>
-    <view class = "function">
-        <image class = "function-image" src="../../static/userinfo/food.png" bindtap = 'goToFoodPage'/>
-        <text class="function-name">饮食记录</text>
+    <view class="log-out">
+        <t-button class="log-out-button" t-class="external-class" theme="danger" variant="outline" block disabled="{{disabled}}" bindtap="logout">退出登录</t-button>
     </view>
-    <view class = "function">
-        <image class = "function-image" src="../../static/userinfo/sport.png" bindtap = 'goToFoodPage'/>
-        <text class="function-name">运动记录</text>
-    </view>
-    <view class = "function">
-        <image class = "function-image" src="../../static/userinfo/list.png" bindtap = 'goToReportPage'/>
-        <text class="function-name">生成报告</text>
-    </view>
-  </view>
-  <view class = "display-list">
-    <t-cell title="个人信息编辑" bindtap = 'goToEditPage' hover arrow>
-        <t-icon name="app" slot="left-icon" />
-    </t-cell>
-    <t-cell title="帮助与反馈" hover arrow>
-        <t-icon name="app" slot="left-icon" />
-    </t-cell>
-  </view>
-  <view class = "log-out">
-    <t-button class = "log-out-button" t-class="external-class" theme="danger" variant="outline" block disabled="{{disabled}}" bindtap="logout">退出登录</t-button>
-  </view>
 </view>

@@ -1,2 +1,2 @@
 <!--pages/doctor/home/home.wxml-->
-<text>pages/doctor/home/home.wxml</text>
+<t-cell wx:for="{{patient}}" wx:key="index" data-id="{{index}}" title="{{item.name}}" description="{{item.age+' '+ item.type}}" bind:tap="goPatient" hover arrow />

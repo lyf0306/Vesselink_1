@@ -14,9 +14,11 @@
         "pages/foodrecordhome/foodrecordhome",
         "pages/foodrecorddetail/foodrecorddetail",
         "pages/bloodsugarfile/bloodsugarfile",
-        "pages/doctor/home/home"
+        "pages/doctor/home/home",
+        "pages/doctor/patient/patient"
     ],
     "tabBar": {
+        "custom": true,
         "color": "#666666",
         "selectedColor": "#FF5F15",
         "backgroundColor": "#ffffff",
@@ -45,6 +47,12 @@
                 "iconPath": "static/tabbar/userinfo.png",
                 "pagePath": "pages/userinfo/userinfo",
                 "text": "我的"
+            },
+            {
+                "selectedIconPath": "static/tabbar/selectedfoodrecord.png",
+                "iconPath": "static/tabbar/foodrecord.png",
+                "pagePath": "pages/doctor/home/home",
+                "text": "医生主页"
             }
         ]
     },

@@ -18,7 +18,7 @@ Page({
         wx.login({
             // 发送 res.code 到后台换取 openId, sessionKey, unionId
             success(res) {
-                console.log(res);
+                console.log(res.code);
                 console.log(app.globalData.protocol);
                 wx.request({ // 调用登录接口，获取用户登录凭证token
                   url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/auth?Action=LogIn`,
@@ -38,9 +38,10 @@ Page({
                         wx.setStorageSync('token', tokenConstant);
                         wx.setStorageSync('avatar', res.data.message.avatar);
                         wx.setStorageSync('username', res.data.message.username);
+                        wx.setStorageSync('role', "patient");
                         setTimeout(()=>{
                             wx.switchTab({
-                                url: '../foodrecord/foodrecord',
+                                url: '/pages/foodrecord/foodrecord',
                             });
                         },300)
                     } else {
@@ -100,8 +101,9 @@ Page({
                     wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
                     wx.setStorageSync('avatar', res.data.message.avatar);
                     wx.setStorageSync('username', res.data.message.username);
+                    wx.setStorageSync('role', "doctor");
                     setTimeout(()=>{
-                      wx.navigateTo({
+                      wx.switchTab({
                         url: '/pages/doctor/home/home',
                     })
                     },300)

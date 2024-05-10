@@ -1,4 +1,5 @@
 import * as echarts from '../../ec-canvas/echarts';
+const tabService = require("../../utils/tab-service");
 
 // var week = {
 //     1: '星期一',
@@ -147,6 +148,7 @@ function startToCurrentFilter(bgs) {
 
     // 按时间排序并过滤出当前时间以前的数据
     if (bgs && bgs.length > 0) {
+        
         bgs = bgs.filter(item =>  item.time <= currentTime);
     } else {
         console.log('bgs 是 null 或空数组');
@@ -632,6 +634,12 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            this.getTabBar().setData({
+                selected: 1
+            })
+        }
+
         var lastDate = this.data.dateList[this.data.dateList.length - 1].timeStamp;
         console.log(new Date(lastDate*1000));
         this.showBloodSugarData(lastDate);
