@@ -65,8 +65,18 @@ Page({
      */
     onShow() {
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            var role =wx.getStorageSync('role');
+            var index;
+            switch (role){
+                case "patient":
+                    index=3;
+                    break;
+                case "doctor":
+                    index=1;
+                    break;
+            }
             this.getTabBar().setData({
-                selected: 3
+                selected: index
             })
         }
     },

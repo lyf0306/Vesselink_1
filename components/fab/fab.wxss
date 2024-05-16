@@ -1,1 +1,4 @@
 /* components/fab/fab.wxss */
+.popup{
+    padding-bottom: 100rpx;
+}

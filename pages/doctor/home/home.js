@@ -1,4 +1,6 @@
 // pages/doctor/home/home.js
+var app = getApp();
+
 Page({
 
     /**
@@ -28,6 +30,35 @@ Page({
         })
     },
 
+    getPatient:function(){
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=GetPatients`,
+            method: 'GET',
+            header: {
+                // "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token')
+            },
+            success: (res) => {
+                console.log(res);
+
+            }
+        })
+    },
+    getAllPatient:function(){
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=GetAllPatients`,
+            method: 'GET',
+            header: {
+                // "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token')
+            },
+            success: (res) => {
+                console.log(res);
+                
+            }
+        })
+    },
+
     /**
      * 生命周期函数--监听页面加载
      */
@@ -51,6 +82,8 @@ Page({
                 selected: 0
             })
         }
+
+        this.getAllPatient();
     },
 
     /**

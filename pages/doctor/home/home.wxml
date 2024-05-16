@@ -1,2 +1,7 @@
 <!--pages/doctor/home/home.wxml-->
+<view class="search">
+  <t-search model:value="{{value}}" placeholder="搜索或添加患者" />
+</view>
+
+
 <t-cell wx:for="{{patient}}" wx:key="index" data-id="{{index}}" title="{{item.name}}" description="{{item.age+' '+ item.type}}" bind:tap="goPatient" hover arrow />

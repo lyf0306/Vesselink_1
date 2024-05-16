@@ -3,7 +3,7 @@
 <view class="login-button">
   <image src="../../static/login/logo.png" style="height:150px;width:150px;margin: 50px"></image>
 
-  <t-popup visible="{{visible}}" bind:visible-change="onVisibleChange" placement="center">
+  <!-- <t-popup visible="{{visible}}" bind:visible-change="onVisibleChange" placement="center">
     <view class="block">
       <view class="header">
         <view class="title">请输入验证</view>
@@ -16,7 +16,7 @@
         </t-input>
       </view>
     </view>
-  </t-popup>
+  </t-popup> -->
   <t-button class="login" theme="primary" icon="app" shape="round" bindtap="patientLogin">患者登陆</t-button>
-  <t-button class="login" theme="primary" icon="app" shape="round" bindtap="openPop">医生登陆</t-button>
+  <t-button class="login" theme="primary" icon="app" shape="round" bindtap="doctorLogin">医生登陆</t-button>
 </view>
