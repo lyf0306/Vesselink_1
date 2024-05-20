@@ -1,7 +1,34 @@
 <!--pages/doctor/home/home.wxml-->
-<view class="search">
-  <t-search model:value="{{value}}" placeholder="搜索或添加患者" />
+<view>
+    <t-tabs defaultValue="{{0}}" value="{{tabIndex}}" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs">
+        <t-tab-panel label="患者管理" value="0" />
+        <t-tab-panel label="所有患者" value="1" />
+    </t-tabs>
+
+    <view wx:if="{{tabIndex==0}}">
+        <t-cell wx:for="{{selectedPatients}}" wx:key="index" data-id="{{index}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>
+        </t-cell>
+    </view>
+
+    <view wx:if="{{tabIndex==1}}">
+        <t-search class="search" model:value="{{value}}" placeholder="搜索或添加患者（暂不可用）" />
+
+
+
+        <view class="patientItem" wx:for="{{allPatients}}" wx:key="index">
+            <view class="cell">
+                <t-cell title="{{item.username}}">
+
+                    <!-- <t-switch defaultValue="{{false}}" slot="note" /> -->
+
+                </t-cell>
+            </view>
+            <t-button class="button" theme="light" size="large" data-index="{{index}}" bind:tap="buttonClick" disabled="{{item.selected}}">{{item.selected?'已添加':'添加'}}</t-button>
+        </view>
+
+    </view>
+    <t-dialog visible="{{showConfirm}}" title="确认信息" content="您是否要 {{patientNameAdding}} 添加到您的患者管理列表" confirm-btn="确认" cancel-btn="取消" bind:confirm="confirmDialog" bind:cancel="cancelDialog" />
+
+    <!-- <t-loading theme="circular" size="100rpx" text="加载中..." layout="vertical" class="loading" /> -->
+    <t-message id="t-message" />
 </view>
-
-
-<t-cell wx:for="{{patient}}" wx:key="index" data-id="{{index}}" title="{{item.name}}" description="{{item.age+' '+ item.type}}" bind:tap="goPatient" hover arrow />

@@ -1,5 +1,30 @@
 /* pages/doctor/home/home.wxss */
-
+page{
+    --td-search-bg-color:rgb(236, 236, 236);
+    --td-cell-height:100rpx;
+    --td-loading-text-font-size:30rpx;
+}
 .search{
+    background-color: white;
+    padding: 10rpx 30rpx;
+}
+.cell{
+    display: block;
+    float: left;
     width: 80%;
+    height: var(--td-cell-height);
+    /* background-color: var(--td-cell-bg-color); */
+}
+.button{
+    display: block;
+    float: right;
+    width: 20%;
+    height: 100rpx;
+}
+.patientItem{
+
+}
+.loading{
+    
+    font-size: var(--td-loading-text-font-size);
 }

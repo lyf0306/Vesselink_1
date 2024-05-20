@@ -25,7 +25,7 @@ App({
     } else {
         setTimeout(()=>{
             wx.switchTab({
-                url: '/pages/bloodsugar/bloodsugar',
+                url: '/pages/login/login',
             })
         },300)
     }

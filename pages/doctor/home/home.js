@@ -1,4 +1,6 @@
 // pages/doctor/home/home.js
+import Message from 'tdesign-miniprogram/message/index';
+
 var app = getApp();
 
 Page({
@@ -7,30 +9,102 @@ Page({
      * 页面的初始数据
      */
     data: {
-        patient: [{
-                id: 1,
-                name: "name1",
-                age: "30",
-                type: "一型糖尿病"
-            },
-            {
-                id: 2,
-                name: "name2",
-                age: "31",
-                type: "一型糖尿病"
-            }
-        ]
+        allPatients: [],
+        selectedPatients: [],
+        tabIndex: 0,
+        showConfirm:false,
+        patientNameAdding:null,
+        patientIdAdding:null
     },
     // 跳转到添加饮食界面
     goPatient(e) {
-        var id=e.currentTarget.dataset.id;
+        var id = e.currentTarget.dataset.id;
         console.log(id);
         wx.navigateTo({
-            url: '/pages/doctor/patient/patient?id='+id,
+            url: '/pages/doctor/patient/patient?id=' + id,
+        })
+    },
+    onTabsChange(e) {
+        this.setData({
+            tabIndex: e.detail.value,
+        });
+        if(e.detail.value==0)
+        {
+            this.getPatient();
+        }
+        else if(e.detail.value==1)
+        {
+            this.getAllPatient();
+        }
+    },
+    onTabsClick(e) {
+        this.setData({
+            tabIndex: e.detail.value,
+        });
+        if(e.detail.value==0)
+        {
+            this.getPatient();
+        }
+        else if(e.detail.value==1)
+        {
+            this.getAllPatient();
+        }
+    },
+    
+    confirmDialog(e){
+        this.setData({
+            showConfirm:false
+        })
+        this.addOnePatient();
+    },
+    cancelDialog(e){
+        this.setData({
+            showConfirm:false
+        })
+    },
+    buttonClick(e){
+        var index = e.target.dataset.index;
+        console.log(this.data.allPatients)
+        this.setData({
+            patientNameAdding:this.data.allPatients[index].username,
+            patientIdAdding : this.data.allPatients[index].id,
+            showConfirm:true
+        })
+        console.log(this.data.patientNameAdding)
+    },
+    addOnePatient:function(){
+        var idList=[];
+        var id = this.data.patientIdAdding;
+        idList.push(id);
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=AddPatients`,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token')
+            },
+            data:{
+                patients:idList
+            },
+            success: (res) => {
+                console.log(res);
+                this.getPatient();
+                Message.success({
+                    context: this,
+                    offset: [0, 0],
+                    duration: 2000,
+                    content: '添加成功',
+                });
+                setTimeout(function () {
+                    this.setData({
+                        tabIndex: 0,
+                    });
+                }, 2000)
+            }
         })
     },
 
-    getPatient:function(){
+    getPatient: function () {
         wx.request({
             url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=GetPatients`,
             method: 'GET',
@@ -40,11 +114,27 @@ Page({
             },
             success: (res) => {
                 console.log(res);
-
+                if (res.data.code === 200) {
+                    var patients = res.data.message.patients;
+                    var thisAllPatients = this.data.allPatients;
+                    var thisSelectedPatients = [];
+                    for (var item of patients) {
+                        const index =patients.findIndex(patient => patient.id === item.id);
+                        thisSelectedPatients.push(item);
+                        if (index !== -1) {
+                            thisAllPatients[index].selected = true;
+                        }
+                    }
+                    // 使用setData更新patients数组
+                    this.setData({
+                        allPatients: thisAllPatients,
+                        selectedPatients: thisSelectedPatients
+                    });
+                }
             }
         })
     },
-    getAllPatient:function(){
+    getAllPatient: function () {
         wx.request({
             url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=GetAllPatients`,
             method: 'GET',
@@ -54,7 +144,19 @@ Page({
             },
             success: (res) => {
                 console.log(res);
-                
+                if (res.data.code === 200) {
+                    var patients = res.data.message.patients;
+                    var list = [];
+                    for (var patient of patients) {
+                        patient["selected"] = false;
+                        list.push(patient);
+                    }
+                    this.setData({
+                        allPatients: list
+                    })
+                    this.getPatient();
+                }
+
             }
         })
     },
@@ -82,8 +184,8 @@ Page({
                 selected: 0
             })
         }
-
         this.getAllPatient();
+        this.getPatient();
     },
 
     /**
