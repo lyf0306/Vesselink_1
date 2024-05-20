@@ -5,6 +5,13 @@ Component({
   options: {
     // styleIsolation: 'apply-shared',
   },
+  properties: {
+    // 定义传入的属性
+    param1: {
+      type: String,
+      value: ''
+    },
+  },
   data: {
     gridConfig: {
       column: 1,
@@ -14,6 +21,7 @@ Component({
     style: 'height: 150rpx',
     mode: '',
     dateVisible: false,
+    type:'', // 饮食类别（breakfast等）
     date: formatDate(new Date()), // 使用自定义函数格式化当前时间
     secondVisible: false,
     second: formatTime(new Date()), // 使用自定义函数格式化当前时间
@@ -406,6 +414,7 @@ Component({
           const detailInfo = {
             "dietId": this.data.dietId,
             "comment": this.data.userInput,
+            "type":this.data.type,
             "eatAt": Math.floor(new Date(this.data.date + 'T' + this.data.second).getTime() / 1000),
           }
           console.log(detailInfo);
@@ -437,7 +446,18 @@ Component({
         }
       });
     }
-  }
+  },
+  lifetimes: {
+    attached: function() {
+      // console.log('attached called');
+      // console.log(this.properties.param1); // 输出传递的参数 'value1'
+      // console.log("hhh");
+      this.setData({
+        type:this.properties.param1
+      })
+      console.log(this.data.type);
+    }
+  },
 });
 
 

@@ -30,10 +30,11 @@ Page({
         }
     },
     // 跳转到添加饮食界面
-    goDetailPage() {
-        wx.navigateTo({
-            url: '/pages/foodrecorddetail/foodrecorddetail',
-        })
+    goDetailPage(e) {
+      const meal = e.currentTarget.dataset.meal;
+      wx.navigateTo({
+        url: `/pages/foodrecorddetail/foodrecorddetail?param1=${meal}`,
+      });
     },
     // 根据时间戳判断是早餐、午餐还是晚餐
     getMealType(timestamp) {
@@ -87,7 +88,8 @@ Page({
                     console.log("diet got successfully", res);
                     const diets = res.data.message;
                     diets.forEach(diet => {
-                        const mealType = this.getMealType(diet.time);
+                        // const mealType = this.getMealType(diet.time);
+                        const mealType = diet.type; 
                         // console.log(mealType);
                         const comment = diet.comment;
                         const dietImgUrl = `${protocol}://${host}/bgmp/api/files/download?Sid=${diet.picId}`;

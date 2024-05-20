@@ -3,7 +3,7 @@
   <view class="meal-item" wx:for="{{meals}}" wx:for-item="meal" wx:key="index">
     <view class="comment">{{mealNames[meal]}}</view>
     <block wx:if="{{!dietInfo[meal]}}">
-      <t-button class="addMealInfo" size="small" icon="add" bind:tap="goDetailPage">添加{{mealNames[meal]}}记录</t-button>
+      <t-button class="addMealInfo" size="small" icon="add" data-meal="{{meal}}" bind:tap="goDetailPage">添加{{mealNames[meal]}}记录</t-button>
     </block>
     <view class="mealCard" wx:else>
       <view class="detailedInfoCard">
