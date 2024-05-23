@@ -112,3 +112,21 @@ ec-canvas {
 
     /* background-color:burlywood; */
 }
+
+.uploadWay{
+    display: flex;
+    margin-top: 30rpx;
+    margin-bottom: 30rpx;
+    justify-content: space-around;
+
+}
+.picker-button {
+    width: 70%;
+
+    --td-button-default-bg-color: #6297ec;
+}
+.picker-box{
+    display: flex;
+    justify-content: space-around;
+    margin: auto;
+}

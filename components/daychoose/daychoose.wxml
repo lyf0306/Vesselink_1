@@ -1,0 +1,6 @@
+<!--components/daychoose/daychoose.wxml-->
+<view class='month-view'>
+<view class='{{preActive ? "active" : "disable"}}' bindtap="bindPreDay">前一天</view>
+<view>{{year}} 年 {{month}} 月 {{day}} 日</view>
+<view class='{{nextActive ? "active" : "disable"}}' bindtap="bindNextDay">后一天</view>
+</view>
