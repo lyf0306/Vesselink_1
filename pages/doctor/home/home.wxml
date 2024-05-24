@@ -1,5 +1,6 @@
 <!--pages/doctor/home/home.wxml-->
 <view>
+
     <t-tabs defaultValue="{{0}}" value="{{tabIndex}}" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs">
         <t-tab-panel label="患者管理" value="0" />
         <t-tab-panel label="所有患者" value="1" />

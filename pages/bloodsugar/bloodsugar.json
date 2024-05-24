@@ -1,7 +1,7 @@
 {
     "component": true,
     "usingComponents": {
-        "mpProgress": "mp-progress/component/mp-progress",
+        "daychoose": "/components/daychoose/daychoose",
         "t-button": "tdesign-miniprogram/button/button",
         "t-icon": "tdesign-miniprogram/icon/icon",
         "ec-canvas": "../../ec-canvas/ec-canvas",
@@ -13,6 +13,8 @@
         "t-progress": "tdesign-miniprogram/progress/progress",
         "t-divider": "tdesign-miniprogram/divider/divider",
         "t-back-top": "tdesign-miniprogram/back-top/back-top",
+        "t-picker": "tdesign-miniprogram/picker/picker",
+        "t-picker-item": "tdesign-miniprogram/picker-item/picker-item",
 
         "fab": "/components/fab/fab"
     }

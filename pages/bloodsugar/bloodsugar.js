@@ -435,32 +435,88 @@ Page({
         ec: {
             onInit: initChart
         },
-        // drawer: {
-        //     visible: false,
-        //     placement: 'right',
-        //     sidebar: [{
-        //             title: '记录血糖',
-        //         },
-        //         {
-        //             title: '记录饮食',
-        //         },
-        //         {
-        //             title: '记录运动',
-        //         },
-        //     ]
-        // },
-
-        // calendar: {
-        //     visible: true,
-        //     note: '',
-        // },
         selectedTime: {
             minTime: '',
             maxTime: ''
         },
         dateList: [],
 
+        pickerVisible:false,
+        years:[
+            {label:2021,value:2021},
+            {label:2022,value:2022},
+            {label:2023,value:2023},
+            {label:2024,value:2024},
+        ],
+        months:[
+            {label:1,value:1},
+            {label:2,value:2},
+            {label:3,value:3},
+            {label:4,value:4},
+        ],
+        days:[
+            {label:21,value:21},
+            {label:22,value:22},
+            {label:23,value:23},
+            {label:24,value:24},
+        ],
+
+
     },
+
+    onTabsChange(e) {
+
+    },
+
+    onTabsClick(e) {
+        var selectedDate = this.data.dateList[e.detail.value].timeStamp;
+        this.showBloodSugarData(selectedDate);
+
+        if (e.detail.value == this.data.dateList.length - 1) {
+            var date=new Date();
+            // date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
+            this.getPredictedBloodSugarData(parseInt(date.getTime() / 1000), true);
+        } else {
+            this.setData({
+                showPredictNote: false,
+                predictedData: ""
+            });
+
+        }
+    },
+    uploadByHandClick(e){
+        wx.navigateTo({
+            url: '../../pages/bloodsugarrecord/bloodsugarrecord',
+        })
+
+    },
+    uploadByFileClick(e){
+        wx.navigateTo({
+            url: '../../pages/bloodsugarfile/bloodsugarfile',
+        })
+    },
+    uploadByDeviceClick(e){
+
+    },
+    onPickerChange(e){
+
+    },
+    onColumnChange(e){
+
+    },
+    onPickerCancel(e){
+
+    },
+    showPicker(e){
+        this.setData({
+            pickerVisible:true
+        })
+    },
+    
+
+
+    /*****处理函数*****/
+
     getBloodSugarData(time) {
         console.log(typeof(time) );
         var timeStart=time;
@@ -565,35 +621,6 @@ Page({
             }
         })
     },
-
-
-
-    // overlayClick(e) {
-    //     this.setData({
-    //         ['popup.visible']: false,
-    //     });
-    // },
-    onTabsChange(e) {
-
-    },
-
-    onTabsClick(e) {
-        var selectedDate = this.data.dateList[e.detail.value].timeStamp;
-        this.showBloodSugarData(selectedDate);
-
-        if (e.detail.value == this.data.dateList.length - 1) {
-            var date=new Date();
-            // date.setFullYear(fullYear,fullMonth,fullDay);//测试后删除
-            this.getPredictedBloodSugarData(parseInt(date.getTime() / 1000), true);
-        } else {
-            this.setData({
-                showPredictNote: false,
-                predictedData: ""
-            });
-
-        }
-    },
-
 
     /**
      * 生命周期函数--监听页面加载

@@ -1,11 +1,37 @@
 <!--pages/bloodsugar/bloodsugar.wxml-->
 <wxs src="bloodsugar.wxs" module="tools" />
 
-<t-tabs defaultValue="6" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs" sticky='true'>
+<!-- <t-tabs defaultValue="6" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs" sticky='true'>
     <t-tab-panel wx:for="{{dateList}}" wx:key="index" class="date-item" label="{{dateList[index].date}}" value="{{index}}" />
-</t-tabs>
+</t-tabs> -->
 
 
+<view class="uploadWay">
+  <t-button theme="primary" size="large" bind:tap="uploadByHandClick">手动输入</t-button>
+  <t-button theme="primary" size="large" bind:tap="uploadByFileClick">文件上传</t-button>
+  <t-button theme="primary" size="large" bind:tap="uploadByDeviceClick" disabled>仪器扫描</t-button>
+</view>
+
+<view class="picker-box">
+<t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
+</view>
+
+<t-picker
+  visible="{{pickerVisible}}"
+  value="{{dateValue}}"
+  data-key="date"
+  title="选择时间"
+  cancelBtn="取消"
+  confirmBtn="确认"
+  usingCustomNavbar
+  bindchange="onPickerChange"
+  bindpick="onColumnChange"
+  bindcancel="onPickerCancel"
+>
+  <t-picker-item options="{{years}}"></t-picker-item>
+  <t-picker-item options="{{months}}"></t-picker-item>
+  <t-picker-item options="{{days}}"></t-picker-item>
+</t-picker>
 
 <view class="line-display">
     <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
@@ -13,16 +39,6 @@
 
 <t-divider class="predictNote" wx:if="{{showPredictNote}}" content="*红色部分为预测未来血糖值，仅供参考" />
 
-
-<!-- <t-drawer
-  visible="{{drawer.visible}}"
-  placement="{{drawer.placement}}"
-  items="{{drawer.sidebar}}"
-  bind:overlay-click="overlayClick"
-  bind:item-click="itemClick"
-  close-on-overlay-click="true"
-
-></t-drawer> -->
 
 <view wx:for="{{existedData}}" wx:key="index" class="bloodSugarItem">
     <view class="bloodSugarTime">
@@ -37,17 +53,3 @@
 <!-- <t-divider class="predictNote" wx:if="{{showPredictNote}}" content="以下为预测的未来血糖值，仅供参考" /> -->
 <t-divider class="noContentNote" wx:if="{{showNoContentNote}}" content="当前日期无数据" />
 
-<!-- <view wx:for="{{predictedData}}" wx:key="index" class="predictedBloodSugarItem">
-
-    <view class="bloodSugarTime">
-        {{tools.transToHourMinute(item.value[0])}}
-    </view>
-    <view class="bloodSugarProgress">
-        注意percentage取值范围0-100
-        <t-progress percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}" color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
-    </view>
-</view> -->
-
-<!-- <t-back-top></t-back-top> -->
-
-<fab></fab>

@@ -1,5 +1,5 @@
 <!--components/fab/fab.wxml-->
-<t-fab icon="add" bind:click="handleClick" aria-label="增加" draggable="false" style="right: 16px; bottom: 60px;"></t-fab>
+<t-fab class="fab" icon="add" bind:click="handleClick" aria-label="增加" draggable="false" style="right: 16px; bottom: 100px;"></t-fab>
 
 <uploadWay showMultiBtn="{{showUploadWay}}"></uploadWay>
 
