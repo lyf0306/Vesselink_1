@@ -51,71 +51,7 @@ Page({
       avatarUrl
     } = e.detail
     this.uploadFile(avatarUrl)
-    return;
-    // console.log(e.detail)
-    wx.request({
-      // filePath: avatarUrl,
-      // name: 'avatar',
-      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
-      method: 'POST',
-      data: {
-        avatar: wx.getFileSystemManager().readFileSync(avatarUrl, "base64")
-      },
-      header: {
-        "Content-Type": "image/jpeg",
-        "x-api-key": wx.getStorageSync('token')
-      },
-      success: (res) => {
-        const avatarURL = `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/download?Sid=${res.data.message}`;
-        console.log("avatar upload successfully", avatarURL);
-        this.setData({
-          avatar:avatarURL
-        })
-      },
-      fail:(res)=>{
-        console.log(res);
-      }
-    })
   },
-  // uploadFile(tempFilePath) {
-  //   console.log("upload begin", tempFilePath);
-  //   const fs = wx.getFileSystemManager();
-  //   // 读取本地文件
-  //   fs.readFile({
-  //     filePath: tempFilePath,
-  //     encoding: 'binary', // 将图片读取为二进制数据
-  //     success: (res) => {
-  //       console.log("read file successfully", res);
-  //       const ab = res.data;
-  //       wx.request({ // 调用接口
-  //         url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
-  //         method: 'POST',
-  //         header: {
-  //           "Content-Type": "image/jpeg",
-  //           "x-api-key": wx.getStorageSync('token')
-  //         },
-  //         data: ab,
-  //         success: (res) => { // 接口调用成功
-  //           if (res.statusCode == 200) {
-  //             const avatarURL = `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/download?Sid=${res.data.message}`;
-  //             console.log("avatar upload successfully", avatarURL);
-  //             this.setData({
-  //               avatar:avatarURL
-  //             })
-  //           } else {
-  //             console.log("upload unsuccessfully");
-  //           }
-  //         },
-  //         fail() {
-  //           console.log("upload unsuccessfully");
-  //         }
-  //       });
-  //     },
-  //     fail(res) {
-  //       console.log("read file failed", res);
-  //     }
-  //   });
-  // },
   uploadFile(tempFilePath) {
     console.log("upload begin", tempFilePath);
     const fs = wx.getFileSystemManager()
@@ -217,7 +153,7 @@ Page({
           success:(res)=>{
             console.log("save userInfoDetail successfully",res)
             this.getUserInfo();
-            wx.navigateBack();
+            
           }
         })
       }
@@ -236,6 +172,7 @@ Page({
       success(res) {
         console.log("fetched user info successfully", res);
         wx.setStorageSync('userInfo', res.data.message);
+        wx.navigateBack();
       },
       fail(res) {
         console.log("fetch user info failed", res);
@@ -342,7 +279,7 @@ Page({
     } = wx.getStorageSync('userInfo');
     this.setData({
       username,
-      avatar:"https://ericwvi.site/bgmp/api/files/download?Sid=5f3vwr95qd",
+      avatar,
       gender,
       height,
       weight,
