@@ -8,8 +8,8 @@ Page({
      * 页面的初始数据
      */
     data: {
-        useravatar: wx.getStorageSync('avatar'),
-        username: wx.getStorageSync('username'),
+        useravatar: wx.getStorageSync('userInfo').avatar,
+        username: wx.getStorageSync('userInfo').username,
         role : wx.getStorageSync('role'),
     },
     goToBloodPage: function() {

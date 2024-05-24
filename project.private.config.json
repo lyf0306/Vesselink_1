@@ -9,6 +9,27 @@
         "miniprogram": {
             "list": [
                 {
+                    "name": "pages/userinfo/userinfo",
+                    "pathName": "pages/userinfo/userinfo",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
+                    "name": "pages/foodrecord/foodrecord",
+                    "pathName": "pages/foodrecord/foodrecord",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
+                    "name": "pages/infoedit/infoedit",
+                    "pathName": "pages/infoedit/infoedit",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
                     "name": "pages/bloodsugar/bloodsugar",
                     "pathName": "pages/bloodsugar/bloodsugar",
                     "query": "",

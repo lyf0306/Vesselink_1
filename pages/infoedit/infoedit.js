@@ -48,54 +48,197 @@ Page({
   // 上传头像
   onChooseAvatar(e) {
     const {
-      avatar
+      avatarUrl
     } = e.detail
-    console.log(e.detail)
-    this.setData({
-      avatar
-    });
-    wx.uploadFile({
-      filePath: avatar,
-      name: 'avatar',
+    this.uploadFile(avatarUrl)
+    return;
+    // console.log(e.detail)
+    wx.request({
+      // filePath: avatarUrl,
+      // name: 'avatar',
       url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
       method: 'POST',
+      data: {
+        avatar: wx.getFileSystemManager().readFileSync(avatarUrl, "base64")
+      },
       header: {
-        // "Content-Type": "image/jpeg",
+        "Content-Type": "image/jpeg",
         "x-api-key": wx.getStorageSync('token')
       },
       success: (res) => {
-        // 尝试将返回的字符串解析为 JavaScript 对象
-        const data = JSON.parse(res.data);
-        // console.log("avatar upload successfully", data.message);
+        const avatarURL = `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/download?Sid=${res.data.message}`;
+        console.log("avatar upload successfully", avatarURL);
         this.setData({
-          avatar:data.message
+          avatar:avatarURL
         })
+      },
+      fail:(res)=>{
+        console.log(res);
       }
     })
   },
+  // uploadFile(tempFilePath) {
+  //   console.log("upload begin", tempFilePath);
+  //   const fs = wx.getFileSystemManager();
+  //   // 读取本地文件
+  //   fs.readFile({
+  //     filePath: tempFilePath,
+  //     encoding: 'binary', // 将图片读取为二进制数据
+  //     success: (res) => {
+  //       console.log("read file successfully", res);
+  //       const ab = res.data;
+  //       wx.request({ // 调用接口
+  //         url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
+  //         method: 'POST',
+  //         header: {
+  //           "Content-Type": "image/jpeg",
+  //           "x-api-key": wx.getStorageSync('token')
+  //         },
+  //         data: ab,
+  //         success: (res) => { // 接口调用成功
+  //           if (res.statusCode == 200) {
+  //             const avatarURL = `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/download?Sid=${res.data.message}`;
+  //             console.log("avatar upload successfully", avatarURL);
+  //             this.setData({
+  //               avatar:avatarURL
+  //             })
+  //           } else {
+  //             console.log("upload unsuccessfully");
+  //           }
+  //         },
+  //         fail() {
+  //           console.log("upload unsuccessfully");
+  //         }
+  //       });
+  //     },
+  //     fail(res) {
+  //       console.log("read file failed", res);
+  //     }
+  //   });
+  // },
+  uploadFile(tempFilePath) {
+    console.log("upload begin", tempFilePath);
+    const fs = wx.getFileSystemManager()
+    
+    fs.getFileInfo({
+      filePath: tempFilePath,
+      success: (res) => {
+        console.log("file info", res.size); // 获取文件大小
+        const fileSize = res.size;
+        const ab = new ArrayBuffer(fileSize); // 使用文件大小来初始化 ArrayBuffer
+  
+        // 打开文件
+        fs.open({
+          filePath: tempFilePath,
+          flag: 'r',
+          success: (openRes) => {
+            console.log("open file successfully", openRes);
+            fs.read({
+              fd: openRes.fd,
+              arrayBuffer: ab,
+              length: fileSize, // 使用文件大小作为长度
+              success: (readRes) => {
+                console.log("read successfully", readRes);
+                wx.request({ // 调用接口
+                  url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
+                  method: 'POST',
+                  header: {
+                    "Content-Type": "image/jpeg",
+                    "x-api-key": wx.getStorageSync('token')
+                  },
+                  data: ab,
+                  success: (uploadRes) => { // 接口调用成功，获取token并缓存
+                    if (uploadRes.statusCode == 200) {
+                      const avatarURL = `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/download?Sid=${uploadRes.data.message}`;
+                      console.log("avatar upload successfully", avatarURL);
+                      this.setData({
+                        avatar: avatarURL
+                      })
+                    } else {
+                      console.log("upload unsuccessfully");
+                    }
+                  },
+                  fail() {
+                    console.log("upload unsuccessfully");
+                  }
+                });
+              },
+              fail(res) {
+                console.log("read failed", res);
+              }
+            })
+          },
+          fail: (openFailRes) => {
+            console.log("open file failed", openFailRes);
+          }
+        });
+      },
+      fail: (infoFailRes) => {
+        console.log("get file info failed", infoFailRes);
+      }
+    });
+  },
+  
+  
 
   // 保存用户信息
   saveInfo(){
     const userInfo = {
       username: this.data.username,
       avatar: this.data.avatar,
-      gender: this.data.gender,
-      height: this.data.height,
-      weight: this.data.weight,
-      age: this.data.age,
+    }
+    const userInfoDetail = {
+      gender: parseFloat(this.data.gender),
+      height: parseFloat(this.data.height),
+      weight: parseFloat(this.data.weight),
+      age: parseFloat(this.data.age),
       type_of_diabetes: this.data.type_of_diabetes,
     }
+    console.log('userInfo',userInfo)
+    console.log('userInfoDetail',userInfoDetail)
     wx.request({
-      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user_detail?Action=UpdateUserDetail`,
+      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=UpdateUserInfo`,
       method: 'POST',
       header: {
         "Content-Type": "application/json",
         "x-api-key": wx.getStorageSync('token')
       },
-      data:{username:"chen"},
+      data:userInfo,
       success:(res)=>{
         console.log("save userInfo successfully",res)
-        wx.navigateBack();
+        wx.request({
+          url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user_detail?Action=UpdateUserDetail`,
+          method: 'POST',
+          header: {
+            "Content-Type": "application/json",
+            "x-api-key": wx.getStorageSync('token')
+          },
+          data:userInfoDetail,
+          success:(res)=>{
+            console.log("save userInfoDetail successfully",res)
+            this.getUserInfo();
+            wx.navigateBack();
+          }
+        })
+      }
+    })
+  },
+
+  getUserInfo() {
+    console.log('acquiring user info');
+    wx.request({
+      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=GetUserInfo`,
+      method: 'GET',
+      header: {
+        "Content-Type": "application/json",
+        "x-api-key": wx.getStorageSync('token')
+      },
+      success(res) {
+        console.log("fetched user info successfully", res);
+        wx.setStorageSync('userInfo', res.data.message);
+      },
+      fail(res) {
+        console.log("fetch user info failed", res);
       }
     })
   },
@@ -123,21 +266,17 @@ Page({
   // 切换事件
   onConfirm(e) {
     const {
-      value
-    } = e?.detail;
-    const {
       mode
     } = e.currentTarget.dataset;
-    console.log(mode, value);
     this.setData({
-      [mode]: value,
+      [mode]: e?.detail?.value[0],
     });
 
     this.hidePicker();
   },
   // 确认事件
   onColumnChange(e) {
-    console.log('pick', e?.detail?.value);
+    console.log('pick', e?.detail?.value[0]);
   },
 
   // 处理年龄输入事件
@@ -172,6 +311,21 @@ Page({
     });
   },
 
+  // 处理输入操作
+  handleInput(e){
+    console.log("input handle")
+    const {
+      mode
+    } = e.currentTarget.dataset;
+    const {
+      value
+    } = e.detail;
+    this.setData({
+      [mode]: value // 将用户输入的内容保存到 data 中
+    });
+    console.log(mode, value);
+  },
+
   /**
    * 生命周期函数--监听页面加载
    */
@@ -188,13 +342,14 @@ Page({
     } = wx.getStorageSync('userInfo');
     this.setData({
       username,
-      avatar,
+      avatar:"https://ericwvi.site/bgmp/api/files/download?Sid=5f3vwr95qd",
       gender,
       height,
       weight,
       age,
       type_of_diabetes
     })
+    console.log(this.data.avatar)
   },
 
   /**

@@ -54,7 +54,7 @@ Page({
               this.getUserInfo();
               // wx.setStorageSync('avatar', res.data.message.avatar);
               // wx.setStorageSync('username', res.data.message.username);
-              // wx.setStorageSync('role', "patient");
+              wx.setStorageSync('role', "patient");
               setTimeout(() => {
                 wx.switchTab({
                   url: '/pages/foodrecord/foodrecord',
@@ -117,7 +117,7 @@ Page({
               this.getUserInfo();
               // wx.setStorageSync('avatar', res.data.message.avatar);
               // wx.setStorageSync('username', res.data.message.username);
-              // wx.setStorageSync('role', "doctor");
+              wx.setStorageSync('role', "doctor");
               setTimeout(() => {
                 wx.switchTab({
                   url: '/pages/doctor/home/home',
