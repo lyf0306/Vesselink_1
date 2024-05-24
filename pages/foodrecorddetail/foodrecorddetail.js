@@ -21,7 +21,13 @@ Component({
     style: 'height: 150rpx',
     mode: '',
     dateVisible: false,
-    type:'', // 饮食类别（breakfast等）
+    type: '', // 饮食类别（breakfast等）
+    mealNames: {
+      breakfast: '早餐',
+      lunch: '午餐',
+      dinner: '晚餐',
+      snack: '加餐'
+    },
     date: formatDate(new Date()), // 使用自定义函数格式化当前时间
     secondVisible: false,
     second: formatTime(new Date()), // 使用自定义函数格式化当前时间
@@ -45,7 +51,12 @@ Component({
     barPercentage: 0,
 
     // 轮播图
-    swiperList: [],
+    // swiperList: [],
+    swiperList: [
+      {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueau6v9"}, 
+      {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueay891"},
+      {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueb1wzp"}
+    ],
     currentImage: 0,
     autoplay: false,
     duration: 500,
@@ -231,7 +242,7 @@ Component({
       // 计算每次 loading 的进度增量
       var delay = 5000; // 一个动画的延时
       var fps = 50; // 50ms更新一次进度条
-      var increment = 100 / this.data.imageNum / (delay/fps);
+      var increment = 100 / this.data.imageNum / (delay / fps);
       var progress = 0;
 
       // 定义更新进度条的函数
@@ -280,7 +291,7 @@ Component({
           // 隐藏
           wx.hideLoading();
           this.setData({
-            barPercentage:0
+            barPercentage: 0
           })
           // wx.hideToast();
           if (secondApiRes.data.code === 200) {
@@ -299,7 +310,7 @@ Component({
         fail: (secondApiError) => {
           console.log("segment failed:", secondApiError);
           this.setData({
-            barPercentage:0
+            barPercentage: 0
           })
           wx.hideLoading();
         }
@@ -322,6 +333,8 @@ Component({
         });
         this.data.results.push(0);
       });
+
+      console.log(swiperList)
 
       // 使用 setData 更新 swiperList
       this.setData({
@@ -414,7 +427,7 @@ Component({
           const detailInfo = {
             "dietId": this.data.dietId,
             "comment": this.data.userInput,
-            "type":this.data.type,
+            "type": this.data.type,
             "eatAt": Math.floor(new Date(this.data.date + 'T' + this.data.second).getTime() / 1000),
           }
           console.log(detailInfo);
@@ -448,12 +461,12 @@ Component({
     }
   },
   lifetimes: {
-    attached: function() {
+    attached: function () {
       // console.log('attached called');
       // console.log(this.properties.param1); // 输出传递的参数 'value1'
       // console.log("hhh");
       this.setData({
-        type:this.properties.param1
+        type: this.properties.param1
       })
       console.log(this.data.type);
     }

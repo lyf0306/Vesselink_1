@@ -1,93 +1,59 @@
 <view class="wrapper">
   <view class="textarea-example">
-    <t-textarea
-      t-class="external-class"
-      placeholder="请输入简要描述（例如：鸡蛋 牛奶 面包）"
-      bordered
-      maxlength="50"
-      disableDefaultPadding="{{true}}"
-      indicator
-      style="{{style}}"
-      value="{{userInput}}"
-      clearable
-      bind:blur="handleInput"
-    />
+    <t-textarea t-class="external-class" placeholder="请输入简要描述(例如：愉快的{{mealNames[type]}})" bordered maxlength="50" disableDefaultPadding="{{true}}" indicator style="{{style}}" value="{{userInput}}" clearable bind:blur="handleInput" />
 
   </view>
   <!-- 年月日时分 -->
-  <t-date-time-picker
-    title="选择日期和时间"
-    visible="{{dateVisible}}"
-    mode="date"
-    value="{{date}}"
-    format="YYYY-MM-DD"
-    bindchange="onConfirm"
-    bindpick="onColumnChange"
-    bindcancel="hidePicker"
-  />
+  <t-date-time-picker title="选择日期和时间" visible="{{dateVisible}}" mode="date" value="{{date}}" format="YYYY-MM-DD" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
 
   <!-- 时分 -->
-  <t-date-time-picker
-    title="选择时间"
-    visible="{{secondVisible}}"
-    mode="{{['null', 'second']}}"
-    value="{{second}}"
-    format="HH:mm:ss"
-    bindchange="onConfirm"
-    bindpick="onColumnChange"
-    bindcancel="hidePicker"
-  />
+  <t-date-time-picker title="选择时间" visible="{{secondVisible}}" mode="{{['null', 'second']}}" value="{{second}}" format="HH:mm:ss" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
 
   <view class="button-row">
     <t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
-    <t-button size="small" icon="time" bind:tap="showPicker"
-    data-mode="second" class="picker-button">{{second}}</t-button>
-    <t-dialog
-      visible="{{dialogVisibility}}"
-      content="{{dialogContent}}"
-      confirm-btn="{{ confirmBtn }}"
-      bind:confirm="closeDialog"
-    />
+    <t-button size="small" icon="time" bind:tap="showPicker" data-mode="second" class="picker-button">{{second}}</t-button>
+    <t-dialog visible="{{dialogVisibility}}" content="{{dialogContent}}" confirm-btn="{{ confirmBtn }}" bind:confirm="closeDialog" />
   </view>
 
 
-  <t-upload
-      mediaType="{{['video','image']}}"
-      max="{{1}}"
-      files="{{fileList}}"
-      bind:add="handleAdd"
-      bind:remove="handleRemove"
-      class="image-upload"
-      gridConfig="{{gridConfig}}"
-    >
+  <t-upload mediaType="{{['video','image']}}" max="{{1}}" files="{{fileList}}" bind:add="handleAdd" bind:remove="handleRemove" class="image-upload" gridConfig="{{gridConfig}}">
   </t-upload>
 
-  <view class="segment">
-    <t-stepper defaultValue="3" theme="filled" bind:change="updateImgNum"/>
-    <t-button  bind:tap="segmentImg" class="segmentButton">上传</t-button>
+  <view class="stepper_tip">
+    <text>图片含</text>
+    <t-stepper defaultValue="3" theme="filled" value="{{imageNum}}" bind:change="updateImgNum" />
+    <text>种食物</text>
+  </view>
+  <view>
+    <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
   </view>
 
-  <t-progress
-  color="#adc9ba"
-  theme="plump" 
-  percentage="{{barPercentage}}"
-  wx:if="{{barPercentage>0}}" />
+  <!-- <view class="segment">
+    <t-stepper defaultValue="3" theme="filled" value="{{imageNum}}" bind:change="updateImgNum" />
+    <view class="container">
+      <text>图片含</text>
+      <t-stepper defaultValue="3" theme="filled" value="{{imageNum}}" bind:change="updateImgNum" />
+      <text>种食物</text>
+    </view>
+    <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
+  </view> -->
 
-  <t-swiper
-    current="{{currentImage}}"
-    autoplay="{{autoplay}}"
-    duration="{{duration}}"
-    interval="{{interval}}"
-    list="{{swiperList}}"
-    navigation="{{ { type: 'dots-bar',showControls: true } }}"
-    wx:if="{{swiperList.length > 0}}"
-    bind:change="swiperChange"
-  />
+  <t-progress color="#adc9ba" theme="plump" percentage="{{barPercentage}}" wx:if="{{barPercentage>0}}" />
+
+  <view class="card-theme">
+    <t-swiper current="{{currentImage}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{swiperList}}" navigation="{{ { type: 'dots-bar',showControls: true } }}" wx:if="{{swiperList.length > 0}}" bind:change="swiperChange" image-props="{{ { shape: 'round' } }}" previousMargin="70px" nextMargin="70px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" />
+  </view>
+
+  <!-- <t-radio-group value="{{value}}" bind:change="radioChange">
+    <view wx:for="{{3}}" wx:key="index" class="card {{value == index ? 'card--active' : ''}}">
+      <t-icon wx:if="{{value == index}}" name="check" t-class="card__icon" />
+      <t-radio value="{{index}}" label="单选" icon="none" borderless />
+    </view>
+  </t-radio-group> -->
 
   <view wx:if="{{swiperList.length > 0}}">
-    <t-radio-group t-class="theme-card" bind:change="radioChange"  value="{{current}}">
-        <t-radio wx:for="{{5}}" wx:key="index"
-        label="{{segmentResults[currentImage].top5[index]}}" value="{{index}}" />
+    <t-radio-group t-class="theme-card" bind:change="radioChange" value="{{current}}">
+      <t-radio wx:for="{{5}}" wx:key="index" label="{{segmentResults[currentImage].top5[index]}}" value="{{index}}" />
     </t-radio-group>
     <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
   </view>

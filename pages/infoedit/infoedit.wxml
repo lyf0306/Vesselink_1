@@ -1,19 +1,38 @@
-<text>pages/infoedit/infoedit.wxml</text>
+<!--pages/userInfoModify/userInfoModify.wxml-->
+<view>
+  <t-cell-group theme="card" style="margin-top: 20rpx;" bordered>
+    <button open-type="chooseAvatar" class="custom-avatar-button"  bindchooseavatar="onChooseAvatar">
+      <t-cell title="头像" leftIcon="internet" hover arrow>
+        <view class="avatar" slot="note" >
+          <t-avatar class="user-avatar" shape="circle" image="{{avatar}}" alt="avatar" />
+        </view>
+      </t-cell>
+    </button>
+    <t-cell title="性别" note="{{gender == 1 ? '男' : '女'}}" leftIcon="internet" hover arrow bindtap="showPicker" data-mode="gender" />
+    <t-cell title="糖尿病类型" note="{{type_of_diabetes == 'T1DM' ? '一' : '二'}}型糖尿病" leftIcon="internet" hover arrow bindtap="showPicker" data-mode="type_of_diabetes" />
+  </t-cell-group>
 
-<!-- pages/infoedit/infoedit.wxml
+  <t-cell-group theme="card" style="margin-top: 20rpx;" bordered>
+    <t-input label="账户" type="nickname" prefixIcon="app" placeholder="{{username}}"align="right" t-class-tips="tips" />
+    <t-input label="年龄" prefixIcon="app" placeholder="{{age}}" suffix="岁" align="right" bindchange="ageInput"
+    tips="{{ageError ? '请输入正确的年龄' : ''}}" t-class-tips="tips" />
+    <t-input label="身高" prefixIcon="app" placeholder="{{height}}" suffix="m" align="right" bindchange="heightInput"
+    tips="{{heightError ? '请输入正确的身高' : ''}}" t-class-tips="tips" />
+    <t-input label="体重" prefixIcon="app" placeholder="{{weight}}" suffix="kg" align="right" bindchange="weightInput"
+    tips="{{weightError ? '请输入正确的体重' : ''}}" t-class-tips="tips" />
+  </t-cell-group>
+</view>
 
-<t-cell class="block" title="类型" arrow hover note="{{typeText}}" bind:click="onTypePicker" />
+<t-picker visible="{{genderVisible}}" value="{{gender}}" data-mode="gender" title="选择性别" cancelBtn="取消" confirmBtn="确认"
+bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker">
+<t-picker-item options="{{genders}}"></t-picker-item>
+</t-picker>
 
-<t-picker
-  visible="{{typeVisible}}"
-  value="{{typeValue}}"
-  data-key="type"
-  title="选择类型"
-  cancelBtn="取消"
-  confirmBtn="确认"
-  bindchange="onPickerChange"
-  bindpick="onColumnChange1"
-  bindcancel="onPickerCancel"
->
-  <t-picker-item options="{{types}}"></t-picker-item>
-</t-picker> -->
+<t-picker visible="{{type_of_diabetesVisible}}" value="{{type_of_diabetes}}" data-mode="type_of_diabetes" title="选择性别" cancelBtn="取消" confirmBtn="确认"
+bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker">
+<t-picker-item options="{{types_of_diabetes}}"></t-picker-item>
+</t-picker>
+
+<t-button class="saveButton" bind:tap="saveInfo">
+  保存
+</t-button>
