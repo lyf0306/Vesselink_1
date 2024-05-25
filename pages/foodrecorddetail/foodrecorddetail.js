@@ -51,12 +51,12 @@ Component({
     barPercentage: 0,
 
     // 轮播图
-    swiperList: [],
-    // swiperList: [
-    //   {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueau6v9"}, 
-    //   {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueay891"},
-    //   {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueb1wzp"}
-    // ],
+    // swiperList: [],
+    swiperList: [
+      {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueau6v9"}, 
+      {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueay891"},
+      {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueb1wzp"}
+    ],
     currentImage: 0,
     autoplay: false,
     duration: 500,

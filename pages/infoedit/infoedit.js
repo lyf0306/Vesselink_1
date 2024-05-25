@@ -55,14 +55,14 @@ Page({
   uploadFile(tempFilePath) {
     console.log("upload begin", tempFilePath);
     const fs = wx.getFileSystemManager()
-    
+
     fs.getFileInfo({
       filePath: tempFilePath,
       success: (res) => {
         console.log("file info", res.size); // 获取文件大小
         const fileSize = res.size;
         const ab = new ArrayBuffer(fileSize); // 使用文件大小来初始化 ArrayBuffer
-  
+
         // 打开文件
         fs.open({
           filePath: tempFilePath,
@@ -114,11 +114,11 @@ Page({
       }
     });
   },
-  
-  
+
+
 
   // 保存用户信息
-  saveInfo(){
+  saveInfo() {
     const userInfo = {
       username: this.data.username,
       avatar: this.data.avatar,
@@ -130,8 +130,8 @@ Page({
       age: parseFloat(this.data.age),
       type_of_diabetes: this.data.type_of_diabetes,
     }
-    console.log('userInfo',userInfo)
-    console.log('userInfoDetail',userInfoDetail)
+    console.log('userInfo', userInfo)
+    console.log('userInfoDetail', userInfoDetail)
     wx.request({
       url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=UpdateUserInfo`,
       method: 'POST',
@@ -139,9 +139,9 @@ Page({
         "Content-Type": "application/json",
         "x-api-key": wx.getStorageSync('token')
       },
-      data:userInfo,
-      success:(res)=>{
-        console.log("save userInfo successfully",res)
+      data: userInfo,
+      success: (res) => {
+        console.log("save userInfo successfully", res)
         wx.request({
           url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user_detail?Action=UpdateUserDetail`,
           method: 'POST',
@@ -149,11 +149,11 @@ Page({
             "Content-Type": "application/json",
             "x-api-key": wx.getStorageSync('token')
           },
-          data:userInfoDetail,
-          success:(res)=>{
-            console.log("save userInfoDetail successfully",res)
+          data: userInfoDetail,
+          success: (res) => {
+            console.log("save userInfoDetail successfully", res)
             this.getUserInfo();
-            
+
           }
         })
       }
@@ -216,52 +216,68 @@ Page({
     console.log('pick', e?.detail?.value[0]);
   },
 
-  // 处理年龄输入事件
-  ageInput(event) {
-    const inputAge = event.detail.value.trim(); // 获取输入的年龄并去除首尾空格
-    // 检查输入的年龄是否为空
-    if (!inputAge) {
-      this.setData({
-        ageError: true // 设置错误标志为true
-      });
-      return;
+  // 检查输入是否合理
+  validateInputFormat(mode, input) {
+    const trimmedInput = input.trim(); // 去除首尾空格
+
+    // 检查输入是否为空
+    if (!trimmedInput) {
+      return false;
     }
-    // 检查输入的年龄是否为数字
-    if (isNaN(inputAge)) {
-      this.setData({
-        ageError: true // 设置错误标志为true
-      });
-      return;
+
+    switch (mode) {
+      case 'age':
+      case 'height':
+      case 'weight':
+        // 检查输入是否为数字
+        if (isNaN(trimmedInput)) {
+          return false;
+        }
+        const numericValue = parseFloat(trimmedInput);
+        // 对于age的合理范围
+        if (mode === 'age' && (numericValue < 0 || numericValue > 150)) {
+          return false;
+        }
+        // 对于height和weight可以根据具体需求调整合理范围
+        if (mode === 'height' && (numericValue < 0.5 || numericValue > 2.5)) {
+          return false;
+        }
+        if (mode === 'weight' && (numericValue < 20 || numericValue > 500)) {
+          return false;
+        }
+        return true;
+
+      case 'username':
+        // 检查用户名是否包含非法字符，可以根据具体需求自定义正则表达式
+        const usernameRegex = /^[a-zA-Z0-9_\u4e00-\u9fa5]{3,20}$/; // 只允许字母、数字、下划线和中文字符，长度为3到20
+        return usernameRegex.test(trimmedInput);
+
+      default:
+        return false;
     }
-    const numericAge = parseInt(inputAge); // 将输入的年龄转换为整数
-    // 检查年龄是否在合理的范围内
-    if (numericAge < 0 || numericAge > 150) {
-      this.setData({
-        ageError: true // 设置错误标志为true
-      });
-      return;
-    }
-    // 如果输入的年龄合法，则更新age和清除错误标志
-    this.setData({
-      age: numericAge.toString(),
-      ageError: false
-    });
   },
 
   // 处理输入操作
-  handleInput(e){
-    console.log("input handle")
+  handleInput(e) {
     const {
       mode
     } = e.currentTarget.dataset;
     const {
       value
     } = e.detail;
-    this.setData({
-      [mode]: value // 将用户输入的内容保存到 data 中
-    });
-    console.log(mode, value);
+
+    if (this.validateInputFormat(mode, value)) {
+      this.setData({
+        [mode]: value, // 将用户输入的内容保存到 data 中
+        [`${mode}Error`]: false // 清除错误标志
+      });
+    } else {
+      this.setData({
+        [`${mode}Error`]: true // 设置错误标志为true
+      });
+    }
   },
+
 
   /**
    * 生命周期函数--监听页面加载
