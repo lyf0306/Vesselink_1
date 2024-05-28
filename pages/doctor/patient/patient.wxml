@@ -1,2 +1,14 @@
 <!--pages/doctor/patient/patient.wxml-->
-<text>pages/doctor/patient/patient.wxml</text>
+<!-- <text>pages/doctor/patient/patient.wxml</text> -->
+
+<view style="min-height:100vh;padding-bottom: 20px;">
+
+<navigator url="/pages/insulinDoseOriginal/insulinDoseOriginal?patient_id={{patient_id}}" class="navigateBox">
+<text class="navigateText">初始胰岛素剂量确定</text>
+</navigator>
+
+<navigator url="/pages/insulinDoseAdjust/insulinDoseAdjust?patient_id={{patient_id}}" class="navigateBox">
+<text class="navigateText">后续胰岛素剂量调整</text>
+</navigator>
+
+</view>

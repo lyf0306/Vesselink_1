@@ -7,6 +7,9 @@
     </t-tabs>
 
     <view wx:if="{{tabIndex==0}}">
+        <t-cell data-id="6" title="测试患者" bind:tap="goPatient" note="查看详情" hover arrow> 
+        </t-cell>
+
         <t-cell wx:for="{{selectedPatients}}" wx:key="index" data-id="{{index}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>
         </t-cell>
     </view>

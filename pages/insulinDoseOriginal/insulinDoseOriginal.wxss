@@ -1,0 +1,80 @@
+@import "../../lib/weui.wxss";
+
+.identityItem{
+  font-size: large;
+  padding-left: 5%;
+  line-height: 35px;
+  align-items: center;
+  display:flex;
+  padding-top: 5px;
+}
+
+.identityItem2{
+  font-size: large;
+  padding-left: 5%;
+  line-height: 40px;
+  align-items: center;
+  padding-top: 5px;
+}
+
+.myInput{
+  padding:0 10px;
+  outline: 1px solid #cddced;
+}
+
+.myInput2{
+  width:15%;
+  padding:0 10px;
+  outline: 1px solid #cddced;
+}
+
+.glucoseInput{
+  padding:0 10px;
+  width:100px;
+  outline: 1px solid #cddced;
+}
+
+.myRadio{
+  font-size: medium;
+
+}
+
+.myLabel{
+  font-weight: bold;
+}
+
+.myTitle{
+  font-size:x-large;
+  margin:10px;
+  font-weight: bold;
+  color:darkslateblue;
+}
+
+.myTableRow{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  line-height: 30px;
+}
+
+.th,.td { /* 公有的属性 */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;            /* 自动换行 */
+  text-align: center;         /* 文本居中 */
+  justify-content:center;     /* 主轴居中 */
+  align-items: center;        /* 交叉轴居中 */
+  border: 1px solid azure;  /* 单元格边框 */
+  width:45%;
+}
+
+.th {
+  font-weight: 800;           /* 字体加重 */
+  background-color:#B3CCF4;   /* 背景色 */
+}
+
+.td{
+  background-color:#cddced;   /* 背景色 */
+}
+
+

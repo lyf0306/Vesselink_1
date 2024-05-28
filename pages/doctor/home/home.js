@@ -32,7 +32,7 @@ Page({
         this.setData({
             showDeveloping:true
         })
-        return;
+        // return;
         wx.navigateTo({
             url: '/pages/doctor/patient/patient?id=' + id,
         })

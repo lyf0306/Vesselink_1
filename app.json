@@ -16,7 +16,9 @@
         "pages/bloodsugarfile/bloodsugarfile",
         "pages/doctor/home/home",
         "pages/doctor/patient/patient",
-        "pages/doctor/doctorinfo/doctorinfo"
+        "pages/doctor/doctorinfo/doctorinfo",
+        "pages/insulinDoseOriginal/insulinDoseOriginal",
+        "pages/insulinDoseAdjust/insulinDoseAdjust"
     ],
     "tabBar": {
         "custom": true,

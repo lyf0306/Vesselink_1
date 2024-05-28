@@ -1,1 +1,23 @@
 /* pages/doctor/patient/patient.wxss */
+.myButton{
+  background-color: #DDE7DC;
+  width:100px;
+}
+
+.navigateBox{
+  /* margin-top: 10px;
+  margin-left: 10%; */
+  margin: 10px 20%;
+  height: 60px;
+  line-height: 60px;
+  border-radius:10px;
+  /* border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px; */
+  text-align: center;
+  background-color: #4883E4;
+}
+
+.navigateText{
+  font-size: 20px;
+  color:azure;
+}

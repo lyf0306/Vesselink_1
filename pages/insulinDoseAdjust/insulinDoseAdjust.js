@@ -1,0 +1,383 @@
+var app = getApp();
+
+Page({
+  data:{
+    /*patient_id需要从上个页面获取*/
+    patient_id:0, 
+
+    //胰岛素泵6个时间段设置
+    pumpTimeSlice:['00:00-03:00','03:00-08:00','08:00-12:00','12:00-16:00','16:00-20:00','20:00-24:00'],
+    //每日就餐&就寝安排（24小时制）
+    dailyLife:{
+      breakfast:8, //早餐时间
+      lunch:12, //午餐时间
+      dinner:18, //晚餐时间
+    },
+    dailyTime:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24], //24小时
+    idealBG:[79.2,124.2,120.6,144.0], //目标血糖控制水平【餐前低值、餐前高值、餐后低值、餐后高值】
+    //当日血糖数据(mmol/L)
+    bloodGlucose:{
+      preBedtimeBG:172.8, //前一天睡前
+      midnightBG:106.2, //三点
+      fastingBG:108.0, //早餐前（空腹）
+      postBreakfastBG:212.4, //早餐后
+      preLunchBG:120.6, //午餐前
+      postLunchBG:189.0, //午餐后
+      preDinnerBG:104.4, //晚餐前
+      postDinnerBG:154.8, //晚餐后
+      bedtimeBG:198, //当天睡前
+    },
+    showOld:true,
+    //历史胰岛素方案
+    oldInsulinPlan:{
+      oldTDI:45, //全天胰岛素总剂量
+      oldBasalTDI:24, //全天基础胰岛素总量
+      oldBolusTDI:21, //全天餐时胰岛素总量
+      oldBasalInject:1.0, //基础注射率（24小时平均）
+      oldPumpSlice:[0.6,1.2,0.8,0.9,1.1,0.8],//六个基础时间段胰岛素注射率
+      oldBolusSlice:[8.4,7,7],//三个餐时胰岛素剂量
+    },
+    //历史针剂方案
+    oldInjectPlan:{
+      morningBolus:8.4,//早餐前（速效）
+      afternoonBolus:7,//午餐前（速效）
+      eveningBolus:7,//晚餐前（速效）
+      bedtimeBasal:22.2,//睡前（长效）
+    },
+    showNew:false,
+    //调整后胰岛素方案
+    newInsulinPlan:{
+      newTDI:20, //全天胰岛素总剂量
+      newBasalTDI:18, //全天基础胰岛素总量
+      newBolusTDI:2, //全天餐时胰岛素总量
+      newBasalInject:1.2, //基础注射率（24小时平均）
+      newPumpSlice:[0.5,1.2,0.8,0.9,1.1,0.8],//六个基础时间段胰岛素注射率
+      newBolusSlice:[9,9,9],//三个餐时胰岛素剂量
+    },
+    //调整后针剂方案
+    newInjectPlan:{
+      morningBolus:10,//早餐前（速效）
+      afternoonBolus:10,//午餐前（速效）
+      eveningBolus:10,//晚餐前（速效）
+      bedtimeBasal:8,//睡前（长效）
+    },
+    //调整意见
+    message:"",
+    showSave:false, //是否显示保存胰岛素方案的按钮
+  },
+
+  onLoad(options){
+    console.log("传参",options.patient_id)
+    if(options.patient_id)
+      this.setData({
+        patient_id:parseInt(options.patient_id)
+      })
+
+    //从后端获取历史剂量方案
+    wx.request({
+      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/insulin?Action=GetInsulinTherapy`,
+      method: 'POST',
+      header: {
+        "Content-Type": "application/json",
+        "x-api-key": wx.getStorageSync('token'),
+      },
+      data:{
+          "patient_id" : this.data.patient_id, 
+          "before": Math.floor(Date.now() / 1000)
+      },
+      success: (res) => {
+        // console.log("返回剂量方案：", res)
+        var therapy = res.data.message.therapy;
+        console.log("返回剂量方案：", therapy)
+        this.setData({
+          oldInsulinPlan:{
+            oldTDI: therapy.tdi, //全天胰岛素总剂量
+            oldBasalTDI: therapy.basal_tdi, //全天基础胰岛素总量
+            oldBolusTDI: therapy.bolus_tdi, //全天餐时胰岛素总量
+            oldBasalInject: therapy.basal_inject, //基础注射率（24小时平均）
+            oldPumpSlice:[therapy.pump_0_3,therapy.pump_3_8,therapy.pump_8_12,therapy.pump_12_16,therapy.pump_16_20,therapy.pump_20_24],//六个基础时间段胰岛素注射率
+            //oldBolusSlice:[therapy.breakfast_bolus,therapy.lunch_bolus,therapy.dinner_bolus],//三个餐时胰岛素剂量
+            oldBolusSlice:[therapy.breakfast_bolus,therapy.lunch_bolus,therapy.dinner_bolus],//三个餐时胰岛素剂量
+          }
+        })
+
+        this.setData({
+          oldInjectPlan:{
+            morningBolus:therapy.breakfast_bolus,//早餐前（速效）
+            // afternoonBolus:therapy.lunch_bolus,//午餐前（速效）
+            afternoonBolus:9,//午餐前（速效）
+            eveningBolus:therapy.dinner_bolus,//晚餐前（速效）
+            bedtimeBasal:therapy.bedtime_basal,//睡前（长效）
+          }
+        })
+
+      }
+    })
+  },
+
+  //调整后的胰岛素剂量计算及泵转针剂换算
+  newCurePlanDecide:function(){
+    var pumpSlice = this.data.oldInsulinPlan.oldPumpSlice;
+    var bolusSlice = this.data.oldInsulinPlan.oldBolusSlice;
+
+    var pre_low = this.data.idealBG[0]
+    var pre_high = this.data.idealBG[1]
+    var post_low = this.data.idealBG[2]
+    var post_high = this.data.idealBG[3]
+    console.log("目标值：",pre_low,pre_high,post_low,post_high)
+
+    var midnightBG = this.data.bloodGlucose.midnightBG //三点
+    var fastingBG = this.data.bloodGlucose.fastingBG //早餐前（空腹）
+    var postBreakfastBG = this.data.bloodGlucose.postBreakfastBG //早餐后
+    var preLunchBG = this.data.bloodGlucose.preLunchBG //午餐前
+    var postLunchBG = this.data.bloodGlucose.postLunchBG //午餐后
+    var preDinnerBG = this.data.bloodGlucose.preDinnerBG //晚餐前
+    var postDinnerBG = this.data.bloodGlucose.postDinnerBG //晚餐后
+    var bedtimeBG = this.data.bloodGlucose.bedtimeBG //当天睡前
+    console.log("血糖值：",midnightBG,fastingBG,postBreakfastBG,preLunchBG,postLunchBG,preDinnerBG,postDinnerBG,bedtimeBG)
+
+    //统计整体目标
+    var global_low = ((midnightBG < pre_low)? 1 : 0 ) + ((fastingBG < pre_low)? 1 : 0 ) + ((preLunchBG < pre_low)? 1 : 0 ) + ((preDinnerBG < pre_low)? 1 : 0 )  + ((bedtimeBG < pre_low)? 1 : 0 ) + ((postBreakfastBG < post_low)? 1 : 0 ) + ((postLunchBG < post_low)? 1 : 0 ) + ((postDinnerBG < post_low)? 1 : 0 )
+    var global_high = ((midnightBG > pre_high)? 1 : 0 ) + ((fastingBG > pre_high)? 1 : 0 ) + ((preLunchBG > pre_high)? 1 : 0 ) + ((preDinnerBG > pre_high)? 1 : 0 ) + ((bedtimeBG > pre_high)? 1 : 0 ) + ((postBreakfastBG > pre_high)? 1 : 0 ) + ((postLunchBG > post_high)? 1 : 0 ) + ((postDinnerBG > post_high)? 1 : 0 )
+ 
+    if(global_low >= 6){ //血糖整体水平偏低
+      console.log("偏低水平：",global_low)
+      pumpSlice.forEach(item=>{
+        item = item - 0.1
+      })
+      this.setData({
+        message:"血糖整体水平偏低，基础率降低0.1U"
+      })
+    }
+    else if(global_high >= 6){ //血糖整体水平偏高
+      console.log("偏高水平：",global_high)
+      pumpSlice.forEach(item=>{
+        item = item + 0.1
+      })
+      this.setData({
+        message:"血糖整体水平偏高，基础率增加0.1U"
+      })
+    }
+    else{
+      this.setData({
+        message:"对各时间段进行精细调整"
+      })
+      //凌晨三点 VS 前一天睡前
+      if(this.data.bloodGlucose.midnightBG - this.data.bloodGlucose.preBedtimeBG > 30)
+      pumpSlice[0]=pumpSlice[0]*1.1;
+      else if(this.data.bloodGlucose.midnightBG - this.data.bloodGlucose.preBedtimeBG < -30)
+      pumpSlice[0]=pumpSlice[0]*0.9;
+
+      //空腹（早餐前）VS 凌晨三点
+      if(this.data.bloodGlucose.fastingBG - this.data.bloodGlucose.midnightBG > 30)
+      pumpSlice[1]=pumpSlice[1]*1.1;
+      else if(this.data.bloodGlucose.fastingBG - this.data.bloodGlucose.midnightBG < -30)
+      pumpSlice[1]=pumpSlice[1]*0.9;
+
+      //午餐前 VS 早餐后
+      if(this.data.bloodGlucose.preLunchBG - this.data.bloodGlucose.postBreakfastBG > 30)
+      pumpSlice[2]=pumpSlice[2]*1.1;
+      else if(this.data.bloodGlucose.preLunchBG - this.data.bloodGlucose.postBreakfastBG < -30)
+      pumpSlice[2]=pumpSlice[2]*0.9;
+
+      //晚餐前 VS 午餐后
+      if(this.data.bloodGlucose.preDinnerBG - this.data.bloodGlucose.postLunchBG > 30){
+      pumpSlice[3]=pumpSlice[3]*1.1;
+      pumpSlice[4]=pumpSlice[4]+0.1;
+      }
+      else if(this.data.bloodGlucose.preDinnerBG - this.data.bloodGlucose.postLunchBG < -30){
+      pumpSlice[3]=pumpSlice[3]*0.9;
+      pumpSlice[4]=pumpSlice[4]-0.1;
+      }
+
+      //睡前 VS 晚餐后
+      if(this.data.bloodGlucose.bedtimeBG - this.data.bloodGlucose.postDinnerBG > 30)
+      pumpSlice[5]=pumpSlice[5]*1.1;
+      else if(this.data.bloodGlucose.bedtimeBG - this.data.bloodGlucose.postDinnerBG < -30)
+      pumpSlice[5]=pumpSlice[5]*0.9;
+
+      //早餐前后
+      if(this.data.bloodGlucose.postBreakfastBG - this.data.bloodGlucose.fastingBG > 50)
+      bolusSlice[0]=bolusSlice[0]*1.1;
+      else if(this.data.bloodGlucose.postBreakfastBG - this.data.bloodGlucose.fastingBG < 0)
+      bolusSlice[0]=bolusSlice[0]*0.9;
+
+      //午餐前后
+      if(this.data.bloodGlucose.postLunchBG - this.data.bloodGlucose.preLunchBG > 50)
+      bolusSlice[1]=bolusSlice[1]*1.1;
+      else if(this.data.bloodGlucose.postLunchBG - this.data.bloodGlucose.preLunchBG < 0)
+      bolusSlice[1]=bolusSlice[1]*0.9;
+
+      //晚餐前后
+      if(this.data.bloodGlucose.postDinnerBG - this.data.bloodGlucose.preDinnerBG > 50)
+      bolusSlice[2]=bolusSlice[2]*1.1;
+      else if(this.data.bloodGlucose.postDinnerBG - this.data.bloodGlucose.preDinnerBG < 0)
+      bolusSlice[2]=bolusSlice[2]*0.9;
+    }
+
+    var basal = pumpSlice[0]*3+pumpSlice[1]*5+pumpSlice[2]*4+pumpSlice[3]*4+pumpSlice[4]*4+pumpSlice[5]*4;
+    var bolus = bolusSlice[0]+bolusSlice[1]+bolusSlice[2];
+
+    bolusSlice.forEach(item =>{
+      item = item.toFixed()
+    })
+
+    this.setData({
+      newInsulinPlan:{
+        newTDI:basal+bolus, //全天胰岛素总剂量
+        newBasalTDI:basal, //全天基础胰岛素总量
+        newBolusTDI:bolus, //全天餐时胰岛素总量
+        newBasalInject:basal/24.0, //基础注射率（24小时平均）
+        newPumpSlice: pumpSlice,//六个基础时间段胰岛素注射率
+        newBolusSlice: bolusSlice,//三个餐时胰岛素剂量
+      }
+    })
+
+    this.setData({
+      newInjectPlan:{
+        morningBolus:bolusSlice[0],//早餐前（速效）
+        afternoonBolus:bolusSlice[1],//午餐前（速效）
+        eveningBolus:bolusSlice[2],//晚餐前（速效）
+        bedtimeBasal:basal.toFixed(),//睡前（长效）
+      },
+    })
+
+    this.setData({
+      showNew:true
+    })
+
+    this.setData({
+      showSave:true
+    })
+
+  },
+
+    //保存胰岛素方案
+    saveTherapy:function(){
+      var requestData = {
+        "patient_id": parseInt(this.data.patient_id),
+        "save_time": Math.floor(Date.now() / 1000),
+        "tdi": parseFloat(this.data.newInsulinPlan.newTDI),
+        "basal_tdi": parseFloat(this.data.newInsulinPlan.newBasalTDI),
+        "bolus_tdi": parseFloat(this.data.newInsulinPlan.newBolusTDI),
+        "basal_inject": parseFloat(this.data.newInsulinPlan.newBasalInject),
+        "pump_0_3": parseFloat(this.data.newInsulinPlan.newPumpSlice[0]),
+        "pump_3_8": parseFloat(this.data.newInsulinPlan.newPumpSlice[1]),
+        "pump_8_12": parseFloat(this.data.newInsulinPlan.newPumpSlice[2]),
+        "pump_12_16": parseFloat(this.data.newInsulinPlan.newPumpSlice[3]),
+        "pump_16_20": parseFloat(this.data.newInsulinPlan.newPumpSlice[4]),
+        "pump_20_24": parseFloat(this.data.newInsulinPlan.newPumpSlice[5]),
+        "breakfast_bolus": parseFloat(this.data.newInsulinPlan.newBolusSlice[0]),
+        "lunch_bolus": parseFloat(this.data.newInsulinPlan.newBolusSlice[1]),
+        "dinner_bolus": parseFloat(this.data.newInsulinPlan.newBolusSlice[2]),
+        "bedtime_basal": parseFloat(this.data.newInjectPlan.bedtimeBasal)
+      };
+
+      wx.request({
+        url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/insulin?Action=AddInsulinTherapy`,
+        method: 'POST',
+        header: {
+          "Content-Type": "application/json",
+          "x-api-key": wx.getStorageSync('token'),
+        },
+        data:requestData,
+        success: (res) => {
+          console.log("保存结果：", res)
+        if(res.data.code == 200){
+          this.setData({
+            showSave:false,
+          })
+          wx.showToast({
+            title: '保存成功',
+            icon: 'success',
+            duration: 2000//持续的时间
+          })
+        }else{
+          wx.showToast({
+            title: '请稍后重试',
+            icon: 'none',
+            duration: 2000//持续的时间
+          })
+        } 
+        }
+      })
+    },
+
+  //血糖数据
+
+  //数字输入框（前一天睡前血糖）
+  preBedtimeBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.preBedtimeBG']: e.detail.value
+    })
+  },
+
+  //数字输入框（睡前血糖）
+  bedtimeBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.bedtimeBG']: e.detail.value
+    })
+  },  
+
+  //数字输入框（凌晨三点血糖）
+  midnightBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.midnightBG']: e.detail.value
+    })
+  },  
+
+  //数字输入框（空腹血糖）
+  fastingBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.fastingBG']: e.detail.value
+    })
+  },  
+
+  //数字输入框（早餐后血糖）
+  postBreakfastBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.postBreakfastBG']: e.detail.value
+    })
+  },  
+
+  //数字输入框（午餐前血糖）
+  preLunchBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.preLunchBG']: e.detail.value
+    })
+  },  
+
+  //数字输入框（午餐后血糖）
+  postLunchBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.postLunchBG']: e.detail.value
+    })
+  },  
+
+  //数字输入框（晚餐前血糖）
+  preDinnerBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.preDinnerBG']: e.detail.value
+    })
+  },  
+
+  //数字输入框（晚餐后血糖）
+  postDinnerBGBindInput:function(e){
+    console.log('input发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['bloodGlucose.postDinnerBG']: e.detail.value
+    })
+  },  
+
+})
+
+
+ 

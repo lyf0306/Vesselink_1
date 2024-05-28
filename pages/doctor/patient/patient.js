@@ -5,14 +5,18 @@ Page({
      * 页面的初始数据
      */
     data: {
-
+      patient_id:0
     },
 
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-        console.log(options.id);
+        console.log("页面传参",options.id)
+        if(options.id)
+          this.setData({
+            patient_id:parseInt(options.id)
+          })
     },
 
     /**

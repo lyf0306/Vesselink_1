@@ -1,0 +1,214 @@
+<!--后续胰岛素剂量调整-->
+<wxs module="filters" src="../../utils/addmul.wxs"></wxs>
+
+<view style="min-height:100vh;background-color:#F7F5F5;padding-bottom: 20px;">
+
+  <form wx:if="{{showOld}}">
+  <text class="myTitle">历史胰岛素方案</text>
+    <view class="identityItem">
+    <label class="myLabel">全天胰岛素总量：</label>
+    <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldTDI)}}  U</text>
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">全天基础胰岛素总量：</label>
+    <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBasalTDI)}}  U</text>
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">全天餐时胰岛素总量：</label>
+    <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBolusTDI)}}  U</text>
+    </view> 
+
+    <view class="identityItem2">
+    <label class="myLabel">全天各时段基础胰岛素注射率：</label>
+    <view style="margin-left:5%">
+      <view class="myTableRow">
+        <view class="th">时间段</view>
+        <view class="th">基础注射率</view>
+      </view>
+      <view wx:for="{{pumpTimeSlice}}" wx:key="index">
+        <view class="myTableRow">
+          <view class="td">{{item}}</view>
+          <view class="td">{{filters.toFix1(oldInsulinPlan.oldPumpSlice[index])}}</view>
+        </view>    
+      </view>
+    </view>
+    </view>
+
+    <view class="identityItem2">
+    <label class="myLabel">各餐前注射剂量：</label>
+    <view style="margin-left:5%">
+      <view class="myTableRow">
+        <view class="th">注射时间</view>
+        <view class="th">注射剂量</view>
+      </view>
+      <view class="myTableRow">
+        <view class="td">早餐前</view>
+        <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[0])}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">午餐前</view>
+        <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[1])}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">晚餐前</view>
+        <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[2])}}</view>
+      </view> 
+    </view>
+    </view>
+
+    <view class="identityItem2">
+    <label class="myLabel">每日多次注射剂量【泵转针剂】：</label>
+    <view style="margin-left:5%">
+      <view class="myTableRow">
+        <view class="th">注射时间</view>
+        <view class="th">注射剂量</view>
+      </view>
+      <view class="myTableRow">
+        <view class="td">早餐前（速效）</view>
+        <view class="td">{{filters.toFix1(oldInjectPlan.morningBolus)}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">午餐前（速效）</view>
+        <view class="td">{{filters.toFix1(oldInjectPlan.afternoonBolus)}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">晚餐前（速效）</view>
+        <view class="td">{{filters.toFix1(oldInjectPlan.eveningBolus)}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">睡前（长效）</view>
+        <view class="td">{{filters.toFix1(oldInjectPlan.bedtimeBasal)}}</view>
+      </view> 
+    </view>
+    </view>
+  </form>
+
+  
+  <form>
+  <text class="myTitle">当日血糖数据</text>
+    <view class="identityItem">
+    <label class="myLabel">前一天睡前血糖：</label>
+    <input bindinput="preBedtimeBGBindInput" value="{{bloodGlucose.preBedtimeBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">凌晨三点血糖：</label>
+    <input bindinput="midnightBGBindInput" value="{{bloodGlucose.midnightBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">空腹（早餐前）血糖：</label>
+    <input bindinput="fastingBGBindInput" value="{{bloodGlucose.fastingBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">早餐后血糖：</label>
+    <input bindinput="postBreakfastBGBindInput" value="{{bloodGlucose.postBreakfastBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">午餐前血糖：</label>
+    <input bindinput="preLunchBGBindInput" value="{{bloodGlucose.preLunchBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">午餐后血糖：</label>
+    <input bindinput="postLunchBGBindInput" value="{{bloodGlucose.postLunchBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">晚餐前血糖：</label>
+    <input bindinput="preDinnerBGBindInput" value="{{bloodGlucose.preDinnerBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">晚餐后血糖：</label>
+    <input bindinput="postDinnerBGBindInput" value="{{bloodGlucose.postDinnerBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+    <view class="identityItem">
+    <label class="myLabel">当天睡前血糖：</label>
+    <input bindinput="bedtimeBGBindInput" value="{{bloodGlucose.bedtimeBG}}" type="digit" class="glucoseInput"/>mg/dL
+    </view> 
+
+  </form>
+
+  <view>
+  <button bind:tap="newCurePlanDecide" style="margin-top: 15px;color:azure;background-color: #4883E4;width:80%;">计算调整后的胰岛素剂量方案</button>
+</view>
+
+  <form wx:if="{{showNew}}">
+  <text class="myTitle">调整后胰岛素方案</text>
+  <view class="myNotion">调整意见：{{message}}</view>
+    <view class="identityItem2">
+    <label class="myLabel">全天各时段基础胰岛素注射率：</label>
+    <view style="margin-left:5%">
+      <view class="myTableRow">
+        <view class="th">时间段</view>
+        <view class="th">基础注射率</view>
+      </view>
+      <view wx:for="{{pumpTimeSlice}}" wx:key="index">
+        <view class="myTableRow">
+          <view class="td">{{item}}</view>
+          <view class="td">{{filters.toFix1(newInsulinPlan.newPumpSlice[index])}}</view>
+        </view>    
+      </view>
+    </view>
+    </view>
+
+    <view class="identityItem2">
+    <label class="myLabel">各餐前注射剂量：</label>
+    <view style="margin-left:5%">
+      <view class="myTableRow">
+        <view class="th">注射时间</view>
+        <view class="th">注射剂量</view>
+      </view>
+      <view class="myTableRow">
+        <view class="td">早餐前</view>
+        <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[0])}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">午餐前</view>
+        <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[1])}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">晚餐前</view>
+        <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[2])}}</view>
+      </view> 
+    </view>
+    </view>
+
+    <view class="identityItem2">
+    <label class="myLabel">每日多次注射剂量【泵转针剂】：</label>
+    <view style="margin-left:5%">
+      <view class="myTableRow">
+        <view class="th">注射时间</view>
+        <view class="th">注射剂量</view>
+      </view>
+      <view class="myTableRow">
+        <view class="td">早餐前（速效）</view>
+        <view class="td">{{filters.toFix1(newInjectPlan.morningBolus)}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">午餐前（速效）</view>
+        <view class="td">{{filters.toFix1(newInjectPlan.afternoonBolus)}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">晚餐前（速效）</view>
+        <view class="td">{{filters.toFix1(newInjectPlan.eveningBolus)}}</view>
+      </view> 
+      <view class="myTableRow">
+        <view class="td">睡前（长效）</view>
+        <view class="td">{{filters.toFix1(newInjectPlan.bedtimeBasal)}}</view>
+      </view> 
+    </view>
+    </view>
+  </form>
+
+  <view wx:if="{{showSave}}">
+    <button bind:tap="saveTherapy" style="margin-top:15px; color:azure;background-color: #5c7ada;width:80%;">保存胰岛素剂量方案</button>
+  </view>
+
+</view>
