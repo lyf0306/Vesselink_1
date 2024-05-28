@@ -32,4 +32,9 @@
 
     <!-- <t-loading theme="circular" size="100rpx" text="加载中..." layout="vertical" class="loading" /> -->
     <t-message id="t-message" />
+
 </view>
+
+<developing showDeveloping="{{showDeveloping}}" bind:changeDeveloping="changeDeveloping">
+</developing>
+

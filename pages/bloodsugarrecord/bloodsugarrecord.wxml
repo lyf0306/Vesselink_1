@@ -73,7 +73,7 @@
   bindchange="onConfirm"
   bindpick="onColumnChange"
   bindcancel="hidePicker"
-  default-value=""
+  default-value="{{minute}}"
 />
 
 <view class = "button">

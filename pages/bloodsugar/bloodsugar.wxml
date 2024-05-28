@@ -13,12 +13,12 @@
 </view>
 
 <view class="picker-box">
-<t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
+<t-button theme="primary" size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{currentDate}}</t-button>
 </view>
 
 <t-picker
   visible="{{pickerVisible}}"
-  value="{{dateValue}}"
+  value="{{defaultDate}}"
   data-key="date"
   title="选择时间"
   cancelBtn="取消"
@@ -37,10 +37,22 @@
     <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
 </view>
 
-<t-divider class="predictNote" wx:if="{{showPredictNote}}" content="*红色部分为预测未来血糖值，仅供参考" />
 
 
-<view wx:for="{{existedData}}" wx:key="index" class="bloodSugarItem">
+
+<!-- <view wx:for="{{existedData}}" wx:key="index" class="bloodSugarItem">
+    <view class="bloodSugarTime">
+        {{tools.transToHourMinute(item.value[0])}}
+    </view>
+    <view class="bloodSugarProgress">
+        注意percentage取值范围0-100
+        <t-progress percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}" color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
+    </view>
+</view> -->
+
+<t-divider class="predictNote" content="{{showPredictNote?'*下方条目及图中黄色部分为预测的未来血糖值，仅供参考':'无预测数据'}}" />
+
+<view wx:for="{{predictedData}}" wx:key="index" class="bloodSugarItem">
     <view class="bloodSugarTime">
         {{tools.transToHourMinute(item.value[0])}}
     </view>
@@ -50,6 +62,6 @@
     </view>
 </view>
 
-<!-- <t-divider class="predictNote" wx:if="{{showPredictNote}}" content="以下为预测的未来血糖值，仅供参考" /> -->
-<t-divider class="noContentNote" wx:if="{{showNoContentNote}}" content="当前日期无数据" />
+<t-divider class="showNoExistedNote" wx:if="{{showNoExistedNote}}" content="当前日期无数据" />
+<!-- <t-divider class="showPredictNote"  content="{{showPredictNote?'以下为预测数据':'无预测数据'}}" /> -->
 

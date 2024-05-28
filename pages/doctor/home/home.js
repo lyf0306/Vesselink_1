@@ -14,12 +14,25 @@ Page({
         tabIndex: 0,
         showConfirm:false,
         patientNameAdding:null,
-        patientIdAdding:null
+        patientIdAdding:null,
+        showDeveloping:false
+
+
+    },
+    changeDeveloping(e){
+        this.setData({
+            showDeveloping:e.detail
+        })
     },
     // 跳转到添加饮食界面
     goPatient(e) {
+        
         var id = e.currentTarget.dataset.id;
         console.log(id);
+        this.setData({
+            showDeveloping:true
+        })
+        return;
         wx.navigateTo({
             url: '/pages/doctor/patient/patient?id=' + id,
         })
@@ -72,6 +85,7 @@ Page({
         })
         console.log(this.data.patientNameAdding)
     },
+
     addOnePatient:function(){
         var idList=[];
         var id = this.data.patientIdAdding;

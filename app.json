@@ -15,7 +15,8 @@
         "pages/foodrecorddetail/foodrecorddetail",
         "pages/bloodsugarfile/bloodsugarfile",
         "pages/doctor/home/home",
-        "pages/doctor/patient/patient"
+        "pages/doctor/patient/patient",
+        "pages/doctor/doctorinfo/doctorinfo"
     ],
     "tabBar": {
         "custom": true,
@@ -53,6 +54,12 @@
                 "iconPath": "static/tabbar/foodrecord.png",
                 "pagePath": "pages/doctor/home/home",
                 "text": "医生主页"
+            },
+            {
+                "selectedIconPath": "static/tabbar/selecteduserinfo.png",
+                "iconPath": "static/tabbar/userinfo.png",
+                "pagePath": "pages/doctor/doctorinfo/doctorinfo",
+                "text": "我的"
             }
         ]
     },

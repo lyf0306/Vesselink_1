@@ -8,6 +8,7 @@
         "t-cell": "tdesign-miniprogram/cell/cell",
         "t-badge": "tdesign-miniprogram/badge/badge",
         "t-icon": "tdesign-miniprogram/icon/icon",
-        "t-button": "tdesign-miniprogram/button/button"
+        "t-button": "tdesign-miniprogram/button/button",
+        "developing":"/components/developing/developing"
       }
 }

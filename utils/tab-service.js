@@ -27,11 +27,18 @@ let patientTabBarList = [{
 
 
 let doctorTabBarList = [{
-    "selectedIconPath": "/static/tabbar/selectedfoodrecord.png",
-    "iconPath": "/static/tabbar/foodrecord.png",
-    "pagePath": "/pages/doctor/home/home",
-    "text": "主页"
-}]
+        "selectedIconPath": "/static/tabbar/selectedfoodrecord.png",
+        "iconPath": "/static/tabbar/foodrecord.png",
+        "pagePath": "/pages/doctor/home/home",
+        "text": "主页"
+    },
+    {
+        "selectedIconPath": "/static/tabbar/selecteduserinfo.png",
+        "iconPath": "/static/tabbar/userinfo.png",
+        "pagePath": "/pages/userinfo/userinfo",
+        "text": "我的"
+    }
+]
 
 
 

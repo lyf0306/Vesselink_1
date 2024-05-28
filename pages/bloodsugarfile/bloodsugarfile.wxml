@@ -1,11 +1,14 @@
 <!--pages/bloodsugarfile/bloodsugarfile.wxml-->
+<t-dialog visible="{{showDialog}}" content="上传文件第一列列名必须为“Date”，第二列列名为“CGM (mg / dl)”，建议血糖值单位为mmol/L" confirm-btn="确定" bind:confirm="closeDialog" />
+
 <t-cell title="文件上传" note="{{fileName}}" bind:tap="chooseFile" hover required arrow />
+
 <view class="chooseCol" hidden="{{hideChooseCol}}">
-    <t-divider dashed content="选择血糖值列" align="left" />
+    <!-- <t-divider dashed content="选择血糖值列" align="left" />
     <t-radio-group bind:change="valueOnChange" value="{{bloodsugarColumn.current}}" options="{{bloodsugarColumn.options}}" />
     <t-divider dashed content="选择时间列" align="left" />
-    <t-radio-group bind:change="timeOnChange" value="{{timeColumn.current}}" options="{{timeColumn.options}}" />
+    <t-radio-group bind:change="timeOnChange" value="{{timeColumn.current}}" options="{{timeColumn.options}}" /> -->
 
-<t-button class="button" theme="primary" size="large" block="true" bind:tap="uploadClick">上传</t-button>
+    <t-button class="button" theme="primary" size="large" block="true" bind:tap="uploadClick">上传</t-button>
 </view>
 <t-message id="t-message" />

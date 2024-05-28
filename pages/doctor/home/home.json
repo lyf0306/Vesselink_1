@@ -1,6 +1,7 @@
 {
     "usingComponents": {
         "daychoose": "/components/daychoose/daychoose",
+        "developing":"/components/developing/developing",
         "t-cell": "tdesign-miniprogram/cell/cell",
         "t-button": "tdesign-miniprogram/button/button",
         "t-search": "tdesign-miniprogram/search/search",

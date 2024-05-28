@@ -1,7 +1,7 @@
 // pages/login/login.js
 import Message from 'tdesign-miniprogram/message/index';
 var app = getApp();
-var tokenConstant = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nn0.0C-pklGl8S9T6aiJgxZAudKW3x2gbisxKUaxiRj2WbA";
+// var tokenConstant = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Nn0.0C-pklGl8S9T6aiJgxZAudKW3x2gbisxKUaxiRj2WbA";
 Page({
 
   /**
@@ -52,8 +52,7 @@ Page({
               console.log('token', res.data.message.token);
               wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
               this.getUserInfo();
-              // wx.setStorageSync('avatar', res.data.message.avatar);
-              // wx.setStorageSync('username', res.data.message.username);
+              wx.removeStorageSync('role')
               wx.setStorageSync('role', "patient");
               setTimeout(() => {
                 wx.switchTab({
@@ -95,6 +94,7 @@ Page({
     //     // });
     //     return;
     //   }
+    console.log("doctor login");
     wx.login({
       // 发送 res.code 到后台换取 openId, sessionKey, unionId
       success: (res) => {
@@ -115,8 +115,7 @@ Page({
               console.log('token',res.data.message.token);
               wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
               this.getUserInfo();
-              // wx.setStorageSync('avatar', res.data.message.avatar);
-              // wx.setStorageSync('username', res.data.message.username);
+              wx.removeStorageSync('role')
               wx.setStorageSync('role', "doctor");
               setTimeout(() => {
                 wx.switchTab({

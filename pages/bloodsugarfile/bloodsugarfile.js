@@ -25,6 +25,8 @@ Page({
             options: [],
         },
 
+        showDialog: true,
+
     },
     valueOnChange(event) {
         console.log(event)
@@ -44,12 +46,17 @@ Page({
             timeColName: that.data.timeColumn.options[index].label
         })
     },
+    closeDialog(e) {
+        this.setData({
+            showDialog: false
+        })
+    },
     uploadClick() {
         var that = this;
         wx.showLoading({
             title: '上传中',
         });
-        console.log( that.data.sid)
+        console.log(that.data.sid)
         console.log(that.data.timeColName)
         console.log(that.data.valueColName)
         wx.request({
@@ -61,8 +68,10 @@ Page({
             },
             data: {
                 "sid": that.data.sid,
-                "time": that.data.timeColName,
-                "value": that.data.valueColName,
+                // "time": that.data.timeColName,
+                // "value": that.data.valueColName,
+                "time": "Date",
+                "value": "CGM (mg / dl)",
             },
             success(res) {
                 if (res.statusCode == 200) {

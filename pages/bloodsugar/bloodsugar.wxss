@@ -1,4 +1,7 @@
 /* pages/bloodsugar/bloodsugar.wxss */
+page{
+    --td-button-primary-bg-color: #027aff;
+}
 .number-display {
     margin: 40rpx;
     margin-top:55rpx;
@@ -121,9 +124,8 @@ ec-canvas {
 
 }
 .picker-button {
-    width: 70%;
+    width: 94%;
 
-    --td-button-default-bg-color: #6297ec;
 }
 .picker-box{
     display: flex;
