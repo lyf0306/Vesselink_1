@@ -10,6 +10,7 @@ let heartRate = new Array();//纵坐标
 let timer;//定时刷新，页面退出后关闭定时器
 let sportChart;
 let sequence_length=10
+let url='https://ericwvi.site/bgmp/api/sport?Action=GetEnergy'
 
 function showHrData(chart,xdata, ydata) {
   console.log("xdata+ydata")
@@ -169,13 +170,49 @@ Page({
     //利用 myChart 直接绘制曲线
     //console.log(this.myChart)
     showHrData(sportChart,time, heartRate)
-    var newEnergy=this.getEnergy(heartRate)
-    this.setData({
-      energy:newEnergy
-    })
+    this.getEnergy(heartRate)
   },
-  getEnergy(){
-    return 0
+//   t(){
+//     this.getEnergy([85,86,86,85,83,82,83,84,82,82])
+    
+//   },
+  getEnergy(heartRate){
+    var that=this
+    var energy=parseFloat(that.data.energy)
+    console.log('1'+energy)
+    if (heartRate.length<10)
+        return energy
+    wx.request({
+        url: url,
+        method: 'POST',
+        header: {
+          "Content-Type": "application/json",
+          "x-api-key": wx.getStorageSync('token')
+        },
+        data: {
+          "heart_rate": heartRate
+        },
+        success: (secondApiRes) => {
+          console.log("segment sucessfully:", secondApiRes);
+          
+          // wx.hideToast();
+          if (secondApiRes.data.code === 200) {
+              energy=(energy+secondApiRes.data.message.energy/60).toFixed(2)
+                that.setData({
+                    energy:energy
+                })
+            console.log('2'+energy);
+
+          } else {
+            console.log(secondApiRes.data.message);
+          }
+        },
+        fail: (secondApiError) => {
+          console.log("segment failed:", secondApiError);
+          
+        }
+      });
+    return energy
   },
     /**
    * 16进制转10进制 相加
