@@ -458,7 +458,7 @@ Component({
           console.log("segment failed:", res);
         }
       });
-    }
+    },
   },
   lifetimes: {
     attached: function () {
@@ -466,7 +466,9 @@ Component({
       // console.log(this.properties.param1); // 输出传递的参数 'value1'
       // console.log("hhh");
       this.setData({
-        type: this.properties.param1
+        type: this.properties.param1,
+        date: formatDate(new Date()), // 使用自定义函数格式化当前时间
+        second: formatTime(new Date()), // 使用自定义函数格式化当前时间
       })
       console.log(this.data.type);
     }
