@@ -38,6 +38,6 @@
 
 </view>
 
-<developing showDeveloping="{{showDeveloping}}" bind:changeDeveloping="changeDeveloping">
-</developing>
+<!-- <developing showDeveloping="{{showDeveloping}}" bind:changeDeveloping="changeDeveloping">
+</developing> -->
 

@@ -19,7 +19,7 @@ Page({
         type:'',
         recordTime: 0,
         mode: '',
-        minute: new Date().getHours().toString()+':'+new Date().getMinutes().toString(),
+        minute: '23:59',
         types: [
             { label: '空腹', value: '空腹' },
             { label: '早餐后', value: '早餐后' },
@@ -238,7 +238,9 @@ Page({
      * 生命周期函数--监听页面显示
      */
     onShow() {
-
+        this.setData({
+            minute:new Date().getHours().toString()+':'+new Date().getMinutes().toString()
+        })
     },
 
     /**
