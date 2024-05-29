@@ -146,9 +146,10 @@ function currentToEndFilter(bgs) {
     // 获取当前时间的时间戳（以秒为单位）
     var currentTime = parseInt(new Date().getTime() / 1000);
 
-    // 获取今天23:59的时间戳
+    // 获取预测展示截止时间
     var endOfDay = new Date();
-    endOfDay.setHours(23, 59, 59, 999);
+    // endOfDay.setHours(23, 59, 59, 999);
+    endOfDay.setHours(endOfDay.getHours() + 2);
     var endOfDayTimestamp = parseInt(endOfDay.getTime() / 1000);
 
 

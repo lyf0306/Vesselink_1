@@ -68,10 +68,8 @@ Page({
             },
             data: {
                 "sid": that.data.sid,
-                // "time": that.data.timeColName,
-                // "value": that.data.valueColName,
-                "time": "Date",
-                "value": "CGM (mg / dl)",
+                 "time": that.data.timeColName,
+                 "value": that.data.valueColName,
             },
             success(res) {
                 if (res.statusCode == 200) {

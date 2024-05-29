@@ -1,5 +1,5 @@
 <!--pages/bloodsugarfile/bloodsugarfile.wxml-->
-<t-dialog visible="{{showDialog}}" content="上传文件第一列列名必须为“Date”，第二列列名为“CGM (mg / dl)”，建议血糖值单位为mmol/L" confirm-btn="确定" bind:confirm="closeDialog" />
+<t-dialog visible="{{showDialog}}" content="上传文件第一列必须为日期，第二列为血糖值，建议血糖值单位为mmol/L" confirm-btn="确定" bind:confirm="closeDialog" />
 
 <t-cell title="文件上传" note="{{fileName}}" bind:tap="chooseFile" hover required arrow />
 

@@ -52,7 +52,8 @@
 
 <t-divider class="predictNote" content="{{showPredictNote?'*下方条目及图中黄色部分为预测的未来血糖值，仅供参考':'无预测数据'}}" />
 
-<view wx:for="{{predictedData}}" wx:key="index" class="bloodSugarItem">
+<view class="predictedBloodSugarBox">
+<view wx:for="{{predictedData}}" wx:key="index" class="predictedBloodSugarItem">
     <view class="bloodSugarTime">
         {{tools.transToHourMinute(item.value[0])}}
     </view>
@@ -60,6 +61,7 @@
         <!-- 注意percentage取值范围0-100 -->
         <t-progress percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}" color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
     </view>
+</view>
 </view>
 
 <t-divider class="showNoExistedNote" wx:if="{{showNoExistedNote}}" content="当前日期无数据" />
