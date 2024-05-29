@@ -115,8 +115,8 @@ Page({
 
   //初始&旧的胰岛素剂量计算及泵转针剂换算
   oldCurePlanDecide:function(){
-    var diaType = this.data.basalInfo.diaTypeIndex + 1;
-    var ifCure = this.data.basalInfo.ifCureIndex;
+    var diaType = parseInt(this.data.basalInfo.diaTypeIndex) + 1;
+    var ifCure = parseInt(this.data.basalInfo.ifCureIndex);
 
     if(diaType == 1){
       var BWD = 0.5 * this.data.basalInfo.bw; //体重剂量
@@ -139,7 +139,8 @@ Page({
       var TDI = (BWD+ID)/2;
     }else
       var TDI = BWD;
-    console.log("每日注射总量",TDI)
+    console.log("糖尿病类型：",diaType)
+    console.log("每日注射总量：",TDI)
 
     console.log("修改后年龄段：",this.data.basalInfo.ageIndex)
 
