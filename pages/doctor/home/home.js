@@ -26,8 +26,8 @@ Page({
     },
     // 跳转到添加饮食界面
     goPatient(e) {
-        
-        var id = e.currentTarget.dataset.id;
+        console.log("组件接收数据：",e)
+        var id = parseInt(e.currentTarget.dataset.id);
         console.log(id);
         this.setData({
             showDeveloping:true
