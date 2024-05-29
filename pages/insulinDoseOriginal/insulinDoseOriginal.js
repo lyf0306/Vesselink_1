@@ -71,11 +71,6 @@ Page({
         var patient = res.data.message
         console.log("返回患者信息：", patient)
 
-        /*这里确定一下是user_id还是patient_number*/
-        this.setData({
-          patient_id:patient.user_id
-        })
-
         this.setData({
           ['basalInfo.bw']:patient.weight
         })

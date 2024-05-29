@@ -99,7 +99,7 @@
     </view> 
 
     <view class="identityItem">
-    <label class="myLabel">空腹（早餐前）血糖：</label>
+    <label class="myLabel">早餐前血糖：</label>
     <input bindinput="fastingBGBindInput" value="{{bloodGlucose.fastingBG}}" type="digit" class="glucoseInput"/>mg/dL
     </view> 
 

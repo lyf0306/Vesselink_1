@@ -105,7 +105,7 @@ Page({
           oldInjectPlan:{
             morningBolus:therapy.breakfast_bolus,//早餐前（速效）
             // afternoonBolus:therapy.lunch_bolus,//午餐前（速效）
-            afternoonBolus:9,//午餐前（速效）
+            afternoonBolus:therapy.lunch_bolus,//午餐前（速效）
             eveningBolus:therapy.dinner_bolus,//晚餐前（速效）
             bedtimeBasal:therapy.bedtime_basal,//睡前（长效）
           }

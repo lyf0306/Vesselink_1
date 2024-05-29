@@ -30,7 +30,7 @@
 
 .glucoseInput{
   padding:0 10px;
-  width:100px;
+  width:80px;
   outline: 1px solid #cddced;
 }
 
