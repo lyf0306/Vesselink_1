@@ -183,3 +183,17 @@
   top: 1.5px;
   z-index: 1;
 } */
+
+
+/* 添加相应的CSS */
+.input-example {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between; /* 根据需要调整间距 */
+  gap: 3rpx; /* 输入框之间的间距 */
+}
+
+.input-example t-input {
+  flex: 1; /* 让输入框均分可用空间 */
+}
+

@@ -17,13 +17,6 @@ Page({
         },
         dietInfo: {
             breakfast: undefined,
-            // {
-            //   comment:"鸡蛋 牛奶 面包",
-            //   dietImgUrl:'https://ericwvi.site/bgmp/api/files/download?Sid=54h368c11h',
-            //   proteinMass:15,
-            //   carbohydratesMass:52,
-            //   fatMass:16
-            // },
             lunch: undefined,
             dinner: undefined,
             snack: undefined

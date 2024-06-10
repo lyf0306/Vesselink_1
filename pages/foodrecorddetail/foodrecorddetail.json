@@ -14,6 +14,8 @@
     "t-dialog": "tdesign-miniprogram/dialog/dialog",
     "t-progress": "tdesign-miniprogram/progress/progress",
     "t-message": "tdesign-miniprogram/message/message",
-    "t-icon": "tdesign-miniprogram/icon/icon"
+    "t-icon": "tdesign-miniprogram/icon/icon",
+    "t-input": "tdesign-miniprogram/input/input",
+    "t-toast": "tdesign-miniprogram/toast/toast"
   }
 }

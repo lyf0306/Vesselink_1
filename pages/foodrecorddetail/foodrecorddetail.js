@@ -1,4 +1,5 @@
 var app = getApp();
+import Toast from 'tdesign-miniprogram/toast/index';
 import Message from 'tdesign-miniprogram/message/index';
 
 Component({
@@ -51,12 +52,18 @@ Component({
     barPercentage: 0,
 
     // 轮播图
-    swiperList: [],
-    // swiperList: [
-    //   {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueau6v9"}, 
-    //   {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueay891"},
-    //   {value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueb1wzp"}
-    // ],
+    // swiperList: [],
+    swiperList: [
+      // {
+      //   value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueau6v9"
+      // },
+      // {
+      //   value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueay891"
+      // },
+      // {
+      //   value: "https://ericwvi.site/bgmp/api/files/download?Sid=5f0ueb1wzp"
+      // }
+    ],
     currentImage: 0,
     autoplay: false,
     duration: 500,
@@ -66,9 +73,22 @@ Component({
 
     // 单选框
     results: [],
+    // 自定义输入框
+    customInputStyle: 'border: 2rpx solid var(--td-input-border-color-example);border-radius: 12rpx;',
+    
+    // customFoodName: [undefined,undefined,undefined],
+    // customFoodWeight: [undefined,undefined,undefined],
+    // customFoodNameError: [false,false,false],
+    // customFoodWeightError: [false,false,false],
+
+    customFoodName: [],
+    customFoodWeight: [],
+    customFoodNameError: [],
+    customFoodWeightError: [],
   },
   methods: {
-    // 处理用户输入事件
+    // 处理顶部食物描述信息
+    // 未与handleCustomInput进行合并
     handleInput(e) {
       const {
         value
@@ -77,6 +97,73 @@ Component({
         userInput: value // 将用户输入的内容保存到 data 中
       });
       console.log(this.data.userInput);
+    },
+    // 展示toast
+    showText() {
+      Toast({
+        context: this,
+        selector: '#t-toast',
+        message: '1.自定义食物种类尚不支持营养分析\n2.请输入名称和克数',
+        theme: 'success',
+        direction: 'column',
+      });
+    },
+    // 检查输入是否合理
+    validateInputFormat(mode, input) {
+      const trimmedInput = input.trim(); // 去除首尾空格
+  
+      // 检查输入是否为空
+      if (!trimmedInput) {
+        return false;
+      }
+  
+      switch (mode) {
+        case 'customFoodName':
+          return this.validateFoodName(trimmedInput);
+  
+        case 'customFoodWeight':
+          return this.validateFoodWeight(trimmedInput);
+  
+        default:
+          return false;
+      }
+    },
+    validateFoodName(value) {
+      // 校验食物名称是否为中英文字符
+      const foodNamePattern = /^[a-zA-Z0-9_\u4e00-\u9fa5]{1,20}$/;
+      return foodNamePattern.test(value);
+    },
+    validateFoodWeight(value) {
+      // 校验食物重量是否为浮点数，且在0到2000之间
+      const weightPattern = /^(\d+(\.\d+)?|\.\d+)$/;
+      const weight = parseFloat(value);
+      return weightPattern.test(value) && weight > 0 && weight <= 2000;
+    },
+    // 处理输入操作
+    handleCustomInput(e) {
+      const {
+        mode
+      } = e.currentTarget.dataset;
+      const {
+        value
+      } = e.detail;
+      const updatedFoodName = [...this.data[mode]]; // 复制当前数组
+      const updatedFoodNameError = [...this.data[`${mode}Error`]]
+      if (this.validateInputFormat(mode, value)) {
+        updatedFoodName[this.data.currentImage] = value;
+        updatedFoodNameError[this.data.currentImage] = false;
+      } else {
+        updatedFoodName[this.data.currentImage] = undefined;
+        updatedFoodNameError[this.data.currentImage] = true;
+      }
+      this.setData({
+        [mode]: updatedFoodName, // 将用户输入的内容保存到 data 中
+        [`${mode}Error`]:updatedFoodNameError,
+      });
+      console.log('customFoodWeight',this.data.customFoodName)
+      console.log('customFoodNameError',this.data.customFoodNameError)
+      console.log('customFoodWeight',this.data.customFoodWeight)
+      console.log('customFoodWeightError',this.data.customFoodWeightError)
     },
     showPicker(e) {
       const {
@@ -332,6 +419,10 @@ Component({
           value: imgUrl
         });
         this.data.results.push(0);
+        this.data.customFoodName.push(undefined);
+        this.data.customFoodNameError.push(false);
+        this.data.customFoodWeight.push(undefined);
+        this.data.customFoodWeightError.push(undefined);
       });
 
       console.log(swiperList)
@@ -381,14 +472,69 @@ Component({
     nutritionAnalysis() {
       const segmentResults = this.data.segmentResults;
       const results = this.data.results;
-      const foods = [];
+      const foods = []; // 选择的食物
+      const customFoods = []; // 自定义食物
       for (var i = 0; i < segmentResults.length; i++) {
-        foods.push({
-          food: segmentResults[i].food,
-          region: segmentResults[i].region,
-          name: segmentResults[i].top5[results[i]]
-        })
+        if(this.data.customFoodWeight[i] == undefined || this.data.customFoodWeight[i] == undefined){
+          foods.push({
+            food: segmentResults[i].food,
+            region: segmentResults[i].region,
+            name: segmentResults[i].top5[results[i]]
+          })
+        }else{
+          customFoods.push({
+            name:this.data.customFoodWeight[i],
+            weight:parseFloat(this.data.customFoodWeight[i])
+          })
+        }
       }
+
+      console.log('foods',foods)
+      console.log('customFoods',customFoods)
+
+      const {
+        protocol,
+        host
+      } = app.globalData;
+      if(customFoods.length != 0){
+        const requests = customFoods.map(food => {
+          return new Promise((resolve, reject) => {
+            wx.request({
+              url: `${protocol}://${host}/bgmp/api/diet?Action=AddCustomizeFood`,
+              method: 'POST',
+              header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token')
+              },
+              data: food,
+              success: (res) => {
+                console.log("customFood upload successfully", res);
+                resolve(res);
+              },
+              fail: (res) => {
+                console.log("customFood upload failed", res);
+                reject(res);
+              }
+            });
+          });
+        });
+        
+        Promise.all(requests)
+          .then(results => {
+            console.log("All customFood upload successfully", results);
+            Toast({
+              context: this,
+              selector: '#t-toast',
+              message: '自定义食物成功',
+              theme: 'success',
+              direction: 'column',
+            });
+          })
+          .catch(error => {
+            console.log("Some customFood upload failed", error);
+          });
+      }
+
       // console.log(foods);
       const queryHeader = {
         dietId: this.data.dietId,
@@ -397,10 +543,6 @@ Component({
       // console.log(queryHeader);
 
       // 进行营养成分分析
-      const {
-        protocol,
-        host
-      } = app.globalData;
       const nutritionUrl = `${protocol}://${host}/bgmp/api/diet?Action=Nutrition`
       console.log(nutritionUrl);
 
