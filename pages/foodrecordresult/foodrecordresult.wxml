@@ -1,12 +1,2 @@
-
-<view class = "total">
-    <view class = "text">识别结果</view>
-    <view class = "input">
-        <t-input style="{{style}}" label="米饭" placeholder="请输入文字" align="right" value = "91" suffix="g"/>
-        <t-input style="{{style}}" label="土豆泥" placeholder="请输入文字" align="right" value = "102" suffix="g"/>
-        <t-input style="{{style}}" label="冰淇淋" placeholder="请输入文字" align="right" value = "91" suffix="g"/>
-    </view>
-    <view class="button">
-        <t-button theme="primary" size="large" bind:tap="back">确认</t-button>
-    </view>
-</view>
+<!--pages/foodrecordresult/foodrecordresult.wxml-->
+<text>pages/foodrecordresult/foodrecordresult.wxml</text>

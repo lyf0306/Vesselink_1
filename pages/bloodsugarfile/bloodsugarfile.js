@@ -80,12 +80,12 @@ Page({
                         duration: 2000,
                         content: '数据上传成功',
                     });
-                    setTimeout(function () {
-                        wx.switchTab({
-                            //注意要回到根目录，pages前加/
-                            url: '/pages/bloodsugar/bloodsugar',
-                        });
-                    }, 2000)
+                    // setTimeout(function () {
+                    //     wx.switchTab({
+                    //         //注意要回到根目录，pages前加/
+                    //         url: '/pages/bloodsugar/bloodsugar',
+                    //     });
+                    // }, 2000)
 
                 } else {
                     Message.error({

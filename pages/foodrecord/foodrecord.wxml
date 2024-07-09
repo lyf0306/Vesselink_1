@@ -1,36 +1,47 @@
 <!-- pages/foodrecord/foodrecord.wxml -->
 <view class="meal-container">
-  <view class="meal-item" wx:for="{{meals}}" wx:for-item="meal" wx:key="index">
-    <view class="comment">{{mealNames[meal]}}</view>
-    <block wx:if="{{!dietInfo[meal]}}">
-      <t-button class="addMealInfo" size="small" icon="add" data-meal="{{meal}}" bind:tap="goDetailPage">添加{{mealNames[meal]}}记录</t-button>
-    </block>
-    <view class="mealCard" wx:else>
-      <view class="detailedInfoCard">
-        <view>{{dietInfo[meal].comment}}</view>
-        <view>
-          <view class="dietNutritionCard">
-            <t-image src="/static/dietInfo/boiled-egg.png" width="25" height="25" shape="round" />
-            <view>蛋白质</view>
-            <view>{{dietInfo[meal].proteinMass}}克</view>
+  <view class="titleBar">
+    <view class="hello">你好</view>
+    <view class="name">食谱</view>
+  </view>
+  <view class="DietRectangle" wx:for="{{meals}}" wx:for-item="meal" wx:key="index">
+    <view class="MealTag">{{mealNames[meal]}}</view>
+    <view class="meal-item">
+      <block wx:if="{{!dietInfo[meal]}}">
+        <t-button class="addMealInfo" size="small" icon="add" data-meal="{{meal}}" bind:tap="goDetailPage">添加{{mealNames[meal]}}记录</t-button>
+      </block>
+      <view class="detailedInfoCard verticalLayout" wx:else>
+        <view class="horizontalLayout">
+          <view>{{dietInfo[meal].comment}}</view>
+          <view>{{second}}</view>
+        </view>
+
+        <view class="horizontalLayout">
+          <view>
+            <view class="dietNutritionCard">
+              <t-image src="/static/dietInfo/boiled-egg.png" width="25" height="25" shape="round" />
+              <view>蛋白质</view>
+              <view>{{dietInfo[meal].proteinMass}}克</view>
+            </view>
+            <view class="dietNutritionCard">
+              <t-image src="/static/dietInfo/rice-bowl.png" width="25" height="25" shape="round" />
+              <view>碳水</view>
+              <view>{{dietInfo[meal].carbohydratesMass}}克</view>
+            </view>
+            <view class="dietNutritionCard">
+              <t-image src="/static/dietInfo/trans-fat.png" width="25" height="25" shape="round" />
+              <view>脂肪</view>
+              <view>{{dietInfo[meal].fatMass}}克</view>
+            </view>
           </view>
-          <view class="dietNutritionCard">
-            <t-image src="/static/dietInfo/rice-bowl.png" width="25" height="25" shape="round" />
-            <view>碳水</view>
-            <view>{{dietInfo[meal].carbohydratesMass}}克</view>
-          </view>
-          <view class="dietNutritionCard">
-            <t-image src="/static/dietInfo/trans-fat.png" width="25" height="25" shape="round" />
-            <view>脂肪</view>
-            <view>{{dietInfo[meal].fatMass}}克</view>
+          <view class="dietImgCard">
+            <t-image src="{{dietInfo[meal].dietImgUrl}}" width="120" height="120" shape="round" aria-label="食物" />
           </view>
         </view>
       </view>
-      <view class="dietImgCard">
-        <t-image src="{{dietInfo[meal].dietImgUrl}}" width="120" height="120" shape="round" aria-label="食物" />
-      </view>
     </view>
   </view>
+
 </view>
 
 <!-- <fab></fab> -->

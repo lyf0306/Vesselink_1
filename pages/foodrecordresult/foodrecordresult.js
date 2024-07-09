@@ -1,13 +1,10 @@
-var app = getApp();
+// pages/foodrecordresult/foodrecordresult.js
 Page({
 
     /**
      * 页面的初始数据
      */
     data: {
-        style: 'border-radius: 12rpx;'
-    },
-    methods: {
 
     },
 
@@ -15,7 +12,9 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
+
     },
+
     /**
      * 生命周期函数--监听页面初次渲染完成
      */
@@ -49,11 +48,6 @@ Page({
      */
     onPullDownRefresh() {
 
-    },
-    back: function(){
-        wx.switchTab({
-            url: '../foodrecord/foodrecord',
-        })
     },
 
     /**

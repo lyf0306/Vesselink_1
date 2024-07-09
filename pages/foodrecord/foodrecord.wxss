@@ -1,33 +1,61 @@
 /* pages/foodrecord/foodrecord.wxss */
 .meal-container {
-  width: 100vw; /* 使用视口宽度作为大矩形框的宽度，撑满整个页面 */
-  height: 100vh; /* 使用视口高度作为大矩形框的高度，撑满整个页面 */
-  background-color: #ccc8c8; 
-  display: flex; /* 使用 flex 布局 */
-  flex-direction: column; /* 设置为纵向布局 */
-  align-items: center; /* 在大矩形框内水平居中排列小矩形框 */
-  padding: 20px; /* 设置大矩形框内边距 */
-  box-sizing: border-box; /* 边框包含在矩形框内 */
+  width: 100%;
+  height: 100%;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  margin-top:20px;
+}
+
+.titleBar{
+  text-align: left;
+}
+
+.DietRectangle{
+  position: relative;
+  width: 85%; 
+  margin-bottom: 20px;
+  /* background-color: #ffffff;  */
+  border-radius: 10px; 
+  box-sizing: border-box; 
+  font-size: 16px; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+}
+
+.MealTag {
+  width: 60px;
+  height: 30px;
+  display: inline-block; 
+  padding: 5px 10px; 
+  background-color: #229D5A; 
+  color: #fff; 
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  align-self: flex-start; 
+  text-align: center;
+  line-height: 30px; /* 与容器高度相同的 line-height */
+  box-shadow: 4px -4px 8px rgba(0, 0, 0, 0.2); /* 设置阴影 */
 }
 
 .meal-item {
+  position: relative;
   width: 100%; 
-  /* height: 80px; */
-  margin-bottom: 20px;
-  background-color: #ffffff; /* 设置小矩形框的背景颜色为浅绿色 */
-  border-radius: 10px; /* 设置小矩形框的圆角 */
-  box-sizing: border-box; /* 边框包含在矩形框内 */
-  font-size: 16px; /* 设置文字大小 */
-  color: #000000; /* 设置文字颜色为白色 */
-  display: flex; /* 使用 flex 布局 */
-  flex-direction: column; /* 设置为纵向布局 */
-  justify-content: center; /* 水平居中 */
+  background-color: #ffffff; 
+  /* border-radius: 10px;  */
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  box-sizing: border-box; 
+  font-size: 16px; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
   align-items: center; 
-  padding:20rpx;
-}
-
-.comment {
-  margin-bottom: 5px; /* 设置标题栏与内容栏之间的间距 */
+  box-shadow: 4px -4px 8px rgba(0, 0, 0, 0.2); /* 设置阴影 */
 }
 
 .addMealInfo {
@@ -35,36 +63,32 @@
   --td-button-default-bg-color: #b4f0cb; 
 }
 
-.mealCard {
-  width: 87%; 
-  height: 300rpx; 
-  background-color: #ecdecb; 
-  border-radius: 10px; 
-
-  padding: 0 30rpx;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .detailedInfoCard{
-  width: 50%; 
-  height: 240rpx; 
+  width: 90%; 
+  height: 350rpx; 
   border-radius: 10px; 
   /* background-color: rgb(200, 214, 209); */
+}
 
+.horizontalLayout{
+  display: flex;
+  width:100%;
+  justify-content: space-between;
+}
+
+.verticalLayout{
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: space-around;
 }
 
 .dietNutritionCard{
-  width: 100%; 
-  height: 65rpx; 
+  width: 140px; /*这里用百分比会出问题，考虑到微信小程序可以解决像素问题，直接写死好了*/
+  height: 80rpx; 
   /* background-color: rgb(140, 221, 108); */
 
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items:center;
 }
