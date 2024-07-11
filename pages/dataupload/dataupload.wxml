@@ -23,7 +23,7 @@
         <t-cell title="请选择文件" note="{{fileName}}" bind:tap="chooseFile" hover arrow />
         <view class="fileTempletBox">
             <view class="fileNotice">文件后缀必须为.xslx，表格形式请参考模板</view>
-            <t-link class="fileTemplate" theme="primary" size="small" content="跳转链接" prefixIcon="link" hover />
+            <t-link class="fileTemplate" theme="primary" size="small" content="下载模板" prefixIcon="link" hover />
         </view>
     </view>
 
