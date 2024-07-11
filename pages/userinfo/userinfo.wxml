@@ -68,3 +68,6 @@
 
 <developing showDeveloping="{{showDeveloping}}" bind:changeDeveloping="changeDeveloping">
 </developing>
+
+<!-- 解决tabbar遮挡问题 -->
+<view style="position: relative; height: 100rpx;"></view>
