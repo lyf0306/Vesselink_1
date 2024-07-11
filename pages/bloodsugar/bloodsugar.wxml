@@ -16,14 +16,18 @@
             <view class="weekDate">{{thisWeekDate[index].date}}</view>
         </view>
         <view class="arrowBox" bind:tap="onShowCalendarChange">
-            <view class="upArrow" wx:if="{{showCalendar}}"></view>
-            <view class="downArrow" wx:if="{{!showCalendar}}"></view>
+            <view class="upArrow" wx:if="{{showCalendar}}">
+                <image class="arrowPic" src="/static/icon/arrow_up.png"></image>
+            </view>
+            <view class="downArrow" wx:if="{{!showCalendar}}">
+                <image class="arrowPic" src="/static/icon/arrow_down.png"></image>
+            </view>
         </view>
     </view>
 
     <view class="calendarBox" hidden="{{!showCalendar}}">
         <!-- <WeCalendar class="calendar" wx:if="{{showCalendar}}" markCalendarList="{{markCalendarList}}" isToday="{{false}}"  weekLayer="{{3}}"  bind:onRangeDate="onRangeDate" bind:onSelect="onSelect" /> -->
-        <my-calendar  bind:dateChange="dateChange" bind:monthChange="monthChange" bind:yearChange="yearChange" defaultDate="{{selectedCalendarDate}}" spot="{{markCalendarList}}"></my-calendar>
+        <my-calendar bind:dateChange="dateChange" bind:monthChange="monthChange" bind:yearChange="yearChange" defaultDate="{{selectedCalendarDate}}" spot="{{markCalendarList}}"></my-calendar>
     </view>
 
     <view class="uploadBox">

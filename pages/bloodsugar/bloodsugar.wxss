@@ -43,22 +43,33 @@ page {
 
 .upArrow {
     display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-top: 1px solid rgb(0, 0, 0);
+    width: 15px;
+    height: 50pxpx;
+    margin-top: 2px;
+    /* border-top: 1px solid rgb(0, 0, 0);
     border-left: 1px solid rgb(0, 0, 0);
-    transform: rotate(45deg);
+    transform: rotate(45deg); */
     text-align: center;
+    line-height: 50px;
 }
 
 .downArrow {
     display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-bottom: 1px solid rgb(0, 0, 0);
+    width: 15px;
+    height: 50px;
+    margin-top: 2px;
+    /* border-bottom: 1px solid rgb(0, 0, 0);
     border-right: 1px solid rgb(0, 0, 0);
-    transform: rotate(45deg);
+    transform: rotate(45deg); */
     text-align: center;
+    line-height: 50px;
+}
+
+.arrowPic{
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    line-height: 50px;
 }
 
 .arrowBox {
