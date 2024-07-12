@@ -16,7 +16,8 @@
         "pages/doctor/patient/patient",
         "pages/doctor/doctorinfo/doctorinfo",
         "pages/insulinDoseOriginal/insulinDoseOriginal",
-        "pages/insulinDoseAdjust/insulinDoseAdjust"
+        "pages/insulinDoseAdjust/insulinDoseAdjust",
+        "pages/dataupload/dataupload"
     ],
     "tabBar": {
         "custom": true,

@@ -10,6 +10,13 @@
         "miniprogram": {
             "list": [
                 {
+                    "name": "pages/dataupload/dataupload",
+                    "pathName": "pages/dataupload/dataupload",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
                     "name": "pages/foodrecord/foodrecord",
                     "pathName": "pages/foodrecorddetail/foodrecorddetail",
                     "query": "",
