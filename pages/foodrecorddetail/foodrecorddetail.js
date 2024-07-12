@@ -19,7 +19,6 @@ Component({
     },
 
     userInput: '',
-    style: 'height: 150rpx',
     mode: '',
     dateVisible: false,
     type: '', // 饮食类别（breakfast等）
@@ -75,11 +74,6 @@ Component({
     results: [],
     // 自定义输入框
     customInputStyle: 'border: 2rpx solid var(--td-input-border-color-example);border-radius: 12rpx;',
-    
-    // customFoodName: [undefined,undefined,undefined],
-    // customFoodWeight: [undefined,undefined,undefined],
-    // customFoodNameError: [false,false,false],
-    // customFoodWeightError: [false,false,false],
 
     customFoodName: [],
     customFoodWeight: [],

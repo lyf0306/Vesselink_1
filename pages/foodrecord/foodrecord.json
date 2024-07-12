@@ -1,6 +1,7 @@
 {
     "usingComponents": {
       "t-image": "tdesign-miniprogram/image/image",
-      "fab": "/components/fab/fab"
+      "fab": "/components/fab/fab",
+      "t-date-time-picker": "tdesign-miniprogram/date-time-picker/date-time-picker"
     }
 }

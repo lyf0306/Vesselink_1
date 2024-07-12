@@ -1,37 +1,46 @@
 <!-- pages/foodrecord/foodrecord.wxml -->
 <view class="meal-container">
-  <view class="titleBar">
+  <view class="WelcomeBar">
     <view class="hello">你好</view>
     <view class="name">食谱</view>
   </view>
-  <view class="DietRectangle" wx:for="{{meals}}" wx:for-item="meal" wx:key="index">
+  <t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
+  <view class="DietRectangle {{dietInfo[meal] ? 'has-info' : 'no-info'}}" wx:for="{{meals}}" wx:for-item="meal" wx:key="index" data-index="{{index}}" style="{{dietInfo[meal] ? '' : 'top: ' + dietInfo[meal].top + 'px;'}}">
     <view class="MealTag">{{mealNames[meal]}}</view>
     <view class="meal-item">
       <block wx:if="{{!dietInfo[meal]}}">
-        <t-button class="addMealInfo" size="small" icon="add" data-meal="{{meal}}" bind:tap="goDetailPage">添加{{mealNames[meal]}}记录</t-button>
+        <view class="addMealInfo" bind:tap="goDetailPage">
+          点击添加记录
+      </view>
       </block>
       <view class="detailedInfoCard verticalLayout" wx:else>
         <view class="horizontalLayout">
-          <view>{{dietInfo[meal].comment}}</view>
-          <view>{{second}}</view>
+          <view class="NormalFont">{{dietInfo[meal].comment}}</view>
+          <view>{{dietInfo[meal].minute}}</view>
         </view>
 
         <view class="horizontalLayout">
           <view>
             <view class="dietNutritionCard">
               <t-image src="/static/dietInfo/boiled-egg.png" width="25" height="25" shape="round" />
-              <view>蛋白质</view>
-              <view>{{dietInfo[meal].proteinMass}}克</view>
+              <view class="horizontalLayout DataBar">
+                <view>蛋白质</view>
+                <view>{{dietInfo[meal].proteinMass}}克</view>
+              </view>
             </view>
             <view class="dietNutritionCard">
               <t-image src="/static/dietInfo/rice-bowl.png" width="25" height="25" shape="round" />
-              <view>碳水</view>
-              <view>{{dietInfo[meal].carbohydratesMass}}克</view>
+              <view class="horizontalLayout DataBar">
+                <view>碳水</view>
+                <view>{{dietInfo[meal].carbohydratesMass}}克</view>
+              </view>
             </view>
             <view class="dietNutritionCard">
               <t-image src="/static/dietInfo/trans-fat.png" width="25" height="25" shape="round" />
-              <view>脂肪</view>
-              <view>{{dietInfo[meal].fatMass}}克</view>
+              <view class="horizontalLayout DataBar">
+                <view>脂肪</view>
+                <view>{{dietInfo[meal].fatMass}}克</view>
+              </view>
             </view>
           </view>
           <view class="dietImgCard">
@@ -41,7 +50,9 @@
       </view>
     </view>
   </view>
-
 </view>
+
+<!-- 一些不直接显示的组件 -->
+<t-date-time-picker title="选择日期和时间" visible="{{dateVisible}}" mode="date" value="{{date}}" format="YYYY-MM-DD" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
 
 <!-- <fab></fab> -->

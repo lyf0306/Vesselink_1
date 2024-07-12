@@ -1,19 +1,57 @@
-/* page {
-    --td-button-default-bg-color: #b8d8c4; 
-    border-color: rgb(231, 189, 189);
-} */
+.horizontalLayout {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
 
-.wrapper {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 95vw;
-  height: 95vh;
-  border-radius: 20px;
+.verticalLayout {
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  justify-content: space-around;
+  /* align-items: center; */
+}
+
+.label {
+  color: #02571F;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 8rpx 16rpx;
+  text-align: left;
+}
+
+.verticalCenterLayout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.WelcomeBar {
+  /* background-color: black; */
+  width: 85%;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.WelcomeBar>.hello {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, 0.5);
+  /* 黑色字体，50%透明度 */
+}
+
+.WelcomeBar>.name {
+  font-size: 30px;
+  font-weight: 600;
+  color: #02571F;
 }
 
 .t-grid-item__content {
@@ -27,87 +65,103 @@
   margin: auto;
 }
 
-
 .textarea-example {
-  width: 90%;
-  /* 设置 textarea-example 的宽度为页面宽度的90% */
-  height: 100rpx;
-  padding: 32rpx 32rpx 48rpx;
-  margin-bottom: 30rpx;
+  /* background-color: black; */
+  width: 85%;
+  /* height: 100rpx; */
+  /* padding: 32rpx 32rpx 48rpx; */
+  margin-bottom: 15px;
 }
 
-.textarea-example {
-  padding: 32rpx 32rpx 48rpx;
-}
-
-.external-class {
-  padding-top: 24rpx !important;
-  padding-bottom: 24rpx !important;
-}
-
-.textarea-example__label {
-  display: block;
-  text-align: center;
-  color: black;
-  font-size: 35rpx;
-  line-height: 40rpx;
-  padding-bottom: 16rpx;
-}
-
-.is-holiday:not(.t-calendar__dates-item--selected) {
-  color: #e34d59 !important;
+.InputBar {
+  height: 5px;
+  border-radius: 10px;
+  border: 1px solid #dfdede;
+  /* 设置边框颜色和宽度 */
 }
 
 .button-row {
+  width: 85%;
   display: flex;
   justify-content: space-between;
-  /* margin-bottom: 30rpx; */
+  margin-bottom: 15px;
+}
+
+.DietInfo {
+  width: 85%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* background-color: #0052d9; */
+}
+
+.pickerBar {
+  width: 45%;
+  display: flex;
+  flex-direction: column;
 }
 
 .picker-button {
-  width: 40%;
-  --td-button-default-bg-color: #cae2d4;
+  width: 100%;
+  /* 确保按钮宽度充满容器 */
+  text-align: right;
+  /* 确保按钮右对齐 */
 }
 
-.segment {
+.picker-button {
+  width: 100%;
+  border: 1px solid #dfdede;
+  /* 设置边框颜色和宽度 */
+  border-radius: 10px;
+  /* 可选，设置圆角 */
+}
+
+.image-container {
+  padding: 10px;
+  border: 1px solid #dfdede;
+  border-radius: 10px;
+  height: 135px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 30rpx;
+  margin-bottom: 20px;
 }
 
 .image-upload {
-  margin: 40rpx 0;
-
-  /* margin-left: 235rpx;
-  margin-top: 40rpx;
-  margin-bottom: 40rpx;
-  width: 1000rpx; */
+  width: 45%;
+  --td-upload-add-bg-color: #DADADB;
+  /* background-color: #0052d9; */
 }
 
-.progress {
-  color: #adc9ba;
+.stepper_tip {
+  display: flex;
+  flex-direction: row;
+  /* align-items: center; */
+  justify-content: center;
+  /* background-color: black; */
+}
+
+.stepper_tip text,
+.stepper_tip t-stepper {
+  margin: 0 10px;
 }
 
 .segmentButton {
-  width: 90%;
-  margin: 40rpx;
-  --td-button-default-bg-color: #bbd8c8;
+  width: 100%;
+  /* margin: 40rpx; */
+  --td-button-default-color: #FFFFFF;
+  --td-button-default-bg-color: #03975C;
+  --td-button-font-weight: 400;
+  --td-button-medium-font-size: 17px;
 }
 
 .chooseFood {
-  width: 90%;
+  width: 85%;
   height: 500rpx;
   background-color: #cee0c6;
   border-radius: 10rpx;
   margin: 0 auto;
-  /* 水平居中 */
   text-align: center;
-}
-
-.theme-card t-radio {
-  --td-radio-bg-color: rgb(194, 219, 194);
 }
 
 .img {
@@ -117,17 +171,54 @@
 
 .saveDietButton {
   /* width:90%; */
+  --td-button-default-color: #FFFFFF;
+  --td-button-default-bg-color: #03975C;
+}
 
-  --td-button-default-bg-color: #c5dfd2;
+.user-choice{
+  width: 100%;
+  color: #fff; 
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  box-shadow: 0px -8px 8px -4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  /* background-color: blanchedalmond; */
+}
+
+.user-choice > .short-bar{
+  width: 50px;  
+  height: 7px;  
+  background-color: #008B2F; 
+  margin: 8px 0; 
+  border-radius: 3.5px;
+}
+
+.user-choice > .result-label{
+  color: #03975C;
+  font-size: 20px;
+  font-weight: 550;
+  text-align: left;
+  margin-bottom: 10px;
+  /* background-color: blanchedalmond; */
 }
 
 .card-theme {
+  width: 85%;
   --td-swiper-radius: 0;
   --td-swiper-item-padding: 0 12rpx;
-  --td-swiper-nav-dot-color: var(--td-bg-color-component, #e7e7e7);
-  --td-swiper-nav-dot-active-color: var(--td-brand-color, #0052d9);
+  --td-swiper-nav-dot-color: var(--td-bg-color-component, #C4C4C4);
+  --td-swiper-nav-dot-active-color: var(--td-brand-color, #979797);
 
+  /* padding-top: 18px; */
   padding-bottom: 18px;
+  margin-bottom: 15px;
+}
+
+.theme-card t-radio {
+  --td-radio-bg-color: rgb(194, 219, 194);
 }
 
 .card-theme .card-theme-nav {
@@ -138,62 +229,22 @@
   height: 126px !important;
 }
 
-.stepper_tip {
-  display: flex;
-  flex-direction: row;
-  /* align-items: center; */
-  justify-content: center;
+.progressBar{
+  width: 85%;
+  color: #008B2F;
 }
-
-.stepper_tip text,
-.stepper_tip t-stepper {
-  margin: 0 10px;
-}
-
-
-/* .card {
-  position: relative;
-  margin: 32rpx;
-  border-radius: 12rpx;
-  overflow: hidden;
-  box-sizing: border-box;
-  border: 3rpx solid var(--td-bg-color-container, #fff);
-}
-
-.card--active {
-  border-color: var(--td-brand-color, #0052d9);
-}
-
-.card--active::after {
-  content: '';
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  border-width: 28px 28px 28px 0;
-  border-style: solid;
-  border-color: var(--td-brand-color, #0052d9) transparent transparent transparent;
-}
-
-.card__icon {
-  color: var(--td-bg-color-container, #fff);
-  position: absolute;
-  left: 1.5px;
-  top: 1.5px;
-  z-index: 1;
-} */
-
 
 /* 添加相应的CSS */
 .input-example {
   display: flex;
   flex-direction: row;
-  justify-content: space-between; /* 根据需要调整间距 */
-  gap: 3rpx; /* 输入框之间的间距 */
+  justify-content: space-between;
+  /* 根据需要调整间距 */
+  gap: 3rpx;
+  /* 输入框之间的间距 */
 }
 
 .input-example t-input {
-  flex: 1; /* 让输入框均分可用空间 */
+  flex: 1;
+  /* 让输入框均分可用空间 */
 }
-

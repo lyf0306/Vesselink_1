@@ -8,8 +8,30 @@
   margin-top:20px;
 }
 
-.titleBar{
+.WelcomeBar {
+  /* background-color: black; */
+  width: 85%;
   text-align: left;
+  margin-bottom: 10px;
+}
+
+.WelcomeBar>.hello {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(0, 0, 0, 0.5);
+  /* 黑色字体，50%透明度 */
+}
+
+.WelcomeBar>.name {
+  font-size: 30px;
+  font-weight: 600;
+  color: #02571F;
+}
+
+.picker-button {
+  width: 85%;
+  margin-bottom: 10px;
+  --td-button-default-bg-color: #03975C;
 }
 
 .DietRectangle{
@@ -24,6 +46,31 @@
   flex-direction: column; 
   justify-content: center; 
   align-items: center; 
+}
+
+/* .DietRectangle.no-info {
+  position: absolute;
+}
+
+.DietRectangle.has-info {
+  position: relative;
+} */
+
+/* .DietRectangle[data-index="1"].no-info {
+  top: 380px; 
+}
+
+.DietRectangle[data-index="2"].no-info {
+  top: 430px; 
+}
+
+.DietRectangle[data-index="3"].no-info {
+  top: 480px; 
+} */
+
+.DietRectangle.has-info {
+  position: relative;
+  opacity: 1;
 }
 
 .MealTag {
@@ -42,8 +89,8 @@
 }
 
 .meal-item {
-  position: relative;
   width: 100%; 
+  height:350rpx;
   background-color: #ffffff; 
   /* border-radius: 10px;  */
   border-top-right-radius: 10px;
@@ -58,16 +105,32 @@
   box-shadow: 4px -4px 8px rgba(0, 0, 0, 0.2); /* 设置阴影 */
 }
 
+
+
 .addMealInfo {
-  width: 95%;
-  --td-button-default-bg-color: #b4f0cb; 
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  text-align: center;
+
+  font-size: 25px;
+  font-weight: 550;
+  color: rgba(2, 87, 52, 0.3);
 }
 
-.detailedInfoCard{
-  width: 90%; 
-  height: 350rpx; 
-  border-radius: 10px; 
+.detailedInfoCard {
+  width: 90%;
+  height: 100%;
+  border-radius: 10px;
   /* background-color: rgb(200, 214, 209); */
+  color: rgba(35, 24, 21, 0.8); /* #231815颜色，60%透明度 */
+  font-size: 14px;
+}
+
+.NormalFont{
+  font-size: 16px;
 }
 
 .horizontalLayout{
@@ -91,5 +154,9 @@
   flex-direction: row;
   justify-content: space-between;
   align-items:center;
+}
+
+.DataBar{
+  width: 63%;
 }
 

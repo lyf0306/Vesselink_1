@@ -1,83 +1,80 @@
 <view class="wrapper">
-  <view class="textarea-example">
-    <t-textarea t-class="external-class" placeholder="请输入简要描述(例如：愉快的{{mealNames[type]}})" bordered maxlength="50" disableDefaultPadding="{{true}}" indicator style="{{style}}" value="{{userInput}}" clearable bind:blur="handleInput" />
+  <view class="WelcomeBar">
+    <view class="hello">你好</view>
+    <view class="name">记录午餐</view>
   </view>
-  <!-- 年月日时分 -->
-  <t-date-time-picker title="选择日期和时间" visible="{{dateVisible}}" mode="date" value="{{date}}" format="YYYY-MM-DD" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
-  <!-- 时分 -->
-  <t-date-time-picker title="选择时间" visible="{{secondVisible}}" mode="{{['null', 'second']}}" value="{{second}}" format="HH:mm:ss" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
+
+  <view class="textarea-example">
+    <view class="label"> 描述 </view>
+    <!-- <t-textarea t-class="external-class" placeholder="请输入简要描述(例如：愉快的{{mealNames[type]}})" bordered maxlength="50" disableDefaultPadding="{{true}}" indicator style="{{style}}" value="{{userInput}}" clearable bind:blur="handleInput" /> -->
+    <t-input class="InputBar" placeholder="请输入简要描述(例如：愉快的{{mealNames[type]}})" borderless="{{true}}" maxlength="50" value="{{userInput}}" clearable bind:blur="handleInput" />
+  </view>
 
   <view class="button-row">
-    <t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
-    <t-button size="small" icon="time" bind:tap="showPicker" data-mode="second" class="picker-button">{{second}}</t-button>
-    <t-dialog visible="{{dialogVisibility}}" content="{{dialogContent}}" confirm-btn="{{ confirmBtn }}" bind:confirm="closeDialog" />
+    <view class="pickerBar left">
+      <view class="label"> 日期 </view>
+      <t-button class="picker-button" size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" variant="outline">{{date}}</t-button>
+    </view>
+    <view class="pickerBar right">
+      <view class="label"> 时间 </view>
+      <t-button size="small" icon="time" bind:tap="showPicker" data-mode="second" class="picker-button" variant="outline">{{second}}</t-button>
+    </view>
   </view>
 
-
-  <t-upload mediaType="{{['video','image']}}" max="{{1}}" files="{{fileList}}" bind:add="handleAdd" bind:remove="handleRemove" class="image-upload" gridConfig="{{gridConfig}}">
-  </t-upload>
-
-  <view class="stepper_tip">
-    <text>图片含</text>
-    <t-stepper defaultValue="3" theme="filled" value="{{imageNum}}" bind:change="updateImgNum" />
-    <text>种食物</text>
+  <view class="DietInfo">
+    <view class="label"> 食物识别 </view>
+    <view class="image-container">
+      <view class="horizontalLayout">
+        <t-upload mediaType="{{['video','image']}}" max="{{1}}" files="{{fileList}}" bind:add="handleAdd" bind:remove="handleRemove" class="image-upload" gridConfig="{{gridConfig}}">
+        </t-upload>
+        <view class="verticalLayout">
+        <view></view>
+          <text>图片包含</text>
+          <view class="stepper_tip">
+            <t-stepper defaultValue="3" theme="outline" value="{{imageNum}}" bind:change="updateImgNum" />
+            <text>种食物</text>
+          </view>
+        </view>
+      </view>
+      <view>
+        <t-button bind:tap="segmentImg" class="segmentButton">提交</t-button>
+      </view>
+    </view>
   </view>
+
+  <view class="user-choice" wx:if="{{swiperList.length > 0}}">
+    <view class="short-bar"></view>
+    <view class="result-label"> 识别结果 </view>
+    <view class="card-theme">
+    <t-swiper current="{{currentImage}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{swiperList}}" navigation="{{ { type: 'dots-bar',showControls: true } }}" bind:change="swiperChange" image-props="{{ { shape: 'round' } }}" previousMargin="70px" nextMargin="70px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" />
+  </view>
+
   <view>
-    <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
-  </view>
-
-  <!-- <view class="segment">
-    <t-stepper defaultValue="3" theme="filled" value="{{imageNum}}" bind:change="updateImgNum" />
-    <view class="container">
-      <text>图片含</text>
-      <t-stepper defaultValue="3" theme="filled" value="{{imageNum}}" bind:change="updateImgNum" />
-      <text>种食物</text>
-    </view>
-    <t-button bind:tap="segmentImg" class="segmentButton">上传</t-button>
-  </view> -->
-
-  <t-progress color="#adc9ba" theme="plump" percentage="{{barPercentage}}" wx:if="{{barPercentage>0}}" />
-
-  <view class="card-theme">
-    <t-swiper current="{{currentImage}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{swiperList}}" navigation="{{ { type: 'dots-bar',showControls: true } }}" wx:if="{{swiperList.length > 0}}" bind:change="swiperChange" image-props="{{ { shape: 'round' } }}" previousMargin="70px" nextMargin="70px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" />
-  </view>
-
-  <!-- <t-radio-group value="{{value}}" bind:change="radioChange">
-    <view wx:for="{{3}}" wx:key="index" class="card {{value == index ? 'card--active' : ''}}">
-      <t-icon wx:if="{{value == index}}" name="check" t-class="card__icon" />
-      <t-radio value="{{index}}" label="单选" icon="none" borderless />
-    </view>
-  </t-radio-group> -->
-
-  <view wx:if="{{swiperList.length > 0}}">
     <t-radio-group t-class="theme-card" bind:change="radioChange" value="{{current}}">
       <t-radio wx:for="{{5}}" wx:key="index" label="{{segmentResults[currentImage].top5[index]}}" value="{{index}}" />
       <view class="input-example">
-        <t-input 
-          placeholder="自定义食物" 
-          borderless="{{true}}"
-          style="{{customInputStyle}}" 
-          value="{{customFoodName[currentImage]}}" 
-          data-mode="customFoodName" 
-          bindchange="handleCustomInput" 
-          tips="{{customFoodNameError[currentImage] ? '请输入正确的食物名称' : ''}}"
-          t-class-tips="tips">
+        <t-input placeholder="自定义食物" borderless="{{true}}" style="{{customInputStyle}}" value="{{customFoodName[currentImage]}}" data-mode="customFoodName" bindchange="handleCustomInput" tips="{{customFoodNameError[currentImage] ? '请输入正确的食物名称' : ''}}" t-class-tips="tips">
           <t-icon slot="suffix" name="error-circle-filled" size="48rpx" bind:tap="showText"></t-icon>
         </t-input>
-        <t-input 
-          placeholder="食物克数" 
-          borderless="{{true}}" 
-          style="{{customInputStyle}}" 
-          value="{{customFoodWeight[currentImage]}}" 
-          data-mode="customFoodWeight" 
-          bindchange="handleCustomInput" 
-          tips="{{customFoodWeightError[currentImage] ? '食物重量范围（0-2000）' : ''}}" 
-          suffix="克" 
-          t-class-tips="tips" />
+        <t-input placeholder="食物克数" borderless="{{true}}" style="{{customInputStyle}}" value="{{customFoodWeight[currentImage]}}" data-mode="customFoodWeight" bindchange="handleCustomInput" tips="{{customFoodWeightError[currentImage] ? '食物重量范围（0-2000）' : ''}}" suffix="克" t-class-tips="tips" />
       </view>
     </t-radio-group>
     <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
   </view>
+  </view>
 </view>
+
+<!-- 隐藏组件 -->
+
+<!-- 提示信息 -->
 <t-message id="t-message" />
+<!-- 轻提示 -->
 <t-toast id="t-toast" />
+<!-- 对话框 -->
+<t-dialog visible="{{dialogVisibility}}" content="{{dialogContent}}" confirm-btn="{{ confirmBtn }}" bind:confirm="closeDialog" />
+<!-- 年月日时分 -->
+<t-date-time-picker title="选择日期和时间" visible="{{dateVisible}}" mode="date" value="{{date}}" format="YYYY-MM-DD" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
+<!-- 时分 -->
+<t-date-time-picker title="选择时间" visible="{{secondVisible}}" mode="{{['null', 'second']}}" value="{{second}}" format="HH:mm:ss" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
+<!-- 进度条 -->
+<t-progress color="#03975C" t-class="progressBar" theme="plump" percentage="{{barPercentage}}" wx:if="{{barPercentage>0}}" />
