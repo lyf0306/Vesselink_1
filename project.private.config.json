@@ -4,7 +4,8 @@
     "setting": {
         "compileHotReLoad": true,
         "urlCheck": true,
-        "bigPackageSizeSupport": true
+        "bigPackageSizeSupport": true,
+        "skylineRenderEnable": false
     },
     "condition": {
         "miniprogram": {

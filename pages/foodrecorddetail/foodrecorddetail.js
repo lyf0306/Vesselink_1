@@ -430,24 +430,25 @@ Component({
     },
     // 轮播图翻页事件
     swiperChange(e) {
+      // console.log("event",e)
       const currentImage = e.detail.current;
       // console.log(currentImage)
 
-      const currentImageValue = this.data.results[this.data.currentImage];
+      const currentImageValue = this.data.results[currentImage];
       if (currentImageValue !== undefined) {
-        // 将currentImageValue对应的单选框设定为选中状态
         this.setData({
           currentImage: currentImage,
           current: currentImageValue
         });
       } else {
         this.setData({
+          currentImage: currentImage,
           current: 0
         });
       }
-
-
-
+      // console.log("currentImageValue",this.data.currentImageValue)
+      // console.log("currentImage",this.data.currentImage)
+      // console.log("current",this.data.current)
     },
 
     // 单选框选中事件

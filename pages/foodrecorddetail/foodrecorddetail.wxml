@@ -28,7 +28,7 @@
         <t-upload mediaType="{{['video','image']}}" max="{{1}}" files="{{fileList}}" bind:add="handleAdd" bind:remove="handleRemove" class="image-upload" gridConfig="{{gridConfig}}">
         </t-upload>
         <view class="verticalLayout">
-        <view></view>
+          <view></view>
           <text>图片包含</text>
           <view class="stepper_tip">
             <t-stepper defaultValue="3" theme="outline" value="{{imageNum}}" bind:change="updateImgNum" />
@@ -45,22 +45,36 @@
   <view class="user-choice" wx:if="{{swiperList.length > 0}}">
     <view class="short-bar"></view>
     <view class="result-label"> 识别结果 </view>
-    <view class="card-theme">
-    <t-swiper current="{{currentImage}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{swiperList}}" navigation="{{ { type: 'dots-bar',showControls: true } }}" bind:change="swiperChange" image-props="{{ { shape: 'round' } }}" previousMargin="70px" nextMargin="70px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" />
-  </view>
+    <!-- <view class="card-theme">
+      <t-swiper current="{{currentImage}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{swiperList}}" navigation="{{ { type: 'dots-bar',showControls: true } }}" bind:change="swiperChange" image-props="{{ { shape: 'round' } }}" previousMargin="70px" nextMargin="70px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" />
+    </view> -->
 
-  <view>
-    <t-radio-group t-class="theme-card" bind:change="radioChange" value="{{current}}">
-      <t-radio wx:for="{{5}}" wx:key="index" label="{{segmentResults[currentImage].top5[index]}}" value="{{index}}" />
-      <view class="input-example">
-        <t-input placeholder="自定义食物" borderless="{{true}}" style="{{customInputStyle}}" value="{{customFoodName[currentImage]}}" data-mode="customFoodName" bindchange="handleCustomInput" tips="{{customFoodNameError[currentImage] ? '请输入正确的食物名称' : ''}}" t-class-tips="tips">
-          <t-icon slot="suffix" name="error-circle-filled" size="48rpx" bind:tap="showText"></t-icon>
-        </t-input>
-        <t-input placeholder="食物克数" borderless="{{true}}" style="{{customInputStyle}}" value="{{customFoodWeight[currentImage]}}" data-mode="customFoodWeight" bindchange="handleCustomInput" tips="{{customFoodWeightError[currentImage] ? '食物重量范围（0-2000）' : ''}}" suffix="克" t-class-tips="tips" />
-      </view>
-    </t-radio-group>
-    <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
-  </view>
+    <!-- previous-margin="100px" -->
+
+    <view class="card">
+      <swiper current="{{currentImage}}" indicator-dots='true' indicator-color='#C4C4C4' indicator-active-color='#979797' indicator-type="expand" layout-type="transformer" transformer-type="scaleAndFade" bind:change="swiperChange" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" circular previous-margin="120rpx" 
+	next-margin="80rpx">
+        <swiper-item wx:for="{{swiperList}}" wx:for-item="imageUrl" wx:key="{{index}}">
+          <view class="swiper-image-container {{currentImage == index ? 'active': ''}}">
+            <image src="{{imageUrl.value}}" mode="heightFix" />
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+
+    <view>
+      <t-radio-group t-class="theme-card" bind:change="radioChange" value="{{current}}">
+        <t-radio wx:for="{{5}}" wx:key="index" label="{{segmentResults[currentImage].top5[index]}}" value="{{index}}" />
+        <view class="input-example">
+          <t-input placeholder="自定义食物" borderless="{{true}}" style="{{customInputStyle}}" value="{{customFoodName[currentImage]}}" data-mode="customFoodName" bindchange="handleCustomInput" tips="{{customFoodNameError[currentImage] ? '请输入正确的食物名称' : ''}}" t-class-tips="tips">
+            <t-icon slot="suffix" name="error-circle-filled" size="48rpx" bind:tap="showText"></t-icon>
+          </t-input>
+          <t-input placeholder="食物克数" borderless="{{true}}" style="{{customInputStyle}}" value="{{customFoodWeight[currentImage]}}" data-mode="customFoodWeight" bindchange="handleCustomInput" tips="{{customFoodWeightError[currentImage] ? '食物重量范围（0-2000）' : ''}}" suffix="克" t-class-tips="tips" />
+        </view>
+      </t-radio-group>
+      <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
+    </view>
   </view>
 </view>
 

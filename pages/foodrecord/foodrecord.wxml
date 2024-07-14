@@ -9,9 +9,9 @@
     <view class="MealTag">{{mealNames[meal]}}</view>
     <view class="meal-item">
       <block wx:if="{{!dietInfo[meal]}}">
-        <view class="addMealInfo" bind:tap="goDetailPage">
+        <view class="addMealInfo" bind:tap="goDetailPage" data-meal="{{meal}}">
           点击添加记录
-      </view>
+        </view>
       </block>
       <view class="detailedInfoCard verticalLayout" wx:else>
         <view class="horizontalLayout">
