@@ -55,14 +55,17 @@ Page({
               wx.removeStorageSync('role')
               wx.setStorageSync('role', "patient");
               setTimeout(() => {
-                wx.switchTab({
-                  url: '/pages/foodrecord/foodrecord',
-                });
+                // wx.switchTab({
+                //   url: '/pages/foodrecord/foodrecord',
+                // });
+                wx.navigateTo({
+                  url:`/pages/firstLogin/firstLogin`
+                })
               }, 300)
             } else {
               // console.log("dfsafsdafasdfa");
               wx.showModal({
-                title: '登陆错误',
+                title: '登录错误',
                 content: "抱歉，我们将尽快检修",
               });
             }
@@ -70,11 +73,10 @@ Page({
           fail: (res) => {
             console.log("登录出现错误！");
             wx.showModal({
-              title: '登陆错误',
+              title: '登录错误',
               content: '抱歉 我们将尽快检修',
             })
           }
-
         })
       }
     })

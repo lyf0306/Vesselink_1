@@ -1,0 +1,10 @@
+<view class="gender-selector">
+  <view class="gender-option {{ selectedGender === 'male' ? 'active' : '' }}" bindtap="selectMale">
+    <image src="/images/male.png" />
+    <text>男</text>
+  </view>
+  <view class="gender-option {{ selectedGender === 'female' ? 'active' : '' }}" bindtap="selectFemale">
+    <image src="/images/female.png" />
+    <text>女</text>
+  </view>
+</view>

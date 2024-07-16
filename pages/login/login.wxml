@@ -1,7 +1,7 @@
 <!--pages/login/login.wxml-->
 
-<view class="login-button">
-  <image src="../../static/login/vesselink.jpg" style="height:150px;width:150px;margin: 50px"></image>
+<view class="login">
+  <image src="../../static/login/LOGO Vertical.svg" style="height:150px;width:150px;margin: 50px"></image>
 
   <!-- <t-popup visible="{{visible}}" bind:visible-change="onVisibleChange" placement="center">
     <view class="block">
@@ -17,6 +17,6 @@
       </view>
     </view>
   </t-popup> -->
-  <t-button class="login" theme="primary" icon="app" shape="round" bindtap="patientLogin">患者登陆</t-button>
-  <t-button class="login" theme="primary" icon="app" shape="round" bindtap="doctorLogin">医生登陆</t-button>
+  <t-button class="login-button" theme="primary" icon="app" shape="round" bindtap="patientLogin">患者登录</t-button>
+  <t-button class="login-button" theme="primary" icon="app" shape="round" bindtap="doctorLogin">医生登录</t-button>
 </view>

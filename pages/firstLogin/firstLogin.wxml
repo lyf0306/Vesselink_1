@@ -1,0 +1,39 @@
+<!--pages/FirstLogin.wxml-->
+<view class="container">
+  <view class="section">
+    <view class="section-title">性别</view>
+    <view class="gender-selector">
+      <view class="gender-btn gender-btn-left">男</view>
+      <view class="gender-btn gender-btn-right">女</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">出生日期</view>
+    <picker mode="date" value="{{birthDate}}" start="1900-01-01" end="2100-12-31" bindchange="onBirthDateChange">
+      <view class="picker">{{birthDate}}</view>
+    </picker>
+  </view>
+
+  <view class="section">
+    <view class="section-title">身份</view>
+    <picker mode="selector" range="{{identityOptions}}" bindchange="onIdentityChange">
+      <view class="picker">{{identityOptions[identityIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="section">
+    <view class="section-title">患病时长</view>
+    <input type="number" placeholder="请输入患病时长(单位:年)" bindinput="onIllnessDurationInput" />
+  </view>
+
+  <view class="section">
+    <view class="section-title">偏好的血糖单位</view>
+    <view class="gender-selector">
+      <view class="gender-btn gender-btn-left">mmol/L</view>
+      <view class="gender-btn gender-btn-right">mol/L</view>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="onSubmit">提交</view>
+</view>
