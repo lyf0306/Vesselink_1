@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "gender-selector": "/components/GenderSelector/GenderSelector",
+    "picker": "/components/daychoose/daychoose"
+  },
+  "navigationBarTitleText": "基础信息填写"
+}
