@@ -5,7 +5,7 @@
     <view class="name">食谱</view>
   </view>
   <t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
-  <view class="DietRectangle {{dietInfo[meal] ? 'has-info' : 'no-info'}}" wx:for="{{meals}}" wx:for-item="meal" wx:key="index" data-index="{{index}}" style="{{dietInfo[meal] ? '' : 'top: ' + dietInfo[meal].top + 'px;'}}">
+  <view class="DietRectangle" wx:for="{{meals}}" wx:for-item="meal" wx:key="index" data-index="{{index}}">
     <view class="MealTag">{{mealNames[meal]}}</view>
     <view class="meal-item">
       <block wx:if="{{!dietInfo[meal]}}">

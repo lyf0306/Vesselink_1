@@ -17,15 +17,15 @@ function showHrData(chart,xdata, ydata) {
   console.log(xdata)
   console.log(ydata)
   const option = {
-    title: {
-      text: '实时心率曲线',
-      left: 'center',
-      textStyle: {
-        color: '#333',
-        fontWeight: 'bold',
-        fontSize: 20
-      },
-    },
+    // title: {
+    //   // text: '实时心率曲线',
+    //   left: 'center',
+    //   textStyle: {
+    //     color: '#333',
+    //     fontWeight: 'bold',
+    //     fontSize: 20
+    //   },
+    // },
     grid: {
       containLabel: true
     },
@@ -70,12 +70,12 @@ function showHrData(chart,xdata, ydata) {
 }
 Page({
   data: {
-    // devices:[{
-    //   'name':'eee',
-    //   'deviceId':'E4:82:C7:BC:19:6C'
-    // }],
+    devices:[{
+      'name':'eee',
+      'deviceId':'E4:82:C7:BC:19:6C'
+    }],
     isSearching:'扫描',
-    devices:[],
+    // devices:[],
     deviceCount:0,
     deviceId:'',
     connected:-1,
@@ -104,10 +104,7 @@ Page({
       //initChart()
       
   },
-  // 初始化图表，放在 onLoad() 中(主要是为了得到 myChart )
-  // close(){
-  //   clearInterval(timer)//注销定时器
-  // },
+
   onShow(){
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
         this.getTabBar().setData({
@@ -143,16 +140,6 @@ Page({
   
   // 给图表加上数据
   refleshData: function (hr) {
-    // if(heartMax=0){
-    //   heartMax=hr
-    // }else{
-    //   heartMax=hr>heartMax?hr:heartMax
-    // }
-    // if(heartMin=0){
-    //   heartMin=hr
-    // }else{
-    //   heartMin=hr<heartMin?hr:heartMax
-    // }
     var currentDate=new Date().toJSON().substring(0, 10) 
     var currentTime=new Date().toTimeString().substring(0,8)
     if (time.length >= sequence_length) {
@@ -172,10 +159,7 @@ Page({
     showHrData(sportChart,time, heartRate)
     this.getEnergy(heartRate)
   },
-//   t(){
-//     this.getEnergy([85,86,86,85,83,82,83,84,82,82])
-    
-//   },
+
   getEnergy(heartRate){
     var that=this
     var energy=parseFloat(that.data.energy)

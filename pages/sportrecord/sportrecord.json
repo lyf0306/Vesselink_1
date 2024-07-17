@@ -5,6 +5,7 @@
       "ec-canvas": "../../ec-canvas/ec-canvas",
       "t-row": "tdesign-miniprogram/row/row",
       "t-col": "tdesign-miniprogram/col/col",
+      "t-icon": "tdesign-miniprogram/icon/icon",
       "t-divider": "tdesign-miniprogram/divider/divider"
     }
 }

@@ -1,6 +1,5 @@
 <!--pages/sportrecord/sportrecord.wxml-->
-<view style="background-color: #fff;">
-  <!-- 设备连接表头 -->
+<!-- <view style="background-color: #fff;">
   <t-row style="width: 80%;" t-class="dark" class="button-example">
     <t-col span="12" t-class="dark" class="name">扫描和连接</t-col>
     <t-col span="6" t-class="dark">共发现{{deviceCount}}个设备</t-col>
@@ -8,11 +7,7 @@
       <t-button theme="primary" size="small" bind:tap="getDevice" class="buttonCenter">扫描</t-button>
     </t-col>
   </t-row>
-  <!-- 设备列表 -->
   <t-divider content="设备列表" align="left" />
-  <!-- <t-row t-class="dark" wx:if="{{deviceCount==0}}">
-  <t-col t-class="device">暂无设备</t-col>
-  </t-row> -->
   <t-row t-class="dark" wx:for="{{devices}}" wx:key="index" bindtap="connectDevice" data-index="{{index}}" data-device="{{item}}">
     <t-col span="15" t-class="device" >
       <view>{{item.name}}</view>
@@ -21,12 +16,6 @@
       <view style="color: grey;" wx:if="{{index==connected}}">已连接</view>
       <view style="color: grey;" wx:else>未连接</view>
     </t-col>
-        <!-- <view class="item">
-          <view >{{item.name}}</view>
-          
-          <view class="rssi" wx:if="{{index==connected}}">已连接</view>
-          <view class="rssi" wx:else>未连接</view>
-        </view> -->
   </t-row>
   <t-row>
     <t-col span="12" t-class="dark">
@@ -39,11 +28,49 @@
   <view class="line-display">
     <ec-canvas id="mychart-dom-bar" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
   </view>
+</view> -->
+
+<view class="sports-wrapper">
+  <view class="WelcomeBar">
+    <view class="hello">你好</view>
+    <view class="name">运动</view>
+  </view>
+
+  <view class="device-container verticalLayout">
+    <t-row class="row">
+      <t-col span="6" class="label">设备列表</t-col>
+      <t-col span="10" class="device-count">共发现{{deviceCount}}个设备</t-col>
+      <t-col span="8">
+        <t-button class="scanButton" bind:tap="getDevice">扫描</t-button>
+      </t-col>
+    </t-row>
+    <t-row class="row" wx:for="{{devices}}" wx:key="index" bindtap="connectDevice" data-index="{{index}}" data-device="{{item}}">
+      <t-col span="2">
+        <t-icon name="bluetooth" size="40rpx"></t-icon>
+      </t-col>
+      <t-col span="15">
+        <view class="device-name">{{item.name}}</view>
+      </t-col>
+      <t-col span="7" class="device-status">
+        <view wx:if="{{index==connected}}">已连接</view>
+        <view wx:else>未连接</view>
+      </t-col>
+    </t-row>
+  </view>
+
+  <view class="data-container verticalLayout">
+    <view class="label">运动数据</view>
+    <view class="horizontalLayout">
+      <view>当前心率：{{hrData}}</view>
+      <view>总消耗能量：{{energy}}</view>
+    </view>
+    <view class="cur-name">实时心率曲线</view>
+    <view class="line-display">
+      <ec-canvas id="mychart-dom-bar" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+    </view>
+  </view>
 </view>
-<!-- <button bind:tap="t">
-get
-</button> -->
+
 
 <!-- 解决tabbar遮挡问题 -->
 <view style="position: relative; height: 100rpx;"></view>
-

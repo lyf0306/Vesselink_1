@@ -68,10 +68,10 @@
   top: 480px; 
 } */
 
-.DietRectangle.has-info {
+/* .DietRectangle.has-info {
   position: relative;
   opacity: 1;
-}
+} */
 
 .MealTag {
   width: 60px;
