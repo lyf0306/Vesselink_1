@@ -7,7 +7,29 @@ Page({
     identityOptions: ['医生', '患者'],
     identityIndex: 0,
     preferredSchoolIndex: 0,
-    illnessDuration: 0
+    illnessDuration: 0,
+    date: formatDate(new Date()), // 使用自定义函数格式化当前时间
+    dateVisible: false,
+    second: undefined, // 使用自定义函数格式化当前时间
+  },
+
+  showPicker(e) {
+    const {
+      mode
+    } = e.currentTarget.dataset; // 从事件对象中获取模式值
+    this.setData({
+      mode,
+      [`${mode}Visible`]: true,
+    });
+  },
+
+  hidePicker() {
+    const {
+      mode
+    } = this.data;
+    this.setData({
+      [`${mode}Visible`]: false,
+    });
   },
 
   onBirthDateChange(e) {
@@ -100,3 +122,24 @@ Page({
     });
   }
 })
+
+function formatDate(date) {
+  var year = date.getFullYear();
+  var month = padZero(date.getMonth() + 1); //月份是从0开始的
+  var day = padZero(date.getDate());
+  return year + '-' + month + '-' + day;
+}
+
+// 自定义函数，格式化日期时间
+function formatTime(date) {
+  var hours = date.getHours();
+  var minutes = padZero(date.getMinutes());
+  // var seconds = padZero(date.getSeconds());
+  // console.log(date)
+  return hours + ':' + minutes;
+}
+
+// 自定义函数，补零
+function padZero(num) {
+  return (num < 10 ? '0' : '') + num;
+}

@@ -1,39 +1,55 @@
 <!--pages/FirstLogin.wxml-->
 <view class="container">
-  <view class="section">
-    <view class="section-title">性别</view>
-    <view class="gender-selector">
-      <view class="gender-btn gender-btn-left">男</view>
-      <view class="gender-btn gender-btn-right">女</view>
+  <view class="logo-container">
+    <image src="../../static/login/LOGO Landscape.svg"></image>
+  </view>
+
+  <view class="table-container">
+    <view class="table-header">填写您的基础信息</view>
+    <view class="table-row">
+      <view class="table-cell section-title">性别</view>
+      <view class="table-cell gender-selector">
+        <view class="gender-btn gender-btn-left">我是男性</view>
+        <view class="gender-btn gender-btn-right">我是女性</view>
+      </view>
+    </view>
+
+    <view class="table-row">
+
+      <view class="table-cell section-title">出生日期</view>
+      <view class="table-cell">
+        <t-button size="small" icon="calendar-1" bind:tap="showPicker" data-mode="date" class="picker-button">{{date}}</t-button>
+        <!-- 仍需改动，时间无法选择 -->
+      </view>
+    </view>
+
+    <view class="table-row">
+      <view class="table-cell section-title">身份</view>
+      <view class="table-cell">
+        <!-- <picker bindchange="onIdentityChange" value="{{index}}" range="{{identityOptions}}"></picker>
+          <view class="picker">
+            {{identityOptions[index]}}
+          </view>
+        </picker> -->
+        <!-- 仍需修改 -->
+      </view>
+    </view>
+
+    <view class="table-row">
+      <view class="table-cell section-title">患病时长</view>
+      <view>
+        <input type="number" placeholder="请输入患病时长(单位:年)" bindinput="onIllnessDurationInput" />
+      </view>
+    </view>
+
+    <view class="table-row">
+      <view class="table-cell section-title">偏好的血糖单位</view>
+      <view class="table-cell gender-selector">
+        <view class="gender-btn gender-btn-left">mmol/L</view>
+        <view class="gender-btn gender-btn-right">mol/L</view>
+      </view>
     </view>
   </view>
 
-  <view class="section">
-    <view class="section-title">出生日期</view>
-    <picker mode="date" value="{{birthDate}}" start="1900-01-01" end="2100-12-31" bindchange="onBirthDateChange">
-      <view class="picker">{{birthDate}}</view>
-    </picker>
-  </view>
-
-  <view class="section">
-    <view class="section-title">身份</view>
-    <picker mode="selector" range="{{identityOptions}}" bindchange="onIdentityChange">
-      <view class="picker">{{identityOptions[identityIndex]}}</view>
-    </picker>
-  </view>
-
-  <view class="section">
-    <view class="section-title">患病时长</view>
-    <input type="number" placeholder="请输入患病时长(单位:年)" bindinput="onIllnessDurationInput" />
-  </view>
-
-  <view class="section">
-    <view class="section-title">偏好的血糖单位</view>
-    <view class="gender-selector">
-      <view class="gender-btn gender-btn-left">mmol/L</view>
-      <view class="gender-btn gender-btn-right">mol/L</view>
-    </view>
-  </view>
-
-  <view class="submit-btn" bindtap="onSubmit">提交</view>
+  <view class="submit-btn" bindtap="onSubmit">进入</view>
 </view>
