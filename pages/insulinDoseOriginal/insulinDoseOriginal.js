@@ -108,6 +108,36 @@ Page({
     })
   },
 
+  // 更新体重
+  updateBW(e) {
+    const {
+      value
+    } = e.detail;
+    var baseInfo=this.data.basalInfo
+    baseInfo.bw = value;
+    this.setData({
+      basalInfo: baseInfo // 将用户输入的内容保存到 data 中
+    });
+  },
+
+  selectYes() {
+    var baseInfo = this.data.basalInfo
+    baseInfo.ifCureIndex = 1
+    this.setData({
+      basalInfo: baseInfo
+    });
+    console.log("baseInfo",baseInfo)
+  },
+
+  selectNo() {
+    var baseInfo = this.data.basalInfo
+    baseInfo.ifCureIndex = 0
+    this.setData({
+      basalInfo: baseInfo
+    });
+    console.log("baseInfo",baseInfo)
+  },
+
   //初始&旧的胰岛素剂量计算及泵转针剂换算
   oldCurePlanDecide:function(){
     var diaType = parseInt(this.data.basalInfo.diaTypeIndex) + 1;
