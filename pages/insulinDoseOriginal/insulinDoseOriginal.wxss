@@ -185,55 +185,6 @@
   --td-button-border-radius:30rpx;
 }
 
-
-.identityItem {
-  font-size: large;
-  padding-left: 5%;
-  line-height: 35px;
-  align-items: center;
-  display: flex;
-  padding-top: 5px;
-}
-
-.identityItem2 {
-  font-size: large;
-  padding-left: 5%;
-  line-height: 40px;
-  align-items: center;
-  padding-top: 5px;
-}
-
-.myInput {
-  padding: 0 10px;
-  outline: 1px solid #cddced;
-  background-color: aquamarine;
-}
-
-.myInput2 {
-  width: 15%;
-  /* padding: 0 10px; */
-  /* background-color: aquamarine; */
-  outline: 1px solid #cddced;
-}
-
-.glucoseInput {
-  padding: 0 10px;
-  width: 100px;
-  outline: 1px solid #cddced;
-}
-
-.myRadio {
-  font-size: medium;
-
-}
-
-.myTitle {
-  font-size: x-large;
-  margin: 10px;
-  font-weight: bold;
-  color: darkslateblue;
-}
-
 .myTableRow {
   /* background-color: aquamarine; */
   width: 100%;
