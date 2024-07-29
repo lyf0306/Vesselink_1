@@ -98,21 +98,21 @@
     <view class="info-item verticalLayout">
       <view class="horizontalLayout">
         <view class="info-label">全天胰岛素总量(U)</view>
-        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldTDI)}} U</text>
+        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldTDI)}}</text>
       </view>
 
       <view class="info-divider"></view>
 
       <view class="horizontalLayout">
         <view class="info-label">全天基础胰岛素总量(U)</view>
-        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBasalTDI)}} U</text>
+        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBasalTDI)}}</text>
       </view>
 
       <view class="info-divider"></view>
 
       <view class="horizontalLayout">
         <view class="info-label">全天餐时胰岛素总量(U)</view>
-        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBolusTDI)}} U</text>
+        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBolusTDI)}}</text>
       </view>
 
       <view class="info-divider"></view>
