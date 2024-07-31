@@ -103,7 +103,8 @@
   
   .calendar .calendar-week {
     line-height: 40rpx;
-    padding: 0 25rpx;
+    /* padding: 0 5rpx; */
+    margin: 15rpx auto;
     font-size: 28rpx;
     color: #999;
   }
@@ -114,7 +115,11 @@
   }
   
   .calendar .calendar-main {
-    padding: 30rpx 25rpx;
+      /* width: 100%; */
+      text-align: center;
+      margin: auto;
+      /* margin-right:  6rpx;
+    padding: 30rpx 5rpx; */
   }
   
   .calendar .calendar-main .date-group {

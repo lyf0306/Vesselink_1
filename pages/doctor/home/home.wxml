@@ -1,13 +1,22 @@
 <!--pages/doctor/home/home.wxml-->
-<view>
+<view class="box">
 
-    <t-tabs defaultValue="{{0}}" value="{{tabIndex}}" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs">
+    <!-- <t-tabs defaultValue="{{0}}" value="{{tabIndex}}" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs">
         <t-tab-panel label="患者管理" value="0" />
         <t-tab-panel label="所有患者" value="1" />
-    </t-tabs>
+    </t-tabs> -->
+    <view>
+        <view class="helloText">你好</view>
+        <view class="pageText">主页</view>
+    </view>
+    <view class="subTitleText">最近管理的患者</view>
+    <view class="subTitleText">查找</view>
+    <t-search class="search" model:value="{{value}}" placeholder="搜索或添加患者（暂不可用）" />
+    <view class="subTitleText">我的患者</view>
 
-    <view wx:if="{{tabIndex==0}}">
-        <t-cell data-id="6" title="测试患者" bind:tap="goPatient" note="查看详情" hover arrow> 
+
+    <view wx:if="{{tabIndex==0}}" class="myPatientBox">
+        <t-cell data-id="6" title="测试患者" bind:tap="goPatient" note="查看详情" hover arrow>
         </t-cell>
 
         <t-cell wx:for="{{selectedPatients}}" wx:key="index" data-id="{{index}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>
@@ -40,4 +49,3 @@
 
 <!-- <developing showDeveloping="{{showDeveloping}}" bind:changeDeveloping="changeDeveloping">
 </developing> -->
-

@@ -5,11 +5,13 @@ page {
 
 .box {
     /* text-align: center; */
-    padding:10px
+    width: 90%;
+    margin: 0 auto;
+    padding-top: 10px;
 }
 
 .helloText {
-    margin:5px 10px;
+    margin: 10px 10px 0px 10px;
     color: rgba(40, 51, 47, 0.5);
     font-family: Poppins;
     font-size: 16px;
@@ -19,8 +21,8 @@ page {
     text-align: left;
 }
 
-.bloodSugarDashboardText {
-    margin:5px 10px;
+.pageText {
+    margin: 0px 10px 10px 10px;
     color: rgb(2, 87, 31);
     font-family: Poppins;
     font-size: 24px;
@@ -38,7 +40,7 @@ page {
     width: 100%;
     display: inline-block;
     text-align: center;
-    margin: 10px 0;
+    margin-bottom: 10px ;
 }
 
 .upArrow {
@@ -65,7 +67,7 @@ page {
     line-height: 50px;
 }
 
-.arrowPic{
+.arrowPic {
     display: inline-block;
     width: 15px;
     height: 15px;
@@ -256,6 +258,28 @@ ec-canvas {
     padding-bottom: 100rpx;
 }
 
+.predictTitle {
+    width: 100%;
+    margin: 10px 0;
+    display: inline-block;
+    position: relative;
+    color: rgb(121, 134, 146);
+    font-family: Barlow;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 17px;
+    letter-spacing: 0%;
+    text-align: center;
+}
+
+.predictTitle .timeTitle{
+    width: 10%;
+    display: inline-block;
+}
+.predictTitle .valueTitle{
+    width: 78%;
+    display: inline-block;
+}
 
 .bloodSugarTime {
     width: 22%;

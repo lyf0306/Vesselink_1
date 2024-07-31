@@ -30,8 +30,8 @@ var patientTabBarList = [{
     }
 ];
 var doctorTabBarList = [{
-        selectedIconPath: "/static/tabbar/selectedfoodrecord.png",
-        iconPath: "/static/tabbar/foodrecord.png",
+        selectedIconPath: "/static/tabbar/selectedhome.png",
+        iconPath: "/static/tabbar/home.png",
         pagePath: "/pages/doctor/home/home",
         text: "主页"
     },
@@ -56,8 +56,10 @@ Component({
      */
     data: {
         selected: 0,
-        color: "#666666",
-        selectedColor: "#FF5F15",
+        // color: "#666666",
+        color: "rgba(2,87,52,0.3)",
+        // selectedColor: "#FF5F15",
+        selectedColor: "#008B2F",
         backgroundColor: "#ffffff",
         borderStyle: "black",
         list: [],

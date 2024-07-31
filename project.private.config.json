@@ -11,6 +11,13 @@
         "miniprogram": {
             "list": [
                 {
+                    "name": "pages/bloodsugar/bloodsugar",
+                    "pathName": "pages/bloodsugar/bloodsugar",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
                     "name": "pages/dataupload/dataupload",
                     "pathName": "pages/dataupload/dataupload",
                     "query": "",
@@ -34,13 +41,6 @@
                 {
                     "name": "pages/infoedit/infoedit",
                     "pathName": "pages/infoedit/infoedit",
-                    "query": "",
-                    "launchMode": "default",
-                    "scene": null
-                },
-                {
-                    "name": "pages/bloodsugar/bloodsugar",
-                    "pathName": "pages/bloodsugar/bloodsugar",
                     "query": "",
                     "launchMode": "default",
                     "scene": null

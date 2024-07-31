@@ -4,7 +4,7 @@
     <wxs src="bloodsugar.wxs" module="tools" />
 
     <view class="helloText">你好</view>
-    <view class="bloodSugarDashboardText">血糖仪表盘</view>
+    <view class="pageText">血糖仪表盘</view>
 
     <!-- <t-tabs defaultValue="6" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs" sticky='true'>
     <t-tab-panel wx:for="{{dateList}}" wx:key="index" class="date-item" label="{{dateList[index].date}}" value="{{index}}" />
@@ -60,6 +60,10 @@
     <t-divider class="predictNote" content="{{showPredictNote?'*下方条目为预测的未来血糖值，仅供参考':'本日无预测数据'}}" />
 
     <view class="predictedBloodSugarBox">
+        <view wx:if="{{showPredictNote}}" class="predictTitle">
+            <view class="timeTitle">时间</view>
+            <view class="valueTitle">预测血糖值mmol/L</view>
+        </view>
         <view wx:for="{{predictedData}}" wx:key="index" class="predictedBloodSugarItem">
             <view class="bloodSugarTime">
                 {{tools.transToHourMinute(item.value[0])}}
