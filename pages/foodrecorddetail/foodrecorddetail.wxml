@@ -1,7 +1,7 @@
 <view class="wrapper">
   <view class="WelcomeBar">
     <view class="hello">你好</view>
-    <view class="name">记录午餐</view>
+    <view class="name">记录{{mealNames[type]}}</view>
   </view>
 
   <view class="textarea-example">
