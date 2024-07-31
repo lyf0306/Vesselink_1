@@ -59,14 +59,14 @@ Page({
   onSubmit() {
     const { birthDate, identityOptions, identityIndex, preferredSchoolOptions, preferredSchoolIndex, illnessDuration } = this.data
 
-    // 表单验证
-  if (!birthDate || identityIndex === -1 || preferredSchoolIndex === -1 || !illnessDuration) {
-    wx.showToast({
-      title: '请填写所有必填项',
-      icon: 'none'
-    });
-    return;
-  }
+  //   // 表单验证
+  // if (!birthDate || identityIndex === -1 || preferredSchoolIndex === -1 || !illnessDuration) {
+  //   wx.showToast({
+  //     title: '请填写所有必填项',
+  //     icon: 'none'
+  //   });
+  //   return;
+  // }
 
     const formData = {
       gender: identityIndex === 0 ? '男' : '女',

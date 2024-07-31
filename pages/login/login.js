@@ -55,12 +55,12 @@ Page({
               wx.removeStorageSync('role')
               wx.setStorageSync('role', "patient");
               setTimeout(() => {
-                wx.switchTab({
-                  url: '/pages/foodrecord/foodrecord',
-                });
-                // wx.navigateTo({
-                //   url:`/pages/firstLogin/firstLogin`
-                // })
+                // wx.switchTab({
+                //   url: '/pages/foodrecord/foodrecord',
+                // });
+                wx.navigateTo({
+                  url:`/pages/firstLogin/firstLogin`
+                })
               }, 300)
             } else {
               // console.log("dfsafsdafasdfa");

@@ -24,21 +24,23 @@
     </view>
 
     <view class="table-row">
-      <view class="table-cell section-title">身份</view>
+      <view class="table-cell section-title">身高</view>
       <view class="table-cell">
-        <!-- <picker bindchange="onIdentityChange" value="{{index}}" range="{{identityOptions}}"></picker>
-          <view class="picker">
-            {{identityOptions[index]}}
-          </view>
-        </picker> -->
-        <!-- 仍需修改 -->
+        <input placeholder="请输入您的身高(cm)" bindinput="onIllnessDurationInput" />
+      </view>
+    </view>
+
+    <view class="table-row">
+      <view class="table-cell section-title">体重</view>
+      <view class="table-cell">
+        <input placeholder="请输入您的体重(kg)" bindinput="onIllnessDurationInput" />
       </view>
     </view>
 
     <view class="table-row">
       <view class="table-cell section-title">患病时长</view>
-      <view>
-        <input type="number" placeholder="请输入患病时长(单位:年)" bindinput="onIllnessDurationInput" />
+      <view class="table-cell">
+        <input placeholder="请输入患病时长(年)" bindinput="onIllnessDurationInput" />
       </view>
     </view>
 

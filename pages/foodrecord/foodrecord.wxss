@@ -31,6 +31,7 @@
 .picker-button {
   width: 85%;
   margin-bottom: 10px;
+  --td-button-default-color: #fff;
   --td-button-default-bg-color: #03975C;
 }
 
