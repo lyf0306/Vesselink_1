@@ -19,14 +19,14 @@
   }
   
   .WelcomeBar>.name {
-    font-size: 28px;
+    font-size: 25px;
     font-weight: 600;
     color: #FDFCFC;
   }
 
 
 .user-card{
-    height: 300rpx;
+    height: 350rpx;
     background-color: #03975C;
     display: flex;
     flex-direction: column;
@@ -77,7 +77,6 @@
     font-size: 24rpx;
     color: black;
     font-weight: 350;
-    /* font-family: "宋体"; */
     align-items: center;
     justify-content: center; 
     display: flex;
