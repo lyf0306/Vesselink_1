@@ -4,9 +4,30 @@
     margin: 20rpx 0;
   }
 
+  .WelcomeBar {
+    /* background-color: black; */
+    width: 85%;
+    text-align: left;
+    margin-bottom: 10px;
+  }
+  
+  .WelcomeBar>.hello {
+    font-size: 16px;
+    font-weight: 300;
+    color: #C2FFE8;
+    /* 黑色字体，50%透明度 */
+  }
+  
+  .WelcomeBar>.name {
+    font-size: 28px;
+    font-weight: 600;
+    color: #FDFCFC;
+  }
+
+
 .user-card{
     height: 300rpx;
-    background-color: rgb(145, 71, 71);
+    background-color: #03975C;
     display: flex;
     flex-direction: column;
     padding: 20rpx;
@@ -14,13 +35,15 @@
     border-bottom-right-radius: 20%;
     border-top-left-radius: 2%;
     border-top-right-radius: 2%;
-    justify-content: center; 
+    justify-content: space-around; 
     align-items: center;
 }
+
 .user-name {
-    font-size: 12px;
-    color: antiquewhite;
-    font-family: "宋体";
+    font-size: 18px;
+    color: #FDFCFC;
+    font-weight: 600;
+    /* font-family: "宋体"; */
 }
 
 .function-list {
@@ -51,9 +74,10 @@
     flex-direction: column;
 }
 .function-name {
-    font-size: 23rpx;
-    color: rgb(27, 26, 25);
-    font-family: "宋体";
+    font-size: 24rpx;
+    color: black;
+    font-weight: 350;
+    /* font-family: "宋体"; */
     align-items: center;
     justify-content: center; 
     display: flex;
@@ -65,6 +89,9 @@
     align-items: center;
     justify-content: center; 
     display: flex;
+    /* mix-blend-mode: multiply; */
+    /* filter: grayscale(100%); */
+    /* color: aquamarine; */
 }
 .log-out {
     margin: 25rpx;
