@@ -12,7 +12,10 @@
 .saveButton {
   width: 90%;
   margin: 40rpx;
-  --td-button-default-bg-color: #c0c7df;
+  --td-button-default-color: #FFFFFF;
+  --td-button-default-bg-color: #03975C;
+  --td-button-font-weight: 400;
+  --td-button-medium-font-size: 17px;
 }
 
 
