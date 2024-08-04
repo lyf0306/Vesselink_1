@@ -52,8 +52,8 @@
                 "text": "我的"
             },
             {
-                "selectedIconPath": "static/tabbar/selectedfoodrecord.png",
-                "iconPath": "static/tabbar/foodrecord.png",
+                "selectedIconPath": "static/tabbar/selectedhome.png",
+                "iconPath": "static/tabbar/home.png",
                 "pagePath": "pages/doctor/home/home",
                 "text": "医生主页"
             },

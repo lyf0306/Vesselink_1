@@ -2,24 +2,37 @@
 
 
 
-
-<view class="user-card">
+<view>
+    <!-- <view class="user-card">
     <view>
         <t-avatar class="user-avatar" shape="circle" image="{{useravatar}}" alt="avatar" />
     </view>
     <view>
         <text class="user-name">{{username}}</text>
     </view>
-</view>
+</view> -->
+    <view class="user-card">
+        <view class="WelcomeBar">
+            <view class="hello">你好</view>
+            <view class="name">个人信息</view>
+        </view>
+        <view>
+            <t-avatar size="120rpx" shape="circle" image="{{useravatar}}" alt="avatar" />
+        </view>
+        <view>
+            <text class="user-name">{{username}}</text>
+        </view>
+    </view>
 
-<view class="display-list">
-    <t-cell title="个人信息编辑" bindtap='goToEditPage' hover arrow>
-        <t-icon name="app" slot="left-icon" />
-    </t-cell>
-    <t-cell title="帮助与反馈" hover arrow>
-        <t-icon name="app" slot="left-icon" />
-    </t-cell>
-</view>
-<view class="log-out">
-    <t-button class="log-out-button" t-class="external-class" theme="danger" variant="outline" block disabled="{{disabled}}" bindtap="logout">退出登录</t-button>
+    <view class="display-list">
+        <t-cell title="个人信息编辑" bindtap='goToEditPage' hover arrow>
+            <t-icon name="app" slot="left-icon" />
+        </t-cell>
+        <t-cell title="帮助与反馈" hover arrow>
+            <t-icon name="app" slot="left-icon" />
+        </t-cell>
+    </view>
+    <view class="log-out">
+        <t-button class="log-out-button" t-class="external-class" theme="danger" variant="outline" block disabled="{{disabled}}" bindtap="logout">退出登录</t-button>
+    </view>
 </view>

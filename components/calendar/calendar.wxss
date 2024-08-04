@@ -51,6 +51,7 @@
   
   .calendar {
     background-color: #fff;
+    
   }
   
   .calendar .title {
@@ -61,7 +62,7 @@
   }
 
   .calendar .title .flex{
-      width: 100%;
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -135,7 +136,7 @@
   
   .calendar .calendar-main .day {
     position: relative;
-    width: 100rpx;
+    width: 97rpx;
     color: #666;
     text-align: center;
     height: 72rpx;
