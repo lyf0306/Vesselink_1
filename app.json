@@ -55,7 +55,7 @@
                 "selectedIconPath": "static/tabbar/selectedhome.png",
                 "iconPath": "static/tabbar/home.png",
                 "pagePath": "pages/doctor/home/home",
-                "text": "医生主页"
+                "text": "主页"
             },
             {
                 "selectedIconPath": "static/tabbar/selecteduserinfo.png",
