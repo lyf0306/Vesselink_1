@@ -3,9 +3,7 @@
     "projectname": "FoodAnalysis",
     "setting": {
         "compileHotReLoad": true,
-        "urlCheck": true,
-        "bigPackageSizeSupport": true,
-        "skylineRenderEnable": false
+        "urlCheck": true
     },
     "condition": {
         "miniprogram": {
