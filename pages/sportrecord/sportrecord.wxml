@@ -37,6 +37,7 @@
   </view>
 
   <view class="device-container verticalLayout">
+    <!-- <button bind:tap="clickme">打开设置页</button> -->
     <t-row class="row">
       <t-col span="6" class="label">设备列表</t-col>
       <t-col span="10" class="device-count">共发现{{deviceCount}}个设备</t-col>

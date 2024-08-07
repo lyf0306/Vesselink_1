@@ -1,18 +1,14 @@
 // pages/sportrecord/sportrecord.js
 import * as echarts from '../../ec-canvas/echarts';
-const tabService = require("../../utils/tab-service");
 
-let c=0;
 let time = new Array();//横坐标
 let heartRate = new Array();//纵坐标
-//let heartMin=0;
-//let heartMax=0;
-let timer;//定时刷新，页面退出后关闭定时器
+
 let sportChart;
 let sequence_length=10
 let url='https://ericwvi.site/bgmp/api/sport?Action=GetEnergy'
 
-function showHrData(chart,xdata, ydata) {
+function showHrData(xdata, ydata) {
   console.log("xdata+ydata")
   console.log(xdata)
   console.log(ydata)
@@ -64,10 +60,9 @@ function showHrData(chart,xdata, ydata) {
       }
     }],
   };
-  console.log('setOption chart')
-  console.log(chart)
-  chart.setOption(option)
+  sportChart.setOption(option)
 }
+
 Page({
   data: {
     devices:[{
@@ -87,39 +82,11 @@ Page({
     energy:0,
     ec: {
       lazyLoad: true,
-      //onInit: init_echart
     },
-    
-  },
-    // 第一步，蓝牙初始化成功
-  onLoad: function () {
-      let that=this
-      //this.refleshData(1);
-      //每隔60s刷新一次
-    // timer = setInterval(() => {
-    //   c++;
-    //   that.refleshData(c);
-    // }, 2000)
-      //chart=init_echart()
-      //initChart()
-      
   },
 
-  onShow(){
-    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-        this.getTabBar().setData({
-            selected: 2
-        })
-    }
-
-    var that=this
-    this.init_echart()
-    this.setData({
-      deviceCount:that.data.devices.length
-    })
-    console.log("deviceCount"+this.data.deviceCount)
-  },
   init_echart() {
+    console.log("init echart!!!")
     // 绑定组件
     this.barComponent = this.selectComponent("#mychart-dom-bar");
     // 初始化柱状图
@@ -130,42 +97,29 @@ Page({
         height: height,
         devicePixelRatio: dpr // 解决模糊显示问题
       })
-      // 开发中根据从后端获取barData数据,动态更新图表
-      showHrData(sportChart,time,heartRate)
-
-      //chart.setOption(option)
       return sportChart
     })
   },
-  
-  // 给图表加上数据
-  refleshData: function (hr) {
-    var currentDate=new Date().toJSON().substring(0, 10) 
-    var currentTime=new Date().toTimeString().substring(0,8)
-    if (time.length >= sequence_length) {
-      time.shift(); //如果数据超过了需要解析的最大值，则清除前面的数据，以保留最新的数值
-      heartRate.shift();
-    }
-    time.push(currentTime); //将值保存在队列最后
-    heartRate.push(hr);
-    console.log('heartRates+time')
-    console.log(heartRate)
-    console.log(time)
-    this.setData({
-      hrData:hr
-    })
-    //利用 myChart 直接绘制曲线
-    //console.log(this.myChart)
-    showHrData(sportChart,time, heartRate)
-    this.getEnergy(heartRate)
-  },
 
+  onShow(){
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+        this.getTabBar().setData({
+            selected: 2
+        })
+    }
+
+    this.init_echart()
+    this.setData({
+      deviceCount:this.data.devices.length
+    })
+  },
+  
   getEnergy(heartRate){
     var that=this
-    var energy=parseFloat(that.data.energy)
-    console.log('1'+energy)
-    if (heartRate.length<10)
-        return energy
+    if (heartRate.length < 10) {
+        console.log('too short and return')
+        return // energy
+    }
     wx.request({
         url: url,
         method: 'POST',
@@ -176,28 +130,88 @@ Page({
         data: {
           "heart_rate": heartRate
         },
-        success: (secondApiRes) => {
-          console.log("segment sucessfully:", secondApiRes);
+        success: (res) => {
+          console.log("segment sucessfully:", res);
           
-          // wx.hideToast();
-          if (secondApiRes.data.code === 200) {
-              energy=(energy+secondApiRes.data.message.energy/60).toFixed(2)
+          if (res.data.code === 200) {
+              energy=(energy+res.data.message.energy/60).toFixed(2)
                 that.setData({
                     energy:energy
                 })
-            console.log('2'+energy);
-
+            console.log('energy result is '+energy);
           } else {
-            console.log(secondApiRes.data.message);
+            console.log(res.data.message);
           }
         },
-        fail: (secondApiError) => {
-          console.log("segment failed:", secondApiError);
-          
+        fail: (err) => {
+          console.log("segment failed:", err);
         }
       });
-    return energy
+    // return energy
   },
+  // 给图表加上数据
+  refleshData(hr) {
+    // var currentDate=new Date().toJSON().substring(0, 10) 
+    var currentTime=new Date().toTimeString().substring(0,8)
+    if (time.length >= sequence_length) {
+      time.shift(); //如果数据超过了需要解析的最大值，则清除前面的数据，以保留最新的数值
+      heartRate.shift();
+    }
+    time.push(currentTime); //将值保存在队列最后
+    heartRate.push(hr);
+    
+    this.setData({
+      hrData:hr
+    })
+    //利用 myChart 直接绘制曲线
+    showHrData(time, heartRate)
+    this.getEnergy(heartRate)
+  },
+//   clickme() {
+//       this.init_echart()
+//     let option1 = {
+//         grid: {
+//           containLabel: true
+//         },
+//         tooltip: {
+//           show: true,
+//           trigger: 'axis'
+//         },
+//         xAxis: {
+//           name:'时间',
+//           //type: 'time',
+//           boundaryGap: false,
+//           data: ["14","15","18"], //x轴上的动态数据
+//           //show: false
+//         },
+//         yAxis: {
+//           name:'心率/bpm',
+//           x: 'heartRate',
+//           type: 'value',
+//           splitLine: {
+//             lineStyle: {
+//               type: 'dashed'
+//             }
+//           }
+//           // show: false
+//         },
+//         series: [{
+//           name: '心率数据',
+//           type: 'line',
+//           smooth: true,
+//           data: [1,5,8,6,2], //y轴上的动态数据
+//           lineStyle: {
+//             normal: {
+//                 width: 1,
+//                 //color: "#FC3159"
+//             }
+//           }
+//         }],
+//       };
+      
+//       sportChart.setOption(option1)
+//     console.log("me " + sportChart)
+//   },
     /**
    * 16进制转10进制 相加
    * 取低字节
@@ -280,6 +294,7 @@ Page({
   },
   searchDevice(){
     let that=this
+    console.log("search")
     wx.openBluetoothAdapter({//初始化蓝牙
       success: function (res) {
         console.log(res)
@@ -290,9 +305,8 @@ Page({
               wx.startBluetoothDevicesDiscovery({//搜索附近的蓝牙设备
                 services: ['180D'],//筛选过滤搜索的蓝牙设备
                 success(res) {
-                  console.log(res)
+                //   console.log(res)
                   that.onBluetoothDeviceFound()
-                  
                 },
                 fail(res){
                   console.log(res)
@@ -312,7 +326,7 @@ Page({
         })
       },
       fail: function (res) {
-        console.log(res)
+        // console.log(res)
         wx.showModal({
           title: '提示',
           content: '蓝牙初始化失败，请打开蓝牙',
@@ -322,10 +336,12 @@ Page({
   },
     // 第三步 监听发现附近的蓝牙设备
     onBluetoothDeviceFound() {
+        // console.log("onBluetoothDeviceFound")
       var that=this
       wx.onBluetoothDeviceFound((res) => {
+          console.log(res)
         res.devices.forEach(device => {
-          if (!device.name && !device.localName) { return }
+          if (!device.name && !devic58e.localName) { return }
           console.log("发现的蓝牙设备", device)
           this.data.devices.push(device)
           that.setData({ 
