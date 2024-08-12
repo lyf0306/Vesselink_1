@@ -2,185 +2,185 @@
 <wxs module="filters" src="../../utils/addmul.wxs"></wxs>
 
 <view class="insulin-container">
-  <view class="WelcomeBar">
-    <view class="hello">你好</view>
-    <view class="name">初始胰岛素剂量确定</view>
-  </view>
-
-  <view class="Card">
-    <view class="info-tag">基础信息</view>
-    <view class="info-item verticalLayout">
-      <view class="horizontalLayout">
-        <view class="info-label">体重(kg)</view>
-        <t-stepper defaultValue="{{basalInfo.bw}}" theme="outline" value="{{basalInfo.bw}}" bind:change="updateBW" />
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="horizontalLayout">
-        <view class="info-label">年龄段</view>
-        <view class="info-picker">
-          <view>{{ageGroup[basalInfo.ageIndex]}}</view>
-          <picker bindchange="ageGroupBindPickerChange" value="{{basalInfo.ageIndex}}" range="{{ageGroup}}">
-            <t-icon name="chevron-down" size="25px"></t-icon>
-          </picker>
-        </view>
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="horizontalLayout">
-        <view class="info-label">糖尿病类型</view>
-        <view class="info-picker">
-          <view>{{diaTypeArray[basalInfo.diaTypeIndex]}}</view>
-          <picker bindchange="diaTypeBindPickerChange" value="{{basalInfo.diaTypeIndex}}" range="{{diaTypeArray}}">
-            <t-icon name="chevron-down" size="25px"></t-icon>
-          </picker>
-        </view>
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="horizontalLayout">
-        <view class="info-label">餐前目标血糖(mg/dL)</view>
-        <view class="info-range">
-          <input bindinput="idealBGBindInput0" value="{{basalInfo.idealBG[0]}}" type="digit" class="info-input-bar" />
-          <view>~</view>
-          <input bindinput="idealBGBindInput1" value="{{basalInfo.idealBG[1]}}" type="digit" class="info-input-bar" />
-        </view>
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="horizontalLayout">
-        <view class="info-label">餐后目标血糖(mg/dL)</view>
-        <view class="info-range">
-          <input bindinput="idealBGBindInput2" value="{{basalInfo.idealBG[2]}}" type="digit" class="info-input-bar" />
-          <view>~</view>
-          <input bindinput="idealBGBindInput3" value="{{basalInfo.idealBG[3]}}" type="digit" class="info-input-bar" />
-        </view>
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="horizontalLayout">
-        <view class="info-label">是否接受过治疗</view>
-        <view class="button-group">
-          <t-button class="{{basalInfo.ifCureIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectYes">
-            是
-          </t-button>
-          <t-button class="{{basalInfo.ifCureIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectNo">
-            否
-          </t-button>
-        </view>
-      </view>
-
-      <view class="info-divider" wx:if="{{ifShow}}"></view>
-
-      <view wx:if="{{ifShow}}" class="horizontalLayout">
-        <view class="info-label">历史治疗每日胰岛素总量</view>
-        <input bindinput="cureTDIBindInput" value="{{basalInfo.cureTDI}}" type="digit" class="myInput2" />
-      </view>
-
-      <view class="info-divider" wx:if="{{ifShow}}"></view>
-
-      <view wx:if="{{ifShow}}" class="horizontalLayout">
-        <view class="info-label">血糖控制情况</view>
-        <picker bindchange="bgConBindPickerChange" value="{{basalInfo.bgConIndex}}" range="{{BGConArray}}" class="myInput">{{BGConArray[basalInfo.bgConIndex]}}</picker>
-      </view>
+    <view class="WelcomeBar">
+        <view class="hello">你好</view>
+        <view class="name">初始胰岛素剂量确定</view>
     </view>
-  </view>
 
-  <t-button bind:tap="oldCurePlanDecide" class="caculate-button">计算初始胰岛素剂量方案</t-button>
+    <view class="Card">
+        <view class="info-tag">基础信息</view>
+        <view class="info-item verticalLayout">
+            <view class="horizontalLayout">
+                <view class="info-label">体重(kg)</view>
+                <t-stepper defaultValue="{{basalInfo.bw}}" theme="outline" value="{{basalInfo.bw}}" bind:change="updateBW" />
+            </view>
 
-  <view class="Card" wx:if="{{showOld}}">
-    <view class="info-tag">初始胰岛素方案</view>
-    <view class="info-item verticalLayout">
-      <view class="horizontalLayout">
-        <view class="info-label">全天胰岛素总量(U)</view>
-        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldTDI)}}</text>
-      </view>
+            <view class="info-divider"></view>
 
-      <view class="info-divider"></view>
+            <view class="horizontalLayout">
+                <view class="info-label">年龄段</view>
+                <view class="info-picker">
+                    <view>{{ageGroup[basalInfo.ageIndex]}}</view>
+                    <picker bindchange="ageGroupBindPickerChange" value="{{basalInfo.ageIndex}}" range="{{ageGroup}}">
+                        <t-icon name="chevron-down" size="25px"></t-icon>
+                    </picker>
+                </view>
+            </view>
 
-      <view class="horizontalLayout">
-        <view class="info-label">全天基础胰岛素总量(U)</view>
-        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBasalTDI)}}</text>
-      </view>
+            <view class="info-divider"></view>
 
-      <view class="info-divider"></view>
+            <view class="horizontalLayout">
+                <view class="info-label">糖尿病类型</view>
+                <view class="info-picker">
+                    <view>{{diaTypeArray[basalInfo.diaTypeIndex]}}</view>
+                    <picker bindchange="diaTypeBindPickerChange" value="{{basalInfo.diaTypeIndex}}" range="{{diaTypeArray}}">
+                        <t-icon name="chevron-down" size="25px"></t-icon>
+                    </picker>
+                </view>
+            </view>
 
-      <view class="horizontalLayout">
-        <view class="info-label">全天餐时胰岛素总量(U)</view>
-        <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBolusTDI)}}</text>
-      </view>
+            <view class="info-divider"></view>
 
-      <view class="info-divider"></view>
+            <view class="horizontalLayout">
+                <view class="info-label">餐前目标血糖(mg/dL)</view>
+                <view class="info-range">
+                    <input bindinput="idealBGBindInput0" value="{{basalInfo.idealBG[0]}}" type="digit" class="info-input-bar" />
+                    <view>~</view>
+                    <input bindinput="idealBGBindInput1" value="{{basalInfo.idealBG[1]}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
 
-      <view class="verticalLayout small-width">
-        <view class="info-label left-label">全天各时段基础胰岛素注射率</view>
-        <view class="myTableRow">
-          <view class="th">时间段</view>
-          <view class="th">基础注射率</view>
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">餐后目标血糖(mg/dL)</view>
+                <view class="info-range">
+                    <input bindinput="idealBGBindInput2" value="{{basalInfo.idealBG[2]}}" type="digit" class="info-input-bar" />
+                    <view>~</view>
+                    <input bindinput="idealBGBindInput3" value="{{basalInfo.idealBG[3]}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">是否接受过治疗</view>
+                <view class="button-group">
+                    <t-button class="{{basalInfo.ifCureIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectYes">
+                        是
+                    </t-button>
+                    <t-button class="{{basalInfo.ifCureIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectNo">
+                        否
+                    </t-button>
+                </view>
+            </view>
+
+            <view class="info-divider" wx:if="{{ifShow}}"></view>
+
+            <view wx:if="{{ifShow}}" class="horizontalLayout">
+                <view class="info-label">历史治疗每日胰岛素总量</view>
+                <input bindinput="cureTDIBindInput" value="{{basalInfo.cureTDI}}" type="digit" class="myInput2" />
+            </view>
+
+            <view class="info-divider" wx:if="{{ifShow}}"></view>
+
+            <view wx:if="{{ifShow}}" class="horizontalLayout">
+                <view class="info-label">血糖控制情况</view>
+                <picker bindchange="bgConBindPickerChange" value="{{basalInfo.bgConIndex}}" range="{{BGConArray}}" class="myInput">{{BGConArray[basalInfo.bgConIndex]}}</picker>
+            </view>
         </view>
-        <view wx:for="{{pumpTimeSlice}}" wx:key="index">
-          <view class="myTableRow">
-            <view class="td">{{item}}</view>
-            <view class="td">{{filters.toFix1(oldInsulinPlan.oldPumpSlice[index])}}</view>
-          </view>
-        </view>
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="verticalLayout small-width">
-        <view class="info-label left-label">各餐前注射剂量</view>
-        <view class="myTableRow">
-          <view class="th">注射时间</view>
-          <view class="th">注射剂量</view>
-        </view>
-        <view class="myTableRow">
-          <view class="td">早餐前</view>
-          <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[0])}}</view>
-        </view>
-        <view class="myTableRow">
-          <view class="td">午餐前</view>
-          <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[1])}}</view>
-        </view>
-        <view class="myTableRow">
-          <view class="td">晚餐前</view>
-          <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[2])}}</view>
-        </view>
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="verticalLayout small-width">
-        <view class="info-label left-label">每日多次注射剂量【泵转针剂】</view>
-        <view class="myTableRow">
-          <view class="th">注射时间</view>
-          <view class="th">注射剂量</view>
-        </view>
-        <view class="myTableRow">
-          <view class="td">早餐前（速效）</view>
-          <view class="td">{{filters.toFix1(oldInjectPlan.morningBolus)}}</view>
-        </view>
-        <view class="myTableRow">
-          <view class="td">午餐前（速效）</view>
-          <view class="td">{{filters.toFix1(oldInjectPlan.afternoonBolus)}}</view>
-        </view>
-        <view class="myTableRow">
-          <view class="td">晚餐前（速效）</view>
-          <view class="td">{{filters.toFix1(oldInjectPlan.eveningBolus)}}</view>
-        </view>
-        <view class="myTableRow">
-          <view class="td">睡前（长效）</view>
-          <view class="td">{{filters.toFix1(oldInjectPlan.bedtimeBasal)}}</view>
-        </view>
-      </view>
     </view>
-  </view>
 
-  <t-button wx:if="{{showOld}}" bind:tap="saveTherapy" class="caculate-button">保存胰岛素剂量方案</t-button>
+    <t-button bind:tap="oldCurePlanDecide" class="caculate-button">计算初始胰岛素剂量方案</t-button>
+
+    <view class="Card" wx:if="{{showOld}}">
+        <view class="info-tag">初始胰岛素方案</view>
+        <view class="info-item verticalLayout">
+            <view class="horizontalLayout">
+                <view class="info-label">全天胰岛素总量(U)</view>
+                <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldTDI)}}</text>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">全天基础胰岛素总量(U)</view>
+                <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBasalTDI)}}</text>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">全天餐时胰岛素总量(U)</view>
+                <text decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBolusTDI)}}</text>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="verticalLayout small-width">
+                <view class="info-label left-label">全天各时段基础胰岛素注射率</view>
+                <view class="myTableRow">
+                    <view class="th">时间段</view>
+                    <view class="th">基础注射率</view>
+                </view>
+                <view wx:for="{{pumpTimeSlice}}" wx:key="index">
+                    <view class="myTableRow">
+                        <view class="td">{{item}}</view>
+                        <view class="td">{{filters.toFix1(oldInsulinPlan.oldPumpSlice[index])}}</view>
+                    </view>
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="verticalLayout small-width">
+                <view class="info-label left-label">各餐前注射剂量</view>
+                <view class="myTableRow">
+                    <view class="th">注射时间</view>
+                    <view class="th">注射剂量</view>
+                </view>
+                <view class="myTableRow">
+                    <view class="td">早餐前</view>
+                    <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[0])}}</view>
+                </view>
+                <view class="myTableRow">
+                    <view class="td">午餐前</view>
+                    <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[1])}}</view>
+                </view>
+                <view class="myTableRow">
+                    <view class="td">晚餐前</view>
+                    <view class="td">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[2])}}</view>
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="verticalLayout small-width">
+                <view class="info-label left-label">每日多次注射剂量【泵转针剂】</view>
+                <view class="myTableRow">
+                    <view class="th">注射时间</view>
+                    <view class="th">注射剂量</view>
+                </view>
+                <view class="myTableRow">
+                    <view class="td">早餐前（速效）</view>
+                    <view class="td">{{filters.toFix1(oldInjectPlan.morningBolus)}}</view>
+                </view>
+                <view class="myTableRow">
+                    <view class="td">午餐前（速效）</view>
+                    <view class="td">{{filters.toFix1(oldInjectPlan.afternoonBolus)}}</view>
+                </view>
+                <view class="myTableRow">
+                    <view class="td">晚餐前（速效）</view>
+                    <view class="td">{{filters.toFix1(oldInjectPlan.eveningBolus)}}</view>
+                </view>
+                <view class="myTableRow">
+                    <view class="td">睡前（长效）</view>
+                    <view class="td">{{filters.toFix1(oldInjectPlan.bedtimeBasal)}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <t-button wx:if="{{showOld}}" bind:tap="saveTherapy" class="caculate-button">保存胰岛素剂量方案</t-button>
 
 </view>

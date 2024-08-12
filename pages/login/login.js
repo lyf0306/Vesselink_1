@@ -112,7 +112,7 @@ Page({
             "wechatId": res.code,
           },
           success: (res) => { // 接口调用成功，获取token并缓存
-            console.log(res);
+            console.log(res);          
             if (res.statusCode == 200) {
               console.log('token',res.data.message.token);
               wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
