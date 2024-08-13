@@ -8,6 +8,7 @@ let sportChart;
 let sequence_length=10
 let energy = 0
 let get_energy_count = 0
+const get_energy_count_times = 5
 const url='https://ericwvi.site/bgmp/api/sport?Action=GetEnergy'
 
 function showHrData(xdata, ydata) {
@@ -126,7 +127,7 @@ Page({
         return // energy
     }
 
-    if (get_energy_count < 5) {
+    if (get_energy_count < get_energy_count_times) {
         get_energy_count += 1
         console.log("get_energy_count is not enough")
         return
@@ -149,7 +150,7 @@ Page({
         //   console.log("segment sucessfully:", res)
           if (res.data.code === 200) {
             let response_energy = res.data.message.energy
-            response_energy = parseFloat(energy) + response_energy / 60
+            response_energy = parseFloat(energy) + response_energy / 60 * get_energy_count_times
             energy = response_energy.toFixed(2)
             that.setData({
               energy:energy
