@@ -584,7 +584,9 @@ Component({
                 duration: 1000,
                 content: '饮食信息保存成功',
               });
-              wx.navigateBack();
+              setTimeout(function() {
+                wx.navigateBack();
+              }, 2000);  // 延时 2000 毫秒（2 秒）              
             },
             fail: (res) => {
               console.log("detailed diet information upload failed", res)
