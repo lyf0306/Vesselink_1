@@ -312,7 +312,6 @@ Component({
       const { dialogKey } = this.data;
       this.setData({ [dialogKey]: false });
     },
-
     segmentImg() {
       if (this.data.userInput === '') {
         console.log("input the comment first, please");
@@ -324,57 +323,47 @@ Component({
         this.showDialog("请先上传图片并选择食物数量");
         return;
       }
-      const {
-        protocol,
-        host
-      } = app.globalData;
+      const { protocol, host } = app.globalData;
       const segmentUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
       console.log(segmentUrl);
-
-      // 图片上传成功后进行图片识别
-      // this.data.imgId = JSON.parse(res.data).message;
+    
       console.log(this.data.imgId);
-      // // 显示
-      // wx.showLoading({
-      //   title: '识别中',
-      // });
-
-      // 计算每次 loading 的进度增量
-      var delay = 5000; // 一个动画的延时
-      var fps = 50; // 50ms更新一次进度条
+    
+      var delay = 5000; // 动画延时
+      var fps = 50; // 50ms 更新一次进度条
       var increment = 100 / this.data.imageNum / (delay / fps);
       var progress = 0;
-
-      // 定义更新进度条的函数
+    
+      // 标志位，用于跟踪 loading 状态
+      let loadingDestroyed = false;
+    
       function updateProgress() {
         progress += increment;
-        // 如果进度达到100%，则停止更新进度条
         if (progress >= 99) {
           clearInterval(interval);
           progress = 99;
         }
-        this.setData({
-          barPercentage: progress.toFixed(1)
-        });
+        if (!loadingDestroyed) {
+          this.setData({
+            barPercentage: progress.toFixed(1)
+          });
+        }
       }
-      // 循环遍历显示 loading
+    
       var interval = setInterval(updateProgress.bind(this), fps);
       for (var i = 1; i <= this.data.imageNum; i++) {
-        // 使用闭包来保存当前循环变量的值
         (function (index) {
-          // 延迟显示 loading，并设置标题
           setTimeout(function () {
-            wx.hideLoading(); // 先隐藏之前的 loading
-            wx.showLoading({
-              title: '识别食物' + index, // 根据当前循环变量设置标题
-            });
-          }.bind(this), (index - 1) * delay); // 每隔5秒显示一个标题
-        }.bind(this))(i); // 传入当前循环变量的值
+            if (!loadingDestroyed) {
+              wx.hideLoading(); // 先隐藏之前的 loading
+              wx.showLoading({
+                title: '识别食物' + index,
+              });
+            }
+          }.bind(this), (index - 1) * delay);
+        }.bind(this))(i);
       }
-      // wx.showToast({
-      //   title: '识别中',
-      //   icon: 'success',
-      // });  
+    
       wx.request({
         url: segmentUrl,
         method: 'POST',
@@ -388,21 +377,23 @@ Component({
         },
         success: (secondApiRes) => {
           console.log("segment sucessfully:", secondApiRes);
-          // 隐藏
           wx.hideLoading();
           this.setData({
             barPercentage: 0
-          })
-          // wx.hideToast();
+          });
+    
+          // 销毁loading
+          loadingDestroyed = true;
+    
           if (secondApiRes.data.code === 200) {
             this.data.segmentResults = secondApiRes.data.message.results;
             this.setData({
               segmentResults: secondApiRes.data.message.results,
               dietId: secondApiRes.data.message.dietId
-            })
+            });
             console.log(this.data.segmentResults);
             this.dealImg();
-
+    
           } else {
             console.log(secondApiRes.data.message);
           }
@@ -411,11 +402,116 @@ Component({
           console.log("segment failed:", secondApiError);
           this.setData({
             barPercentage: 0
-          })
+          });
           wx.hideLoading();
+          loadingDestroyed = true;
         }
       });
     },
+    
+    // segmentImg() {
+    //   if (this.data.userInput === '') {
+    //     console.log("input the comment first, please");
+    //     this.showDialog("请先填写餐食描述信息");
+    //     return;
+    //   }
+    //   if (this.data.imgId === '') {
+    //     console.log("upload the image first, please");
+    //     this.showDialog("请先上传图片并选择食物数量");
+    //     return;
+    //   }
+    //   const {
+    //     protocol,
+    //     host
+    //   } = app.globalData;
+    //   const segmentUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
+    //   console.log(segmentUrl);
+
+    //   // 图片上传成功后进行图片识别
+    //   // this.data.imgId = JSON.parse(res.data).message;
+    //   console.log(this.data.imgId);
+    //   // // 显示
+    //   // wx.showLoading({
+    //   //   title: '识别中',
+    //   // });
+
+    //   // 计算每次 loading 的进度增量
+    //   var delay = 5000; // 一个动画的延时
+    //   var fps = 50; // 50ms更新一次进度条
+    //   var increment = 100 / this.data.imageNum / (delay / fps);
+    //   var progress = 0;
+
+    //   // 定义更新进度条的函数
+    //   function updateProgress() {
+    //     progress += increment;
+    //     // 如果进度达到100%，则停止更新进度条
+    //     if (progress >= 99) {
+    //       clearInterval(interval);
+    //       progress = 99;
+    //     }
+    //     this.setData({
+    //       barPercentage: progress.toFixed(1)
+    //     });
+    //   }
+    //   // 循环遍历显示 loading
+    //   var interval = setInterval(updateProgress.bind(this), fps);
+    //   for (var i = 1; i <= this.data.imageNum; i++) {
+    //     // 使用闭包来保存当前循环变量的值
+    //     (function (index) {
+    //       // 延迟显示 loading，并设置标题
+    //       setTimeout(function () {
+    //         wx.hideLoading(); // 先隐藏之前的 loading
+    //         wx.showLoading({
+    //           title: '识别食物' + index, // 根据当前循环变量设置标题
+    //         });
+    //       }.bind(this), (index - 1) * delay); // 每隔5秒显示一个标题
+    //     }.bind(this))(i); // 传入当前循环变量的值
+    //   }
+    //   // wx.showToast({
+    //   //   title: '识别中',
+    //   //   icon: 'success',
+    //   // });  
+    //   wx.request({
+    //     url: segmentUrl,
+    //     method: 'POST',
+    //     header: {
+    //       "Content-Type": "application/json",
+    //       "x-api-key": wx.getStorageSync('token')
+    //     },
+    //     data: {
+    //       "sid": this.data.imgId,
+    //       "num": this.data.imageNum
+    //     },
+    //     success: (secondApiRes) => {
+    //       console.log("segment sucessfully:", secondApiRes);
+    //       // 隐藏
+    //       wx.hideLoading();
+    //       this.setData({
+    //         barPercentage: 0
+    //       })
+    //       // wx.hideToast();
+    //       if (secondApiRes.data.code === 200) {
+    //         this.data.segmentResults = secondApiRes.data.message.results;
+    //         this.setData({
+    //           segmentResults: secondApiRes.data.message.results,
+    //           dietId: secondApiRes.data.message.dietId
+    //         })
+    //         console.log(this.data.segmentResults);
+    //         this.dealImg();
+
+    //       } else {
+    //         console.log(secondApiRes.data.message);
+    //       }
+    //     },
+    //     fail: (secondApiError) => {
+    //       console.log("segment failed:", secondApiError);
+    //       this.setData({
+    //         barPercentage: 0
+    //       })
+    //       wx.hideLoading();
+    //     }
+    //   });
+    // },
     // 处理图片地址，便于轮播图播放
     dealImg() {
       const {

@@ -54,7 +54,7 @@
     <view class="card">
       <swiper current="{{currentImage}}" indicator-dots='true' indicator-color='#C4C4C4' indicator-active-color='#979797' indicator-type="expand" layout-type="transformer" transformer-type="scaleAndFade" bind:change="swiperChange" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" circular previous-margin="120rpx" 
 	next-margin="80rpx">
-        <swiper-item wx:for="{{swiperList}}" wx:for-item="imageUrl" wx:key="{{index}}">
+        <swiper-item wx:for="{{swiperList}}" wx:for-item="imageUrl" wx:key="index">
           <view class="swiper-image-container {{currentImage == index ? 'active': ''}}">
             <image src="{{imageUrl.value}}" mode="heightFix" />
           </view>
