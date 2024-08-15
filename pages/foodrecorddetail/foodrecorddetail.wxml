@@ -73,7 +73,7 @@
           <t-input placeholder="食物克数" borderless="{{true}}" style="{{customInputStyle}}" value="{{customFoodWeight[currentImage]}}" data-mode="customFoodWeight" bindchange="handleCustomInput" tips="{{customFoodWeightError[currentImage] ? '食物重量范围（0-2000）' : ''}}" suffix="克" t-class-tips="tips" />
         </view>
       </t-radio-group>
-      <t-button class="saveDietButton" block bind:tap="nutritionAnalysis">保存</t-button>
+      <t-button class="saveDietButton" block bind:tap="showDialog2" data-key="showConfirm">保存</t-button>
     </view>
   </view>
 </view>
@@ -92,3 +92,16 @@
 <t-date-time-picker title="选择时间" visible="{{secondVisible}}" mode="{{['null', 'second']}}" value="{{second}}" format="HH:mm:ss" bindchange="onConfirm" bindpick="onColumnChange" bindcancel="hidePicker" />
 <!-- 进度条 -->
 <t-progress color="#03975C" t-class="progressBar" theme="plump" percentage="{{barPercentage}}" wx:if="{{barPercentage>0}}" />
+
+<!-- 确认对话框 -->
+<t-dialog
+  visible="{{showConfirm}}"
+  title="保存食物"
+  content="请确认已经为每张图片匹配了食物类别；误差较大的数据已经完成了自定义食物操作"
+  confirm-btn="确定"
+  cancel-btn="取消"
+  bind:confirm="nutritionAnalysis"
+  bind:cancel="closeDialog2"
+  closeBtn
+  t-class="saveDialog"
+/>

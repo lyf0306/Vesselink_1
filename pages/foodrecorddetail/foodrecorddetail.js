@@ -40,6 +40,14 @@ Component({
     dialogVisibility: false,
     dialogContent: '',
 
+    // 确认保存对话框
+    confirmBtn: { content: '确定', variant: 'base' },
+    dialogKey: '',
+    showConfirm: false,
+    showWarnConfirm: false,
+    showTooLongBtnContent: false,
+    showMultiBtn: false,
+
     fileList: [],
     imageNum: 3,
     imgId: '', //上传图片的id
@@ -294,6 +302,17 @@ Component({
         dialogVisibility: false
       });
     },
+
+    showDialog2(e) {
+      const { key } = e.currentTarget.dataset;
+      this.setData({ [key]: true, dialogKey: key });
+    },
+
+    closeDialog2() {
+      const { dialogKey } = this.data;
+      this.setData({ [dialogKey]: false });
+    },
+
     segmentImg() {
       if (this.data.userInput === '') {
         console.log("input the comment first, please");
