@@ -298,3 +298,11 @@ image {
   flex: 1;
   /* 让输入框均分可用空间 */
 }
+
+.saveDialog{
+  background-color: #008B2F;
+  --td-dialog-close-color:#02571F;
+  /* --td-dialog-content-color:black; */
+  --td-dialog-title-color:#02571F;
+  --td-dialog-title-font-size:20px;
+}

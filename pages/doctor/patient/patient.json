@@ -1,3 +1,6 @@
 {
-    "usingComponents": {}
+    "usingComponents": {
+      "t-stepper": "tdesign-miniprogram/stepper/stepper",
+      "t-button": "tdesign-miniprogram/button/button"
+    }
 }

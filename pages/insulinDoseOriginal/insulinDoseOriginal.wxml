@@ -7,7 +7,7 @@
         <view class="name">初始胰岛素剂量确定</view>
     </view>
 
-    <view class="Card">
+    <!-- <view class="Card">
         <view class="info-tag">基础信息</view>
         <view class="info-item verticalLayout">
             <view class="horizontalLayout">
@@ -91,7 +91,7 @@
         </view>
     </view>
 
-    <t-button bind:tap="oldCurePlanDecide" class="caculate-button">计算初始胰岛素剂量方案</t-button>
+    <t-button bind:tap="oldCurePlanDecide" class="caculate-button">计算初始胰岛素剂量方案</t-button> -->
 
     <view class="Card" wx:if="{{showOld}}">
         <view class="info-tag">初始胰岛素方案</view>
