@@ -39,6 +39,14 @@
       <t-cell title="帮助与反馈" bindtap='goToHelpPage' hover arrow>
         <t-icon name="app" slot="left-icon" />
       </t-cell>
+      <view style="display: flex;">
+        <button size="mini" type="warn" plain="true" style="margin-bottom: 5rpx;" 
+            id="tb" bindtap="openTest" wx:if="{{!useTestData}}">使用测试数据</button>
+        <button size="mini" type="warn" plain="true" style="margin-bottom: 5rpx;" 
+            id="tb" bindtap="openTest" wx:else>停止测试数据</button>
+            
+        <text style="margin: 0 100rpx 0 -80rpx;">{{countdown}}</text>
+      </view>
     </view>
     <view class="log-out">
       <t-button class="log-out-button" t-class="external-class" theme="danger" variant="outline" block disabled="{{disabled}}" bindtap="logout">退出登录</t-button>

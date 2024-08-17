@@ -1,6 +1,7 @@
 // pages/userinfo/userinfo.js
 var app = getApp();
 
+var remainTime = 599
 
 Page({
 
@@ -11,7 +12,11 @@ Page({
         useravatar: undefined,
         username: undefined,
         role: undefined,
-        showDeveloping: false
+        showDeveloping: false,
+
+        useTestData: false,
+        countdown:'9:59'
+
     },
     changeDeveloping(e) {
         this.setData({
@@ -60,7 +65,55 @@ Page({
             url: '../login/login',
         });
     },
-
+    countdown(that){
+        var time = remainTime
+        var minute=Math.floor(time  / 60 );
+        var second=time  % 60
+        second<10?second='0'+second:'';
+        that.setData({
+            countdown : minute+':'+second
+        })
+        remainTime = time - 1
+        if (remainTime < 0 || !that.data.useTestData) {
+            that.setData({
+                useTestData: false,
+                countdown : '9:59'
+            })
+            remainTime = 599
+        }
+        if (that.data.useTestData) {
+            setTimeout(that.countdown, 1000, that);
+        }
+    },
+    openTest() {
+        const url = 'https://ericwvi.site/bgmp/api/user?Action=SetUseTestData'
+        let use = this.data.useTestData
+        console.log(use)
+        let that = this
+        wx.request({
+            url: url,
+            method: 'POST',
+            header: {
+            "Content-Type": "application/json",
+            "x-api-key": wx.getStorageSync('token')
+            },
+            data: {
+            "enable": !use
+            },
+            success: (res) => {
+                console.log(res.data);
+                if (res.data.code === 200) {
+                    that.setData({
+                        useTestData: !use
+                    })
+                    if (!use) {
+                        that.countdown(that)
+                    }
+                }
+            },
+            fail: () => {}
+        });
+    },
 
     /**
      * 生命周期函数--监听页面加载
