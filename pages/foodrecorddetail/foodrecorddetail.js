@@ -41,7 +41,10 @@ Component({
     dialogContent: '',
 
     // 确认保存对话框
-    confirmBtn: { content: '确定', variant: 'base' },
+    confirmBtn: {
+      content: '确定',
+      variant: 'base'
+    },
     dialogKey: '',
     showConfirm: false,
     showWarnConfirm: false,
@@ -113,19 +116,19 @@ Component({
     // 检查输入是否合理
     validateInputFormat(mode, input) {
       const trimmedInput = input.trim(); // 去除首尾空格
-  
+
       // 检查输入是否为空
       if (!trimmedInput) {
         return false;
       }
-  
+
       switch (mode) {
         case 'customFoodName':
           return this.validateFoodName(trimmedInput);
-  
+
         case 'customFoodWeight':
           return this.validateFoodWeight(trimmedInput);
-  
+
         default:
           return false;
       }
@@ -160,12 +163,12 @@ Component({
       }
       this.setData({
         [mode]: updatedFoodName, // 将用户输入的内容保存到 data 中
-        [`${mode}Error`]:updatedFoodNameError,
+        [`${mode}Error`]: updatedFoodNameError,
       });
-      console.log('customFoodWeight',this.data.customFoodName)
-      console.log('customFoodNameError',this.data.customFoodNameError)
-      console.log('customFoodWeight',this.data.customFoodWeight)
-      console.log('customFoodWeightError',this.data.customFoodWeightError)
+      console.log('customFoodWeight', this.data.customFoodName)
+      console.log('customFoodNameError', this.data.customFoodNameError)
+      console.log('customFoodWeight', this.data.customFoodWeight)
+      console.log('customFoodWeightError', this.data.customFoodWeightError)
     },
     showPicker(e) {
       const {
@@ -304,13 +307,22 @@ Component({
     },
 
     showDialog2(e) {
-      const { key } = e.currentTarget.dataset;
-      this.setData({ [key]: true, dialogKey: key });
+      const {
+        key
+      } = e.currentTarget.dataset;
+      this.setData({
+        [key]: true,
+        dialogKey: key
+      });
     },
 
     closeDialog2() {
-      const { dialogKey } = this.data;
-      this.setData({ [dialogKey]: false });
+      const {
+        dialogKey
+      } = this.data;
+      this.setData({
+        [dialogKey]: false
+      });
     },
     segmentImg() {
       if (this.data.userInput === '') {
@@ -323,20 +335,23 @@ Component({
         this.showDialog("请先上传图片并选择食物数量");
         return;
       }
-      const { protocol, host } = app.globalData;
+      const {
+        protocol,
+        host
+      } = app.globalData;
       const segmentUrl = `${protocol}://${host}/bgmp/api/diet?Action=SegRec`
       console.log(segmentUrl);
-    
+
       console.log(this.data.imgId);
-    
+
       var delay = 5000; // 动画延时
       var fps = 50; // 50ms 更新一次进度条
       var increment = 100 / this.data.imageNum / (delay / fps);
       var progress = 0;
-    
+
       // 标志位，用于跟踪 loading 状态
       let loadingDestroyed = false;
-    
+
       function updateProgress() {
         progress += increment;
         if (progress >= 99) {
@@ -349,7 +364,7 @@ Component({
           });
         }
       }
-    
+
       var interval = setInterval(updateProgress.bind(this), fps);
       for (var i = 1; i <= this.data.imageNum; i++) {
         (function (index) {
@@ -363,7 +378,7 @@ Component({
           }.bind(this), (index - 1) * delay);
         }.bind(this))(i);
       }
-    
+
       wx.request({
         url: segmentUrl,
         method: 'POST',
@@ -381,10 +396,10 @@ Component({
           this.setData({
             barPercentage: 0
           });
-    
+
           // 销毁loading
           loadingDestroyed = true;
-    
+
           if (secondApiRes.data.code === 200) {
             this.data.segmentResults = secondApiRes.data.message.results;
             this.setData({
@@ -393,7 +408,7 @@ Component({
             });
             console.log(this.data.segmentResults);
             this.dealImg();
-    
+
           } else {
             console.log(secondApiRes.data.message);
           }
@@ -408,7 +423,7 @@ Component({
         }
       });
     },
-    
+
     // segmentImg() {
     //   if (this.data.userInput === '') {
     //     console.log("input the comment first, please");
@@ -585,28 +600,52 @@ Component({
       const foods = []; // 选择的食物
       const customFoods = []; // 自定义食物
       for (var i = 0; i < segmentResults.length; i++) {
-        if(this.data.customFoodWeight[i] == undefined || this.data.customFoodWeight[i] == undefined){
+        if (this.data.customFoodWeight[i] == undefined || this.data.customFoodWeight[i] == undefined) {
           foods.push({
             food: segmentResults[i].food,
             region: segmentResults[i].region,
             name: segmentResults[i].top5[results[i]]
           })
-        }else{
+        } else {
           customFoods.push({
-            name:this.data.customFoodWeight[i],
-            weight:parseFloat(this.data.customFoodWeight[i])
+            name: this.data.customFoodWeight[i],
+            weight: parseFloat(this.data.customFoodWeight[i])
           })
+          // foods.push({
+          //   food: segmentResults[i].food,
+          //   region: segmentResults[i].region,
+          //   name: segmentResults[i].top5[Math.floor(Math.random() * 5)]
+          // })
+
+          function hashCode(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+              const char = str.charCodeAt(i);
+              hash = (hash << 5) - hash + char;
+              hash |= 0; // Convert to 32bit integer
+            }
+            return hash;
+          }
+          
+          const index = Math.abs(hashCode(this.data.customFoodWeight[i].toString())) % 5;
+          
+          foods.push({
+            food: segmentResults[i].food,
+            region: segmentResults[i].region,
+            name: segmentResults[i].top5[index]
+          });
+
         }
       }
 
-      console.log('foods',foods)
-      console.log('customFoods',customFoods)
+      console.log('foods', foods)
+      console.log('customFoods', customFoods)
 
       const {
         protocol,
         host
       } = app.globalData;
-      if(customFoods.length != 0){
+      if (customFoods.length != 0) {
         const requests = customFoods.map(food => {
           return new Promise((resolve, reject) => {
             wx.request({
@@ -628,7 +667,7 @@ Component({
             });
           });
         });
-        
+
         Promise.all(requests)
           .then(results => {
             console.log("All customFood upload successfully", results);
@@ -699,9 +738,9 @@ Component({
                 duration: 1000,
                 content: '饮食信息保存成功',
               });
-              setTimeout(function() {
+              setTimeout(function () {
                 wx.navigateBack();
-              }, 2000);  // 延时 2000 毫秒（2 秒）              
+              }, 2000); // 延时 2000 毫秒（2 秒）              
             },
             fail: (res) => {
               console.log("detailed diet information upload failed", res)
