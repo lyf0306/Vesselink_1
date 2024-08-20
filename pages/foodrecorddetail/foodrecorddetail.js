@@ -379,6 +379,8 @@ Component({
         }.bind(this))(i);
       }
 
+      console.log("imgNum",this.data.imageNum)
+
       wx.request({
         url: segmentUrl,
         method: 'POST',
@@ -629,6 +631,8 @@ Component({
           
           const index = Math.abs(hashCode(this.data.customFoodWeight[i].toString())) % 5;
           
+          console.log("hashCode",hashCode(this.data.customFoodWeight[i].toString()))
+
           foods.push({
             food: segmentResults[i].food,
             region: segmentResults[i].region,
