@@ -48,7 +48,13 @@
                 <ec-canvas class="ec-canvas" canvas-id="sugarChart" ec="{{ sugarChart }}"></ec-canvas>
             </view>
 
-            <view></view>
+            <view class="sugarTextBox">
+                <text class="sugarText">
+                    本周您测量了 <text class="sugarSumText">{{sugarData.sumTimes}}</text> 次血糖。其中，<text class="sugarNormalText">{{sugarData.normalTimes}}</text> 次正常，<text class="sugarHighText">{{sugarData.highTimes}}</text> 次偏高，<text class="sugarLowText">{{sugarData.lowTimes}}</text> 次偏低。 与上周相比，偏高血糖较多，建议您增加血糖测量次数，以监测高血糖。
+
+                    同时，建议您让医生及时了解您的血糖情况，以便及时调整治疗方案。
+                </text>
+            </view>
         </view>
 
         <view wx:if="{{showedModel==='food'}}" class="food">
@@ -89,9 +95,21 @@
 
                 </view>
             </view>
+
+            <view class="foodTextBox">
+                <text class="foodText">
+                    本周您记录了 <text class="foodBoldText">{{foodData.sumTimes}}</text> 的饮食。其中含 <text class="foodBoldText">{{foodData.threeTimes}}</text> 天三餐，<text class="foodBoldText">{{foodData.twoTimes}}</text> 天两餐，<text class="foodBoldText">{{foodData.oneTimes}}</text> 天一餐，<text class="foodBoldText">{{sData.snackTimes}}</text> 顿加餐。 与上周相比，偏高血糖较多，建议您增加血糖测量次数，以监测高血糖。
+
+                    同时，建议您让医生及时了解您的血糖情况，以便及时调整治疗方案。
+                </text>
+            </view>
         </view>
 
         <view wx:if="{{showedModel==='sport'}}">
         </view>
+        <!-- 解决tabbar遮挡问题 -->
+        <view style="position: relative; height: 100px;"></view>
     </view>
+
+
 </view>

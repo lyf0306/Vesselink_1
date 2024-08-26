@@ -29,8 +29,8 @@ let sugarChartOption = {
         left: '75%', //图例距离左的距离
         y: 'center', //图例上下居中
     },
-    color: ['#00D868', '#F19696', '#F9F06F'], //黄色FF82AB
-    series: [{
+    color: ['#00D868', '#F19696', '#ffca28'], //黄色FF82AB
+    series: [        {
         name: '血糖',
         type: 'pie',
         center: ["38%", "50%"], // 饼图左右、上下位置
@@ -41,37 +41,69 @@ let sugarChartOption = {
             borderColor: '#fff',
             borderWidth: 2
         },
-        labelLine: {
-
-            show: true,
-            showAbove: true,
-            length: 90, // 第一段指示线长度
-            length2: 10, //第二段指示线长度
-            lineStyle: {
-                color: ['#00D868', '#F19696', '#F9F06F'] // 指示线颜色  
-            },
-        },
         label: {
-            show: false,
-            position: 'outside',
-            fontSize: 10,
-            formatter: "{b}\n{c}次\n({d}%)",
-            padding: [0, -20],
+            show: true,
+            position: 'inside',
+            fontSize: 12,
+            fontWeight:'bold',
+            color:'#fff',
+            formatter: "{d}%",
         },
         labelLayout: {
-            verticalAlign: "bottom",
-            dy: -10,
+            verticalAlign: "center",
+
         },
         emphasis: {
-            scale :false,//是否开启选中放大
+            scale: false, //是否开启选中放大
             label: {
                 show: true,
-                fontSize: 14,
             },
         },
-
         data: sugarChartData
-    }]
+    },
+    // {
+    //         name: '血糖',
+    //         type: 'pie',
+    //         center: ["38%", "50%"], // 饼图左右、上下位置
+    //         radius: ['42.87%', '0.00%'], //外径、内径
+    //         avoidLabelOverlap: true,
+    //         itemStyle: {
+    //             borderRadius: [0, 0, 5, 5],
+    //             borderColor: '#fff',
+    //             borderWidth: 2
+    //         },
+    //         labelLine: {
+
+    //             show: true,
+    //             length: 90, // 第一段指示线长度
+    //             length2: 10, //第二段指示线长度
+    //             lineStyle: {
+    //                 color: ['#00D868', '#F19696', '#F9F06F'] // 指示线颜色  
+    //             },
+    //         },
+    //         label: {
+    //             show: false,
+    //             position: 'outside',
+    //             fontSize: 10,
+    //             formatter: "{b}\n{c}次\n({d}%)",
+    //             padding: [0, -20],
+    //         },
+    //         labelLayout: {
+    //             verticalAlign: "bottom",
+    //             dy: -10,
+    //         },
+    //         emphasis: {
+    //             scale: false, //是否开启选中放大
+    //             label: {
+    //                 show: true,
+    //                 fontSize: 14,
+    //             },
+    //         },
+
+    //         data: sugarChartData
+    //     },
+
+    ]
 }
 
 function initSugarChart(canvas, width, height, dpr) {
@@ -139,10 +171,10 @@ let foodChartOption = {
         axisTick: {
             show: true,
             inside: true //刻度内置
-          },
-          splitLine:{ //网格线
-            show:true
-          },
+        },
+        splitLine: { //网格线
+            show: true
+        },
     },
     yAxis: {
         type: 'value',
@@ -157,19 +189,19 @@ let foodChartOption = {
     },
     series: [{
             name: "蛋白质",
-            data: [0, 0, 0, 0, 20, 0,5],
+            data: [0, 0, 0, 0, 20, 0, 5],
             type: 'line',
             smooth: false, //
         },
         {
             name: "碳水",
-            data: [10, 10, 10, 10, 25, 0,6],
+            data: [10, 10, 10, 10, 25, 0, 6],
             type: 'line',
             smooth: false, //
         },
         {
             name: "脂肪",
-            data: [5, 5, 5, 5, 20, 30,60],
+            data: [5, 5, 5, 5, 20, 30, 60],
             type: 'line',
             smooth: false, //
         }
@@ -199,7 +231,20 @@ Page({
         foodChart: {
             onInit: initFoodChart
         },
-        showedModel: "sugar"
+        showedModel: "sugar",
+        sugarData: {
+            sumTimes: 2,
+            normalTimes: 1,
+            highTimes: 1,
+            lowTimes: 0,
+        },
+        foodData: {
+            sumTimes: 7,
+            threeTimes: 3,
+            twoTimes: 3,
+            oneTimes: 1,
+            snackTimes: 3
+        }
     },
     modelChange(e) {
         var model = e.currentTarget.dataset.model;
