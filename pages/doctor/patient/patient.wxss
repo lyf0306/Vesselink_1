@@ -255,3 +255,20 @@
 .td {
   background-color: rgba(3, 151, 92, 0.10);
 }
+
+
+.subTitleText{
+    width: 90%;
+    margin: 10px 10px;
+    color: #02571F;
+    font-family: Poppins;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: 0px;
+    text-align: left;
+}
+.patientSugar{
+    width: 90%;
+    height: 100%;
+}

@@ -1,7 +1,8 @@
 <!--pages/bloodsugar/bloodsugar.wxml-->
+
+
 <view class="box">
 
-    <wxs src="bloodsugar.wxs" module="tools" />
 
     <view class="helloText">你好</view>
     <view class="pageText">血糖仪表盘</view>
@@ -10,70 +11,7 @@
     <t-tab-panel wx:for="{{dateList}}" wx:key="index" class="date-item" label="{{dateList[index].date}}" value="{{index}}" />
 </t-tabs> -->
 
-    <view class="dateBar">
-        <view wx:for="{{7}}" wx:key="index" class="thisWeek {{thisWeekSelectedIndex === index ? 'weekDateSelected' : ''}} " bind:tap="onWeekDateClick" data-index="{{index}}">
-            <view class="weekDay">{{weekDay[thisWeekDate[index].day]}}</view>
-            <view class="weekDate">{{thisWeekDate[index].date}}</view>
-        </view>
-        <view class="arrowBox" bind:tap="onShowCalendarChange">
-            <view class="upArrow" wx:if="{{showCalendar}}">
-                <image class="arrowPic" src="/static/icon/arrow_up.png"></image>
-            </view>
-            <view class="downArrow" wx:if="{{!showCalendar}}">
-                <image class="arrowPic" src="/static/icon/arrow_down.png"></image>
-            </view>
-        </view>
-    </view>
-
-    <view class="calendarBox" hidden="{{!showCalendar}}">
-        <!-- <WeCalendar class="calendar" wx:if="{{showCalendar}}" markCalendarList="{{markCalendarList}}" isToday="{{false}}"  weekLayer="{{3}}"  bind:onRangeDate="onRangeDate" bind:onSelect="onSelect" /> -->
-        <my-calendar bind:dateChange="dateChange" bind:monthChange="monthChange" bind:yearChange="yearChange" defaultDate="{{selectedCalendarDate}}" spot="{{markCalendarList}}"></my-calendar>
-    </view>
-
-    <view class="uploadBox">
-        <t-button theme="primary" bind:tap="onGoUploadClick" class="uploadPageButton">上传数据</t-button>
-    </view>
-
-    <!-- <t-picker visible="{{pickerVisible}}" value="{{defaultDate}}" data-key="date" title="选择时间" cancelBtn="取消" confirmBtn="确认" usingCustomNavbar bindchange="onPickerChange" bindpick="onColumnChange" bindcancel="onPickerCancel">
-        <t-picker-item options="{{years}}"></t-picker-item>
-        <t-picker-item options="{{months}}"></t-picker-item>
-        <t-picker-item options="{{days}}"></t-picker-item>
-    </t-picker> -->
-
-    <view class="line-display">
-        <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
-    </view>
-
-
-
-
-    <!-- <view wx:for="{{existedData}}" wx:key="index" class="bloodSugarItem">
-    <view class="bloodSugarTime">
-        {{tools.transToHourMinute(item.value[0])}}
-    </view>
-    <view class="bloodSugarProgress">
-        注意percentage取值范围0-100
-        <t-progress percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}" color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
-    </view>
-</view> -->
-    <t-divider class="showNoExistedNote" wx:if="{{showNoExistedNote}}" content="当前日期无数据" />
-    <t-divider class="predictNote" content="{{showPredictNote?'*下方条目为预测的未来血糖值，仅供参考':'本日无预测数据'}}" />
-
-    <view class="predictedBloodSugarBox">
-        <view wx:if="{{showPredictNote}}" class="predictTitle">
-            <view class="timeTitle">时间</view>
-            <view class="valueTitle">预测血糖值mmol/L</view>
-        </view>
-        <view wx:for="{{predictedData}}" wx:key="index" class="predictedBloodSugarItem">
-            <view class="bloodSugarTime">
-                {{tools.transToHourMinute(item.value[0])}}
-            </view>
-            <view class="bloodSugarProgress">
-                <!-- 注意percentage取值范围0-100 -->
-                <t-progress percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}" color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
-            </view>
-        </view>
-    </view>
+    <calendar-sugar-patient showUploadBox="true" showPredictBox="true"> </calendar-sugar-patient>
 
 </view>
 <!-- 解决tabbar遮挡问题 -->

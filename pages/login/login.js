@@ -119,6 +119,10 @@ Page({
               this.getUserInfo();
               wx.removeStorageSync('role')
               wx.setStorageSync('role', "doctor");
+              if (!wx.getStorageSync("visitedPatients")) {
+                  console.log(wx.getStorageSync("visitedPatients"))
+                wx.setStorageSync('visitedPatients', []);
+              }
               setTimeout(() => {
                 wx.switchTab({
                   url: '/pages/doctor/home/home',

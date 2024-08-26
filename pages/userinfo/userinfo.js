@@ -39,10 +39,10 @@ Page({
         })
     },
     goToReportPage: function () {
-        this.setData({
-            showDeveloping:true
-        })
-        return
+        // this.setData({
+        //     showDeveloping:true
+        // })
+        // return
         wx.navigateTo({
             url: '../report/report',
         })

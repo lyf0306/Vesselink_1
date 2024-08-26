@@ -1,0 +1,292 @@
+/* components/calendar-sugar/calendar-sugar.wxss */
+.uploadBox {
+    text-align: center;
+}
+
+.dateBar {
+    width: 100%;
+    display: inline-block;
+    text-align: center;
+    margin-bottom: 10px ;
+}
+
+.upArrow {
+    display: inline-block;
+    width: 15px;
+    height: 50pxpx;
+    margin-top: 2px;
+    /* border-top: 1px solid rgb(0, 0, 0);
+    border-left: 1px solid rgb(0, 0, 0);
+    transform: rotate(45deg); */
+    text-align: center;
+    line-height: 50px;
+}
+
+.downArrow {
+    display: inline-block;
+    width: 15px;
+    height: 50px;
+    margin-top: 2px;
+    /* border-bottom: 1px solid rgb(0, 0, 0);
+    border-right: 1px solid rgb(0, 0, 0);
+    transform: rotate(45deg); */
+    text-align: center;
+    line-height: 50px;
+}
+
+.arrowPic {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    line-height: 50px;
+}
+
+.arrowBox {
+    width: 5%;
+    height: 50px;
+    display: inline-block;
+    background-color: white;
+    font-size: 13px;
+    text-align: center;
+    vertical-align: top;
+    /*让箭头和其他weekbox对齐*/
+    line-height: 50px;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.thisWeek {
+    width: 10%;
+    height: 50px;
+    display: inline-block;
+    background-color: white;
+    text-align: center;
+    margin: 5px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.weekDay {
+    height: 20px;
+    color: rgba(40, 51, 47, 0.5);
+    font-family: Poppins;
+    font-size: 10px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    text-align: center;
+}
+
+.weekDate {
+    height: 30px;
+    color: rgb(40, 51, 47);
+    font-family: Poppins;
+    line-height: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0px;
+    text-align: center;
+}
+
+.calendarBox {
+    border-radius: 20px;
+    /* 根据需要设置缩放比例 */
+    transform: scale(0.94);
+    /* 设置缩放的原点 */
+    transform-origin: center;
+    /* 超出圆角边界的部分隐藏 */
+    overflow: hidden;
+}
+
+.weekDateSelected {
+    background-color: rgb(0, 167, 101);
+}
+
+.weekDateSelected .weekDay {
+    color: white;
+}
+
+.weekDateSelected .weekDate {
+    color: white;
+}
+
+.number-display {
+    margin: 40rpx;
+    margin-top: 55rpx;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    height: 530rpx;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3%;
+}
+
+.value {
+    font-size: 70rpx;
+    font-weight: bold;
+    /* color: #56B37F; */
+}
+
+.unit {
+    font-size: 25rpx;
+    margin-left: 13rpx;
+}
+
+.top-circle {
+    position: absolute;
+    left: 50%;
+    top: 55rpx;
+    height: 75rpx;
+    width: 600rpx;
+    font-weight: bold;
+    font-size: 12.5rpx;
+    transform: translate3d(-50%, -50%, 0);
+    background-color: rgb(255, 121, 43);
+    border-radius: 15rpx;
+    color: rgb(247, 247, 247);
+    font-family: "宋体";
+}
+
+.top-circle-text {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate3d(-50%, -50%, 0);
+    font-size: 30rpx;
+}
+
+.bottom-circle {
+    display: flex;
+    position: absolute;
+    top: 480rpx;
+    background-color: rgb(230, 227, 227);
+    font-size: 27rpx;
+    height: 53rpx;
+    width: 420rpx;
+    border-radius: 16rpx;
+    align-items: center;
+    /**子view垂直居中*/
+    /* vertical-align: center; *垂直居中 */
+    flex-direction: row;
+    /*子view排列方式row--水平 column--垂直*/
+    justify-content: center;
+    /* 内容居中 */
+}
+
+.bottom-circle-tex {
+    display: flex;
+}
+
+.circle {
+    position: absolute;
+    left: 50%;
+    top: 263rpx;
+    transform: translate3d(-50%, -50%, 0);
+}
+
+.text {
+    position: absolute;
+    left: 50%;
+    top: 265rpx;
+    transform: translate3d(-50%, -50%, 0);
+}
+
+.add-record {
+    position: absolute;
+    top: 370rpx;
+}
+
+.line-display {
+    margin: 30rpx 20rpx 60rpx 20rpx;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    height: 500rpx;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3%;
+}
+
+.ec-canvas {
+    margin-top: 70rpx;
+    padding-top: 20px;
+    width: 100%;
+    height: 650rpx;
+    /* background-color: #6dd4ee; */
+}
+
+.bloodSugarItem,
+.predictedBloodSugarItem {
+    height: 35px;
+}
+
+.predictedBloodSugarBox {
+    padding-bottom: 100rpx;
+}
+
+.predictTitle {
+    width: 100%;
+    margin: 10px 0;
+    display: inline-block;
+    position: relative;
+    color: rgb(121, 134, 146);
+    font-family: Barlow;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 17px;
+    letter-spacing: 0%;
+    text-align: center;
+}
+
+.predictTitle .timeTitle{
+    width: 10%;
+    display: inline-block;
+}
+.predictTitle .valueTitle{
+    width: 78%;
+    display: inline-block;
+}
+
+.bloodSugarTime {
+    width: 22%;
+    display: inline-block;
+    text-align: center;
+    /* background-color: aquamarine; */
+}
+
+.bloodSugarProgress {
+    width: 70%;
+    display: inline-block;
+    text-align: center;
+
+    /* background-color:burlywood; */
+}
+
+.uploadWay {
+    display: flex;
+    margin-top: 30rpx;
+    margin-bottom: 30rpx;
+    justify-content: space-around;
+
+}
+
+.picker-button {
+    width: 94%;
+
+}
+
+.picker-box {
+    display: flex;
+    justify-content: space-around;
+    margin: auto;
+}
+
+.uploadPageButton {
+    width: 94%;
+    margin: 10px auto;
+    /* display: block; */
+    text-align: center;
+    border-radius: 10px;
+    --td-button-primary-bg-color: rgb(3, 151, 92);
+}

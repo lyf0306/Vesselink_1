@@ -37,6 +37,11 @@ page {
     text-align: left;
 }
 
+.collect-icon{
+    margin: 0 3px;
+    transform:scale(1.5);
+}
+
 .subTitleText {
     margin: 10px 0px;
     color: rgba(40, 51, 47, 0.5);
@@ -48,14 +53,28 @@ page {
     text-align: left;
 }
 
+
+.searchBox{
+    position: relative;
+    width: 100%;
+    /* 遮罩层z-index是11000 */
+    z-index: 11001;
+}
 .search {
+    position: relative;
     border-radius: 10px;
     overflow: hidden;
 }
-.myPatientBox{
+.visitedPatientBox , .searchedPatientBox , .collectedPatientBox{
     border-radius: 10px;
     overflow: hidden;
 }
+
+.searchedPatientBox{
+    margin-top: 10px;
+}
+
+
 
 .cell {
     display: block;
