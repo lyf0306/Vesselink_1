@@ -1,2 +1,97 @@
 <!--pages/report/report.wxml-->
-<text>pages/report/report.wxml</text>
+
+<view class="pageBox">
+    <view class="title">
+        <view class="logoBox">
+            <image class="logo" src="/static/login/logo2.png" mode='aspectFit' />
+        </view>
+        <view class="text">
+            <view class=" app-name">VesseLink</view>
+            <view class=" page-name">周报数据</view>
+        </view>
+        <view class="date-range">2024年 8.12-8.18</view>
+    </view>
+    <view class="main">
+        <view class="button-group">
+            <t-button class="{{showedModel==='sugar'?'selected' :'notSelected'}}" data-model="sugar" bind:tap="modelChange">血糖</t-button>
+            <t-button class="{{showedModel==='food'? 'selected' :'notSelected'}}" data-model="food" bind:tap="modelChange">饮食</t-button>
+            <t-button class="{{showedModel==='sport'? 'selected' :'notSelected'}}" data-model="sport" bind:tap="modelChange">运动</t-button>
+        </view>
+
+        <view wx:if="{{showedModel=='sugar'}}" class="sugar">
+            <view class="sugarTable">
+                <view class="tr-sugar ">
+                    <view class="th-sugar headCol-sugar timeHead">时间(h)</view>
+                    <view class="th-sugar headRow-sugar">0-3</view>
+                    <view class="th-sugar headRow-sugar">3-6</view>
+                    <view class="th-sugar headRow-sugar">6-9</view>
+                    <view class="th-sugar headRow-sugar">9-12</view>
+                    <view class="th-sugar headRow-sugar">12-15</view>
+                    <view class="th-sugar headRow-sugar">15-18</view>
+                    <view class="th-sugar headRow-sugar">18-21</view>
+                    <view class="th-sugar headRow-sugar">21-24</view>
+                </view>
+                <view class="tr-sugar">
+                    <view class="td-sugar headCol-sugar">8/12</view>
+                    <view class="td-sugar"></view>
+                    <view class="td-sugar"></view>
+                    <view class="td-sugar"></view>
+                    <view class="td-sugar"></view>
+                    <view class="td-sugar"></view>
+                    <view class="td-sugar"></view>
+                    <view class="td-sugar"></view>
+                    <view class="td-sugar"></view>
+                </view>
+            </view>
+
+            <view class="sugarChartContainer">
+                <ec-canvas class="ec-canvas" canvas-id="sugarChart" ec="{{ sugarChart }}"></ec-canvas>
+            </view>
+
+            <view></view>
+        </view>
+
+        <view wx:if="{{showedModel==='food'}}" class="food">
+            <view class="foodChartContainer">
+                <ec-canvas class="ec-canvas" canvas-id="foodChart" ec="{{ foodChart }}"></ec-canvas>
+            </view>
+
+            <view class="foodTable">
+                <view class="tr-food">
+                    <view class="th-food">加餐</view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food recorded-food">2</view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                </view>
+                <view class="tr-food">
+                    <view class="th-food">晚餐</view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                    <view class="td-food"></view>
+                </view>
+                <view class="tr-food">
+                    <view class="th-food"></view>
+                    <view class="th-food headRow-food">12</view>
+                    <view class="th-food headRow-food">13</view>
+                    <view class="th-food headRow-food">14</view>
+                    <view class="th-food headRow-food">15</view>
+                    <view class="th-food headRow-food">16</view>
+                    <view class="th-food headRow-food">17</view>
+                    <view class="th-food headRow-food">18</view>
+
+                </view>
+            </view>
+        </view>
+
+        <view wx:if="{{showedModel==='sport'}}">
+        </view>
+    </view>
+</view>

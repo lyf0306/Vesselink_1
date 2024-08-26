@@ -1,0 +1,63 @@
+<!--components/calendar-sugar/calendar-sugar.wxml-->
+
+<wxs src="calendar-sugar-patient.wxs" module="tools" />
+
+<view class="dateBar">
+    <view wx:for="{{7}}" wx:key="index" class="thisWeek {{thisWeekSelectedIndex === index ? 'weekDateSelected' : ''}} " bind:tap="onWeekDateClick" data-index="{{index}}">
+        <view class="weekDay">{{weekDay[thisWeekDate[index].day]}}</view>
+        <view class="weekDate">{{thisWeekDate[index].date}}</view>
+    </view>
+    <view class="arrowBox" bind:tap="onShowCalendarChange">
+        <view class="upArrow" wx:if="{{showCalendar}}">
+            <image class="arrowPic" src="/static/icon/arrow_up.png"></image>
+        </view>
+        <view class="downArrow" wx:if="{{!showCalendar}}">
+            <image class="arrowPic" src="/static/icon/arrow_down.png"></image>
+        </view>
+    </view>
+</view>
+
+<view class="calendarBox" hidden="{{!showCalendar}}">
+    <my-calendar bind:dateChange="dateChange" bind:monthChange="monthChange" bind:yearChange="yearChange" defaultDate="{{selectedCalendarDate}}" spot="{{markCalendarList}}"></my-calendar>
+</view>
+
+<view class="uploadBox" wx:if="{{showUploadBox}}">
+    <t-button theme="primary" bind:tap="onGoUploadClick" class="uploadPageButton">上传数据</t-button>
+</view>
+
+
+<view class="line-display">
+    <ec-canvas class="ec-canvas" id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+</view>
+
+
+<view wx:if="{{showPredictBox}}">
+
+    <!-- <view wx:for="{{existedData}}" wx:key="index" class="bloodSugarItem">
+    <view class="bloodSugarTime">
+        {{tools.transToHourMinute(item.value[0])}}
+    </view>
+    <view class="bloodSugarProgress">
+        注意percentage取值范围0-100
+        <t-progress percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}" color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
+    </view>
+</view> -->
+    <t-divider class="showNoExistedNote" wx:if="{{showNoExistedNote}}" content="当前日期无数据" />
+    <t-divider class="predictNote" content="{{showPredictNote?'*下方条目为预测的未来血糖值，仅供参考':'本日无预测数据'}}" />
+
+    <view class="predictedBloodSugarBox">
+        <view wx:if="{{showPredictNote}}" class="predictTitle">
+            <view class="timeTitle">时间</view>
+            <view class="valueTitle">预测血糖值mmol/L</view>
+        </view>
+        <view wx:for="{{predictedData}}" wx:key="index" class="predictedBloodSugarItem">
+            <view class="bloodSugarTime">
+                {{tools.transToHourMinute(item.value[0])}}
+            </view>
+            <view class="bloodSugarProgress">
+                <!-- 注意percentage取值范围0-100 -->
+                <t-progress percentage="{{(item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100}}" color="{{ tools.getDynamicColor((item.value[1]-bloodSugarMin)/(bloodSugarMax-bloodSugarMin)*100) }}" stroke-width="10" label="{{item.value[1] +''}}" />
+            </view>
+        </view>
+    </view>
+</view>

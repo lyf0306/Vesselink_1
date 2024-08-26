@@ -19,6 +19,7 @@
         "pages/insulinDoseAdjust/insulinDoseAdjust",
         "pages/dataupload/dataupload",
         "pages/firstLogin/firstLogin"
+
     ],
     "tabBar": {
         "custom": true,

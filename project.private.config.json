@@ -9,6 +9,13 @@
         "miniprogram": {
             "list": [
                 {
+                    "name": "pages/report/report",
+                    "pathName": "pages/report/report",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
                     "name": "pages/bloodsugar/bloodsugar",
                     "pathName": "pages/bloodsugar/bloodsugar",
                     "query": "",

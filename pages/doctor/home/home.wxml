@@ -1,50 +1,58 @@
 <!--pages/doctor/home/home.wxml-->
+<wxs src="home.wxs" module="tools" />
+
 <view class="box">
 
-    <!-- <t-tabs defaultValue="{{0}}" value="{{tabIndex}}" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs">
-        <t-tab-panel label="患者管理" value="0" />
-        <t-tab-panel label="所有患者" value="1" />
-    </t-tabs> -->
     <view>
         <view class="helloText">你好</view>
         <view class="pageText">主页</view>
     </view>
-    <view class="subTitleText">最近管理的患者</view>
-    <view class="subTitleText">查找</view>
-    <t-search class="search" model:value="{{value}}" placeholder="搜索或添加患者（暂不可用）" />
-    <view class="subTitleText">我的患者</view>
 
-
-    <view wx:if="{{tabIndex==0}}" class="myPatientBox">
-        <t-cell data-id="6" title="测试患者" bind:tap="goPatient" note="查看详情" hover arrow>
+    <view class="subTitleText">最近管理</view>
+    <view  class="visitedPatientBox">
+        <t-cell data-id="6" title="测试患者" data-index="0" data-title="allPatients" bind:tap="goPatient" note="查看详情" hover arrow left-icon="/static/icon/collected.png">
         </t-cell>
 
-        <t-cell wx:for="{{selectedPatients}}" wx:key="index" data-id="{{index}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>
-        </t-cell>
-    </view>
-
-    <view wx:if="{{tabIndex==1}}">
-        <t-search class="search" model:value="{{value}}" placeholder="搜索或添加患者（暂不可用）" />
-
-
-
-        <view class="patientItem" wx:for="{{allPatients}}" wx:key="index">
-            <view class="cell">
-                <t-cell title="{{item.username}}">
-
-                    <!-- <t-switch defaultValue="{{false}}" slot="note" /> -->
-
-                </t-cell>
+        <t-cell wx:for="{{visitedPatients}}" wx:key="index" data-index="{{index}}" data-title="visitedPatients" data-id="{{item.id}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>
+            <!-- bind换成catch阻止事件冒泡，防止触发goPatient事件 -->
+            <view class="collect-icon" data-title="visitedPatients" data-index="{{index}}" data-id="{{item.id}}" catch:tap="collectChange" slot="left-icon">
+                <t-icon name="{{tools.isCollected(collectedPatientsIdList,item.id) ? '/static/icon/collected.png' : '/static/icon/notcollected.png'}}" />
             </view>
-            <t-button class="button" theme="light" size="large" data-index="{{index}}" bind:tap="buttonClick" disabled="{{item.selected}}">{{item.selected?'已添加':'添加'}}</t-button>
-        </view>
-
+        </t-cell>
     </view>
-    <t-dialog visible="{{showConfirm}}" title="确认信息" content="您是否要 {{patientNameAdding}} 添加到您的患者管理列表" confirm-btn="确认" cancel-btn="取消" bind:confirm="confirmDialog" bind:cancel="cancelDialog" />
 
-    <!-- <t-loading theme="circular" size="100rpx" text="加载中..." layout="vertical" class="loading" /> -->
+    <view class="subTitleText">查找</view>
+    <view class="searchBox">
+        <t-search class="search" placeholder="搜索患者" value="{{searchValue}}" bind:focus="focusHandle" action="{{actionText}}" bind:action-click="actionHandle" bind:blur="blurHandle" bind:change="searchHandle" bind:clear="clearHandle" />
+    </view>
+    <view class="searchedPatientBox">
+        <t-cell wx:for="{{searchedPatients}}" wx:key="index" data-index="{{index}}" data-title="searchedPatients" data-id="{{item.id}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>
+            <!-- bind换成catch阻止事件冒泡，防止触发goPatient事件 -->
+            <view class="collect-icon" data-title="searchedPatients" data-index="{{index}}" data-id="{{item.id}}" catch:tap="collectChange" slot="left-icon">
+                <t-icon name="{{tools.isCollected(collectedPatientsIdList,item.id) ? '/static/icon/collected.png' : '/static/icon/notcollected.png'}}" />
+            </view>
+        </t-cell>
+    </view>
+
+    <view class="subTitleText">收藏</view>
+    <view class="collectedPatientBox">
+        <t-cell data-id="6" title="测试患者" data-index="0" data-title="allPatients" title="测试患者" bind:tap="goPatient" note="查看详情" hover arrow left-icon="/static/icon/collected.png">
+        </t-cell>
+
+        <t-cell wx:for="{{collectedPatients}}" wx:key="index" data-index="{{index}}" data-title="collectedPatients" data-id="{{item.id}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>
+            <!-- bind换成catch阻止事件冒泡，防止触发goPatient事件 -->
+            <view class="collect-icon" data-title="collectedPatients" data-index="{{index}}" data-id="{{item.id}}" catch:tap="collectChange" slot="left-icon">
+                <t-icon name="{{tools.isCollected(collectedPatientsIdList,item.id) ? '/static/icon/collected.png' : '/static/icon/notcollected.png'}}" />
+            </view>
+        </t-cell>
+    </view>
+
+    <t-dialog visible="{{showCollectedAddDialog}}" title="确认信息" content="您是否要 {{patientNameAdding}} 添加到您的患者管理列表" confirm-btn="确认" cancel-btn="取消" bind:confirm="collectedAddDialogConfirm" bind:cancel="collectedAddDialogCancel" />
+
+    <t-dialog visible="{{showCollectedDeleteDialog}}" title="确认信息" content="您是否要将 {{patientNameDeleting}} 从您的患者收藏列表删除" confirm-btn="确认" cancel-btn="取消" bind:confirm="collectedDeleteDialogConfirm" bind:cancel="collectedDeleteDialogCancel" />
+
     <t-message id="t-message" />
-
+    <t-overlay visible="{{overlayVisible}}" bind:click="handleOverlayClick" />
 </view>
 
 <!-- <developing showDeveloping="{{showDeveloping}}" bind:changeDeveloping="changeDeveloping">

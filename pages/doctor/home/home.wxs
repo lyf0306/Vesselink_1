@@ -1,0 +1,12 @@
+function isCollected(idList,id){
+    for(var i=0;i<idList.length;i++ ){
+        if(idList[i]===id)
+        return true;
+    }
+    return false;
+}
+
+module.exports = {
+    isCollected: isCollected
+};
+
