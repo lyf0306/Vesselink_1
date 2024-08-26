@@ -140,6 +140,10 @@
     font-size: 10px;
 }
 
+.timeHead{
+    color: white;
+}
+
 .sugarChartContainer {
     margin-top: -80px;
     padding: 0;

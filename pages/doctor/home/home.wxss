@@ -58,7 +58,7 @@ page {
     position: relative;
     width: 100%;
     /* 遮罩层z-index是11000 */
-    z-index: 11001;
+    /* z-index: 11001; */
 }
 .search {
     position: relative;

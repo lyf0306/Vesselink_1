@@ -21,7 +21,7 @@
         <view wx:if="{{showedModel=='sugar'}}" class="sugar">
             <view class="sugarTable">
                 <view class="tr-sugar ">
-                    <view class="th-sugar headCol-sugar">时间(h)</view>
+                    <view class="th-sugar headCol-sugar timeHead">时间(h)</view>
                     <view class="th-sugar headRow-sugar">0-3</view>
                     <view class="th-sugar headRow-sugar">3-6</view>
                     <view class="th-sugar headRow-sugar">6-9</view>

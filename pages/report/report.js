@@ -135,7 +135,14 @@ let foodChartOption = {
         data: ['12', '13', '14', '15', '16', '17', '18'],
         axisLine: {
             onZero: true
-        }
+        },
+        axisTick: {
+            show: true,
+            inside: true //刻度内置
+          },
+          splitLine:{ //网格线
+            show:true
+          },
     },
     yAxis: {
         type: 'value',
@@ -145,7 +152,8 @@ let foodChartOption = {
             symbol: ['none', 'arrow'],
             symbolSize: [5, 10],
             symbolOffset: [0, 8]
-        }
+        },
+
     },
     series: [{
             name: "蛋白质",
