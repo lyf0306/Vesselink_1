@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-    "gender-selector": "/components/GenderSelector/GenderSelector"
+    "gender-selector": "/components/GenderSelector/GenderSelector",
+    "t-date-time-picker": "tdesign-miniprogram/date-time-picker/date-time-picker"
   },
   "navigationBarTitleText": "基础信息填写"
 }
