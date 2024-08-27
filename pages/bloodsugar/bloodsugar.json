@@ -1,22 +1,6 @@
 {
     "component": true,
     "usingComponents": {
-        "daychoose": "/components/daychoose/daychoose",
-        "t-button": "tdesign-miniprogram/button/button",
-        "t-icon": "tdesign-miniprogram/icon/icon",
-        "ec-canvas": "../../ec-canvas/ec-canvas",
-        
-        "t-calendar": "tdesign-miniprogram/calendar/calendar",
-        "t-drawer": "tdesign-miniprogram/drawer/drawer",
-        "t-tabs": "tdesign-miniprogram/tabs/tabs",
-        "t-tab-panel": "tdesign-miniprogram/tab-panel/tab-panel",
-        "t-progress": "tdesign-miniprogram/progress/progress",
-        "t-divider": "tdesign-miniprogram/divider/divider",
-        "t-back-top": "tdesign-miniprogram/back-top/back-top",
-        "t-picker": "tdesign-miniprogram/picker/picker",
-        "t-picker-item": "tdesign-miniprogram/picker-item/picker-item",
-        "fab": "/components/fab/fab",
-        "WeCalendar": "miniprogram-wecalendar",
-        "my-calendar": "/components/calendar/calendar"
+        "calendar-sugar-patient": "/components/calendar-sugar-patient/calendar-sugar-patient"
     }
 }

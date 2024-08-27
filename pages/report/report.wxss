@@ -1,1 +1,294 @@
 /* pages/report/report.wxss */
+.pageBox {
+    background-color: rgba(0, 189, 113, 0.5);
+}
+
+.title {
+    height: 200px;
+    position: relative;
+}
+
+.logoBox {
+    width: 180px;
+    position: absolute;
+    left: -10px;
+    top: -25px;
+
+}
+
+.logo {
+    width: 100%;
+}
+
+.title .text {
+    position: absolute;
+    color: white;
+    font-size: 45px;
+    font-weight: 900;
+    top: 60px;
+    right: 30px;
+    text-align: right;
+
+}
+
+.date-range {
+    position: absolute;
+    color: white;
+    top: 168px;
+    left: 20px;
+}
+
+.main {
+    position: relative;
+    background-color: white;
+    border-radius: 50px 50px 0 0;
+    overflow: hidden;
+}
+
+.button-group {
+    margin: 20px 60px;
+    display: flex;
+    position: relative;
+    z-index: 10000;
+}
+
+.button-group .selected {
+    width: 80px;
+    height: 30px;
+    --td-button-default-color: white;
+    --td-button-default-bg-color: rgb(0, 187, 132);
+}
+
+.button-group .notSelected {
+    width: 80px;
+    height: 30px;
+    /* margin-bottom: 50px; */
+    --td-button-default-color: white;
+    --td-button-default-bg-color: rgba(0, 187, 132, 0.4);
+}
+
+/* 1.血糖报告 */
+.sugar {
+    position: relative;
+    text-align: center;
+    /* height: 200px; */
+}
+
+.sugarTable {
+    /* height: 200px; */
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    /* 排列形式: 向下 */
+    margin-top: 0px;
+    margin-bottom: 50px;
+    width: 90%;
+}
+
+.tr-sugar {
+    display: flex;
+    flex-direction: row;
+}
+
+.th-sugar,
+.td-sugar {
+    /* 公有的属性 */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* 自动换行 */
+    /* width: 25%; */
+    /* 4个25%相加刚好100% */
+    text-align: center;
+    /* 文本居中 */
+    justify-content: center;
+    /* 主轴居中 */
+    align-items: center;
+    /* 交叉轴居中 */
+    border-top: 1px solid #dadada;
+    /* 单元格上线框 */
+    border-bottom: 1px solid #dadada;
+    /* 单元格下线框 */
+    border-left: 1px solid #dadada;
+    /* 单元格左线框 */
+    border-right: 1px solid #dadada;
+    /* 单元格右线框 */
+}
+
+.th-sugar {
+    font-size: 10px;
+    font-weight: 400;
+    /* 字体加重 */
+    background-color: #77D6B0;
+    /* 背景色 */
+}
+
+.td-sugar {
+    background-color: white;
+    height: 25px;
+    width: 20%;
+}
+
+.headRow-sugar {
+    height: 30px;
+    color: white;
+    width: 20%;
+}
+
+.headCol-sugar {
+    width: 35%;
+    font-size: 10px;
+}
+
+.timeHead {
+    color: white;
+}
+
+.sugarChartContainer {
+    margin-top: -120px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    /* height: 700rpx; */
+}
+
+.sugar .ec-canvas {
+    width: 100%;
+    height: 700rpx;
+}
+
+.sugarTextBox{
+    width: 90%;
+    margin: auto;
+    text-align: left;
+    margin-top: -100px;
+}
+.sugarText {
+
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgb(107, 107, 107);
+}
+
+.sugarSumText,.sugarNormalText,.sugarHighText,.sugarLowText{
+    font-family: Poppins;
+    font-size: 16px;
+    font-weight: 700;
+    color: rgb(107, 107, 107);
+}
+/* 2.饮食报告 */
+
+.foodChartContainer {
+    margin-top: -50px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    /* height: 700rpx; */
+}
+
+.food .ec-canvas {
+    width: 100%;
+    height: 700rpx;
+}
+
+.foodTable {
+    width: 90%;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.tr-food {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+}
+
+.th-food,
+.td-food {
+    /* 公有的属性 */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* 自动换行 */
+    height: 21px;
+    width: 40px;
+    /* 宽高 */
+    text-align: center;
+    /* 文本居中 */
+    justify-content: center;
+    /* 主轴居中 */
+    align-items: center;
+    /* 交叉轴居中 */
+
+}
+
+.th-food {
+    font-size: 12px;
+    /* 字号 */
+    font-weight: 600;
+    /* 字体加重 */
+    background-color: white;
+    /* 背景色 */
+    color: rgb(107, 107, 107);
+    font-family: Poppins;
+    border-top: 1px solid white;
+    /* 单元格上线框 */
+    border-bottom: 1px solid white;
+    /* 单元格下线框 */
+    border-left: 1px solid white;
+    /* 单元格左线框 */
+    border-right: 1px solid white;
+
+}
+
+.td-food {
+    border-top: 1px solid rgb(233, 233, 233);
+    /* 单元格上线框 */
+    border-bottom: 1px solid rgb(233, 233, 233);
+    /* 单元格下线框 */
+    border-left: 1px solid rgb(233, 233, 233);
+    /* 单元格左线框 */
+    border-right: 1px solid rgb(233, 233, 233);
+    /* 单元格右线框 */
+    background-color: white;
+    /* 背景色 */
+}
+
+.headRow-food {
+    border-top: 1px solid rgb(233, 233, 233);
+    /* 单元格上线框 */
+}
+
+.recorded-food {
+    background: rgb(233, 233, 233);
+    color: white;
+
+}
+
+.foodTextBox{
+    width: 90%;
+    margin: auto;
+    text-align: left;
+    margin-top: -20px;
+}
+.foodText {
+
+    font-family: Poppins;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgb(107, 107, 107);
+}
+
+.foodBoldText{
+    font-family: Poppins;
+    font-size: 16px;
+    font-weight: 700;
+    color: rgb(107, 107, 107);
+}

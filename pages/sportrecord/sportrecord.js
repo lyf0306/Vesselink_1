@@ -6,12 +6,15 @@ let heartRate = new Array();//纵坐标
 
 let sportChart;
 let sequence_length=10
-let url='https://ericwvi.site/bgmp/api/sport?Action=GetEnergy'
+let energy = 0
+let get_energy_count = 0
+const get_energy_count_times = 5
+const url='https://ericwvi.site/bgmp/api/sport?Action=GetEnergy'
 
 function showHrData(xdata, ydata) {
-  console.log("xdata+ydata")
-  console.log(xdata)
-  console.log(ydata)
+//   console.log("xdata+ydata")
+//   console.log(xdata)
+//   console.log(ydata)
   const option = {
     // title: {
     //   // text: '实时心率曲线',
@@ -60,7 +63,11 @@ function showHrData(xdata, ydata) {
       }
     }],
   };
-  sportChart.setOption(option)
+  if (sportChart != undefined && sportChart.setOption != undefined) {
+    sportChart.setOption(option)
+  } else {
+      console.log("sportChart.setOption is undefined")
+  }
 }
 
 Page({
@@ -86,7 +93,7 @@ Page({
   },
 
   init_echart() {
-    console.log("init echart!!!")
+    // console.log("init echart!!!")
     // 绑定组件
     this.barComponent = this.selectComponent("#mychart-dom-bar");
     // 初始化柱状图
@@ -115,11 +122,20 @@ Page({
   },
   
   getEnergy(heartRate){
-    var that=this
     if (heartRate.length < 10) {
         console.log('too short and return')
         return // energy
     }
+
+    if (get_energy_count < get_energy_count_times) {
+        get_energy_count += 1
+        console.log("get_energy_count is not enough")
+        return
+    } else {
+        get_energy_count = 0
+    }
+    
+    var that=this
     wx.request({
         url: url,
         method: 'POST',
@@ -131,21 +147,20 @@ Page({
           "heart_rate": heartRate
         },
         success: (res) => {
-          console.log("segment sucessfully:", res);
-          
+        //   console.log("segment sucessfully:", res)
           if (res.data.code === 200) {
-              energy=(energy+res.data.message.energy/60).toFixed(2)
-                that.setData({
-                    energy:energy
-                })
-            console.log('energy result is '+energy);
+            let response_energy = res.data.message.energy
+            response_energy = parseFloat(energy) + response_energy / 60 * get_energy_count_times
+            energy = response_energy.toFixed(2)
+            that.setData({
+              energy:energy
+            })
+            // console.log('energy result is '+energy);
           } else {
             console.log(res.data.message);
           }
         },
-        fail: (err) => {
-          console.log("segment failed:", err);
-        }
+        fail: (err) => { console.log("segment failed:", err) }
       });
     // return energy
   },
@@ -163,9 +178,10 @@ Page({
     this.setData({
       hrData:hr
     })
+
+    this.getEnergy(heartRate)
     //利用 myChart 直接绘制曲线
     showHrData(time, heartRate)
-    this.getEnergy(heartRate)
   },
 //   clickme() {
 //       this.init_echart()
@@ -212,28 +228,10 @@ Page({
 //       sportChart.setOption(option1)
 //     console.log("me " + sportChart)
 //   },
-    /**
-   * 16进制转10进制 相加
-   * 取低字节
-   */
-  hexToDec(hex) {
-    let plusNum = 0;
-    for (var i = 0; i < hex.length; i++) {
-        let tempVal = parseInt(hex[i], 10); //注： 如字符串数组需写16
-        // console.log('tempVal---->', tempVal)
-        plusNum += tempVal;
-    }
-    console.log('相加的值是====>', plusNum);
-    var hexStr = plusNum.toString(16);
-    console.log("hexStr:" + hexStr);
-    var s = "00" + hexStr;
-    s = s.substr(s.length - 2, s.length); // 截取最后2位字符
-    //console.log('====截取低为数为:======>', s);
-    return s;
-  },
+
+
   // ArrayBuffer转16进度字符串示例
   ab2hex(buffer) {
-    let that=this
     var hexArr = Array.prototype.map.call(
         new Uint8Array(buffer),
         function(bit) {
@@ -241,8 +239,6 @@ Page({
         }
     )
     return hexArr.join('')
-    //return parseInt(hexArr.join(''), 16)-1536;
-    //return char.charCodeAt(hexArr.join(''))
   },
 
   
@@ -279,7 +275,6 @@ Page({
     let that=this
     console.log('getDevice')
     if (this.compareVersion(version, '1.1.0') >= 0) {
-      console.log('searchDevice')
       that.searchDevice()
     } else {
       // 如果希望用户在最新版本的客户端上体验您的小程序，可以这样子提示
@@ -294,7 +289,6 @@ Page({
   },
   searchDevice(){
     let that=this
-    console.log("search")
     wx.openBluetoothAdapter({//初始化蓝牙
       success: function (res) {
         console.log(res)
@@ -342,7 +336,7 @@ Page({
           console.log(res)
         res.devices.forEach(device => {
           if (!device.name && !devic58e.localName) { return }
-          console.log("发现的蓝牙设备", device)
+        //   console.log("发现的蓝牙设备", device)
           this.data.devices.push(device)
           that.setData({ 
             devices: this.data.devices ,

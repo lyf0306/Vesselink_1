@@ -10,6 +10,8 @@
         "t-switch": "tdesign-miniprogram/switch/switch",
         "t-loading": "tdesign-miniprogram/loading/loading",
         "t-dialog": "tdesign-miniprogram/dialog/dialog",
-        "t-message": "tdesign-miniprogram/message/message"
+        "t-message": "tdesign-miniprogram/message/message",
+        "t-overlay": "tdesign-miniprogram/overlay/overlay",
+        "t-icon": "tdesign-miniprogram/icon/icon"
     }
 }

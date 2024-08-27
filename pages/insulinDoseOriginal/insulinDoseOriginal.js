@@ -49,63 +49,75 @@ Page({
   },
 
   onLoad(options){
-    console.log("传参",options.patient_id)
-    if(options.patient_id)
+    console.log("你好，初始胰岛素剂量")
+    console.log(options)
+    if(options.patient_id){
       this.setData({
         patient_id:parseInt(options.patient_id)
       })
+    }
+
+    if(options.basalInfo){
+      this.setData({
+        basalInfo:JSON.parse(decodeURIComponent(options.basalInfo))
+      })
+      // console.log(this.data.basalInfo)
+    }
+
 
     //从后端获取病人基础信息
-    wx.request({
-      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=GetPatientDetail`,
-      method: 'POST',
-      header: {
-        "Content-Type": "application/json",
-        "x-api-key": wx.getStorageSync('token'),
-      },
-      data:{
-        "patient_id":this.data.patient_id
-      },
-      success: (res) => {
-        // console.log("返回患者信息：", res)
-        var patient = res.data.message
-        console.log("返回患者信息：", patient)
+    // wx.request({
+    //   url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=GetPatientDetail`,
+    //   method: 'POST',
+    //   header: {
+    //     "Content-Type": "application/json",
+    //     "x-api-key": wx.getStorageSync('token'),
+    //   },
+    //   data:{
+    //     "patient_id":this.data.patient_id
+    //   },
+    //   success: (res) => {
+    //     // console.log("返回患者信息：", res)
+    //     var patient = res.data.message
+    //     console.log("返回患者信息：", patient)
 
-        this.setData({
-          ['basalInfo.bw']:patient.weight
-        })
+    //     this.setData({
+    //       ['basalInfo.bw']:patient.weight
+    //     })
 
-        var age = patient.age;
-        if(age>=10 && age<=14){
-          this.setData({
-            ['basalInfo.ageIndex']:0
-          })
-        }else if(age>14 && age<=18){
-          this.setData({
-            ['basalInfo.ageIndex']:1
-          })
-        }else if(age>18){
-          this.setData({
-            ['basalInfo.ageIndex']:2
-          })
-        }
+    //     var age = patient.age;
+    //     if(age>=10 && age<=14){
+    //       this.setData({
+    //         ['basalInfo.ageIndex']:0
+    //       })
+    //     }else if(age>14 && age<=18){
+    //       this.setData({
+    //         ['basalInfo.ageIndex']:1
+    //       })
+    //     }else if(age>18){
+    //       this.setData({
+    //         ['basalInfo.ageIndex']:2
+    //       })
+    //     }
 
-        var diaType = patient.type_of_diabetes
-        if(diaType == "T1DM"){
-          this.setData({
-            ['basalInfo.diaTypeIndex']:0
-          })
-        }else if(diaType == "T2DM"){
-          this.setData({
-            ['basalInfo.diaTypeIndex']:1
-          })
-        }
-      }
-    })
+    //     var diaType = patient.type_of_diabetes
+    //     if(diaType == "T1DM"){
+    //       this.setData({
+    //         ['basalInfo.diaTypeIndex']:0
+    //       })
+    //     }else if(diaType == "T2DM"){
+    //       this.setData({
+    //         ['basalInfo.diaTypeIndex']:1
+    //       })
+    //     }
+    //   }
+    // })
 
     this.setData({
       ifShow:this.data.basalInfo.ifCureIndex > 0? true : false,
     })
+
+    this.oldCurePlanDecide();
   },
 
   // 更新体重
@@ -234,6 +246,8 @@ Page({
       "bedtime_basal": parseFloat(this.data.oldInjectPlan.bedtimeBasal)
     };
 
+    console.log("requestData",requestData);
+
     wx.request({
       url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/insulin?Action=AddInsulinTherapy`,
       method: 'POST',
@@ -253,6 +267,10 @@ Page({
           icon: 'success',
           duration: 2000//持续的时间
         })
+        setTimeout(function() {
+          wx.navigateBack();
+        }, 2000);  // 延时 2000 毫秒（2 秒）
+        
       }else{
         wx.showToast({
           title: '请稍后重试',
@@ -364,7 +382,6 @@ Page({
       ['dailyLife.dinner']: e.detail.value
     })
   },
-
 })
 
 
