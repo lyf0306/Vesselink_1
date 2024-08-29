@@ -610,7 +610,7 @@ Component({
           })
         } else {
           customFoods.push({
-            name: this.data.customFoodWeight[i],
+            name: this.data.customFoodName[i],
             weight: parseFloat(this.data.customFoodWeight[i])
           })
           // foods.push({
@@ -629,9 +629,9 @@ Component({
             return hash;
           }
           
-          const index = Math.abs(hashCode(this.data.customFoodWeight[i].toString())) % 5;
+          const index = Math.abs(hashCode(this.data.customFoodName[i].toString())) % 5;
           
-          console.log("hashCode",hashCode(this.data.customFoodWeight[i].toString()))
+          console.log("hashCode",hashCode(this.data.customFoodName[i].toString()))
 
           foods.push({
             food: segmentResults[i].food,
