@@ -31,16 +31,10 @@
                     <view class="th-sugar headRow-sugar">18-21</view>
                     <view class="th-sugar headRow-sugar">21-24</view>
                 </view>
-                <view class="tr-sugar">
-                    <view class="td-sugar headCol-sugar">8/12</view>
-                    <view class="td-sugar"></view>
-                    <view class="td-sugar"></view>
-                    <view class="td-sugar"></view>
-                    <view class="td-sugar"></view>
-                    <view class="td-sugar"></view>
-                    <view class="td-sugar"></view>
-                    <view class="td-sugar"></view>
-                    <view class="td-sugar"></view>
+
+                <view class="tr-sugar" wx:for="{{sugarData.date}}" wx:key="index">
+                    <view class="td-sugar headCol-sugar">{{item}}</view>
+                    <view wx:for="{{sugarData.dateData[index]}}" wx:key="subIndex" wx:for-item="subItem" class="td-sugar {{ subItem< sugarLowLabel ? 'td-sugar-low' : subItem > sugarHighLabel ? 'td-sugar-high' : 'td-sugar-normal' }}" >{{subItem}}</view>
                 </view>
             </view>
 
@@ -65,34 +59,23 @@
             <view class="foodTable">
                 <view class="tr-food">
                     <view class="th-food">加餐</view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food recorded-food">2</view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
+                    <view class="td-food {{item>0?'recorded-food':''}}" wx:for="{{foodData.dateData.snack}}" wx:key="index">{{item>0?item:''}}</view>
                 </view>
                 <view class="tr-food">
                     <view class="th-food">晚餐</view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
-                    <view class="td-food"></view>
+                    <view class="td-food {{item>0?'recorded-food':''}}" wx:for="{{foodData.dateData.dinner}}" wx:key="index"></view>
+                </view>
+                <view class="tr-food">
+                    <view class="th-food">午餐</view>
+                    <view class="td-food {{item>0?'recorded-food':''}}" wx:for="{{foodData.dateData.lunch}}" wx:key="index"></view>
+                </view>
+                <view class="tr-food">
+                    <view class="th-food">早餐</view>
+                    <view class="td-food {{item>0?'recorded-food':''}}" wx:for="{{foodData.dateData.breakfast}}" wx:key="index"></view>
                 </view>
                 <view class="tr-food">
                     <view class="th-food"></view>
-                    <view class="th-food headRow-food">12</view>
-                    <view class="th-food headRow-food">13</view>
-                    <view class="th-food headRow-food">14</view>
-                    <view class="th-food headRow-food">15</view>
-                    <view class="th-food headRow-food">16</view>
-                    <view class="th-food headRow-food">17</view>
-                    <view class="th-food headRow-food">18</view>
-
+                    <view class="th-food headRow-food" wx:for="{{foodData.date}}" wx:key="index">{{item}}</view>
                 </view>
             </view>
 
@@ -105,10 +88,47 @@
             </view>
         </view>
 
-        <view wx:if="{{showedModel==='sport'}}">
+        <view wx:if="{{showedModel==='sport'}}" class="sport">
+            <view class="sportChartContainer">
+                <ec-canvas class="ec-canvas" canvas-id="sportChart" ec="{{ sportChart }}"></ec-canvas>
+            </view>
+            <view class="sportTable">
+                <view class="tr-sport">
+                    <view class="th-sport">最高</view>
+                    <view class="td-sport" wx:key="index" wx:for="{{sportData.highestHeartRate}}">{{item}}</view>
+                </view>
+                <view class="tr-sport">
+                    <view class="th-sport">最低</view>
+                    <view class="td-sport" wx:key="index" wx:for="{{sportData.lowestHeartRate}}">{{item}}</view>
+                </view>
+
+            </view>
+
+
+            <view class="sportSummary">
+                <view class="roadImgBox">
+                    <image class="roadImg" src="/static/report/road.png" mode='aspectFit' />
+                </view>
+                <view class="sportTextBox">
+                    <text class="sportText">
+                        根据心率变化分析
+                        您本周共运动 <text>{{sportData.sumTimes}}</text> 天
+
+                        总消耗卡路里： <text class="sportBoldText">{{sportData.sumCalorie}}</text> 千卡
+                        较上周减少了 <text>{{sportData.deltaCalorie}}</text> 千卡
+
+                        日均消耗相当于
+                        <text class="sportBoldText">{{sportData.calibration}}</text> 个鸡腿
+
+                        继续加油！
+                    </text>
+                </view>
+            </view>
+
+
         </view>
         <!-- 解决tabbar遮挡问题 -->
-        <view style="position: relative; height: 100px;"></view>
+        <!-- <view style="position: relative; height: 100px;"></view> -->
     </view>
 
 

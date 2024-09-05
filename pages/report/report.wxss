@@ -127,6 +127,7 @@
     background-color: white;
     height: 25px;
     width: 20%;
+    font-size: 10px;
 }
 
 .headRow-sugar {
@@ -141,6 +142,21 @@
 }
 
 .timeHead {
+    color: white;
+}
+
+.td-sugar-normal{
+    background-color:#00D868 ;
+    color: white;
+}
+
+.td-sugar-high{
+    background-color:#F19696 ;
+    color: white;
+}
+
+.td-sugar-low{
+    background-color:#ffca28 ;
     color: white;
 }
 
@@ -291,4 +307,124 @@
     font-size: 16px;
     font-weight: 700;
     color: rgb(107, 107, 107);
+}
+
+/* 3.运动报告 */
+.sport {
+    position: relative;
+    text-align: center;
+    /* height: 200px; */
+}
+.sportChartContainer {
+    margin-top: -20px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    /* height: 700rpx; */
+}
+
+.sport .ec-canvas {
+    width: 94%;
+    height: 700rpx;
+}
+
+.sportTable {
+    width: 90%;
+    margin-left: 5px ;
+    margin-top: -30px;
+    margin-bottom: 20px;
+    text-align: center;
+
+}
+
+.tr-sport {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+}
+
+.th-sport,
+.td-sport {
+    /* 公有的属性 */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* 自动换行 */
+    height: 25px;
+    width: 40px;
+    /* 宽高 */
+    text-align: center;
+    /* 文本居中 */
+    justify-content: center;
+    /* 主轴居中 */
+    align-items: center;
+    /* 交叉轴居中 */
+
+}
+
+.th-sport {
+    font-size: 12px;
+    /* 字号 */
+    font-weight: 600;
+    /* 字体加重 */
+    background-color: white;
+    /* 背景色 */
+    color: rgb(107, 107, 107);
+    font-family: Poppins;
+    border-top: 1px solid white;
+    /* 单元格上线框 */
+    border-bottom: 1px solid white;
+    /* 单元格下线框 */
+    border-left: 1px solid white;
+    /* 单元格左线框 */
+    border-right: 1px solid white;
+
+}
+
+.td-sport {
+    border-top: 1px solid rgb(233, 233, 233);
+    /* 单元格上线框 */
+    border-bottom: 1px solid rgb(233, 233, 233);
+    /* 单元格下线框 */
+    border-left: 1px solid rgb(233, 233, 233);
+    /* 单元格左线框 */
+    border-right: 1px solid rgb(233, 233, 233);
+    /* 单元格右线框 */
+    background-color: white;
+    /* 背景色 */
+}
+
+
+.sportSummary{
+    position: relative;
+    height: 240px;
+
+}
+.roadImgBox{
+    width: 180px;
+    position: absolute;
+    left: -10px;
+    top: 0px;
+}
+.roadImg{
+    width: 100%;
+}
+.sportTextBox{
+    position: absolute;
+    text-align: right;
+    top:-10px;
+    right: 20px;
+}
+
+.sportText{
+    text-align: right;
+}
+.sportBoldText{
+    font-family: Poppins;
+    font-size: 22px;
+    font-weight: 700;
+    color: #6B6B6B;
 }

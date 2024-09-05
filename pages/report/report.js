@@ -6,15 +6,15 @@ import * as echarts from "../../ec-canvas/echarts";
 //血糖图表
 let sugarChart;
 let sugarChartData = [{
-        'value': 175,
-        'name': '正常'
+        'value': 0,
+        'name': '正常',
     },
     {
-        'value': 120,
+        'value': 0,
         'name': '偏高'
     },
     {
-        'value': 36,
+        'value': 0,
         'name': '偏低'
     }
 ]
@@ -29,8 +29,8 @@ let sugarChartOption = {
         left: '75%', //图例距离左的距离
         y: 'center', //图例上下居中
     },
-    color: ['#00D868', '#F19696', '#ffca28'], //黄色FF82AB
-    series: [        {
+    color: ['#00D868', '#F19696', '#ffca28'], 
+    series: [{
         name: '血糖',
         type: 'pie',
         center: ["38%", "50%"], // 饼图左右、上下位置
@@ -45,8 +45,8 @@ let sugarChartOption = {
             show: true,
             position: 'inside',
             fontSize: 12,
-            fontWeight:'bold',
-            color:'#fff',
+            fontWeight: 'bold',
+            color: '#fff',
             formatter: "{d}%",
         },
         labelLayout: {
@@ -60,50 +60,7 @@ let sugarChartOption = {
             },
         },
         data: sugarChartData
-    },
-    // {
-    //         name: '血糖',
-    //         type: 'pie',
-    //         center: ["38%", "50%"], // 饼图左右、上下位置
-    //         radius: ['42.87%', '0.00%'], //外径、内径
-    //         avoidLabelOverlap: true,
-    //         itemStyle: {
-    //             borderRadius: [0, 0, 5, 5],
-    //             borderColor: '#fff',
-    //             borderWidth: 2
-    //         },
-    //         labelLine: {
-
-    //             show: true,
-    //             length: 90, // 第一段指示线长度
-    //             length2: 10, //第二段指示线长度
-    //             lineStyle: {
-    //                 color: ['#00D868', '#F19696', '#F9F06F'] // 指示线颜色  
-    //             },
-    //         },
-    //         label: {
-    //             show: false,
-    //             position: 'outside',
-    //             fontSize: 10,
-    //             formatter: "{b}\n{c}次\n({d}%)",
-    //             padding: [0, -20],
-    //         },
-    //         labelLayout: {
-    //             verticalAlign: "bottom",
-    //             dy: -10,
-    //         },
-    //         emphasis: {
-    //             scale: false, //是否开启选中放大
-    //             label: {
-    //                 show: true,
-    //                 fontSize: 14,
-    //             },
-    //         },
-
-    //         data: sugarChartData
-    //     },
-
-    ]
+    }]
 }
 
 function initSugarChart(canvas, width, height, dpr) {
@@ -117,10 +74,16 @@ function initSugarChart(canvas, width, height, dpr) {
     return sugarChart;
 }
 
-
 //饮食图表
 let foodChart;
-let foodChartData = []
+let foodChartData = {
+    date:['12', '13', '14', '15', '16', '17', '18'],
+    protein:[0, 0, 0, 0, 20, 0, 5],//蛋白质
+    cbd:[10, 10, 10, 10, 25, 0, 6],//碳水
+    fat:[5, 5, 5, 5, 20, 30, 60],//脂肪
+
+
+}
 let foodChartOption = {
 
     grid: {
@@ -164,7 +127,7 @@ let foodChartOption = {
 
     xAxis: {
         type: 'category',
-        data: ['12', '13', '14', '15', '16', '17', '18'],
+        data: foodChartData.date ,
         axisLine: {
             onZero: true
         },
@@ -189,19 +152,19 @@ let foodChartOption = {
     },
     series: [{
             name: "蛋白质",
-            data: [0, 0, 0, 0, 20, 0, 5],
+            data: foodChartData.protein,
             type: 'line',
             smooth: false, //
         },
         {
             name: "碳水",
-            data: [10, 10, 10, 10, 25, 0, 6],
+            data:foodChartData.cbd ,
             type: 'line',
             smooth: false, //
         },
         {
             name: "脂肪",
-            data: [5, 5, 5, 5, 20, 30, 60],
+            data:foodChartData.fat ,
             type: 'line',
             smooth: false, //
         }
@@ -219,31 +182,109 @@ function initFoodChart(canvas, width, height, dpr) {
     return foodChart;
 }
 
+
+// 运动图表
+let sportChart;
+let sportChartData = {
+    date:['12', '13', '14', '15', '16', '17', '18'],
+    value:[10, 22, 15, 15, 9, 16, 20]
+}
+    
+let sportChartOption = {
+    xAxis: {
+        data: sportChartData.date
+    },
+    yAxis: {
+        name: "每日平均心率（单位: bpm）",
+        nameTextStyle: {
+            align: 'left',
+            fontSize: 16
+        },
+        splitLine: {
+            show: true,
+            lineStyle: {
+                type: 'dashed'
+            }
+        }
+    },
+    series: [{
+        type: 'bar',
+        data: sportChartData.value,
+        itemStyle: {
+            color: '#00976B',
+            // barBorderRadius: 5,
+            // borderWidth: 1,
+            // borderType: 'solid',
+            // borderColor: '#73c0de',
+            // shadowColor: '#5470c6',
+            // shadowBlur: 3,
+            barBorderRadius: [30, 30, 0, 0]
+        }
+    }]
+}
+
+function initSportChart(canvas, width, height, dpr) {
+    sportChart = echarts.init(canvas, null, {
+        width: width,
+        height: height,
+        devicePixelRatio: dpr // new
+    });
+    canvas.setChart(sportChart);
+    sportChart.setOption(sportChartOption);
+    return sportChart;
+}
+
+
 Page({
 
     /**
      * 页面的初始数据
      */
     data: {
+        sugarLowLabel:3.9,
+        sugarHighLabel:10,
         sugarChart: {
             onInit: initSugarChart
         },
         foodChart: {
             onInit: initFoodChart
         },
+        sportChart: {
+            onInit: initSportChart
+        },
         showedModel: "sugar",
         sugarData: {
+            startTime: 1717948800,
+            endTime: 1718553599,
+            date:['8/12','8/13','8/14','8/15','8/16','8/17','8/18',],
+            dateData:{},
             sumTimes: 2,
             normalTimes: 1,
             highTimes: 1,
             lowTimes: 0,
         },
         foodData: {
+            startTime: 1719158400,
+            endTime: 1719763199,
+            date:['8/12','8/13','8/14','8/15','8/16','8/17','8/18',],
+            dateData:{},
             sumTimes: 7,
             threeTimes: 3,
             twoTimes: 3,
             oneTimes: 1,
             snackTimes: 3
+        },
+        sportData: {
+            end_time:1725507147,
+            highestHeartRate:[],
+            lowestHeartRate:[],
+        
+
+            sumTimes: 3,
+            sumCalorie: 1197,
+            deltaCalorie: 414,
+            calibration: 6
+
         }
     },
     modelChange(e) {
@@ -252,11 +293,167 @@ Page({
             showedModel: model
         })
     },
+    getBloodSugarData() {
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=Report`,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token'),
+            },
+            data: {
+                end_time: this.data.sugarData.endTime
+            },
+            success: (res) => {
+                console.log(res)
+                if (res.data.code == 200) {
+                    var message=res.data.message;
+                    this.setData({
+                        'sugarData.dateData': message.average.map(row => row.map(num => parseFloat(num.toFixed(1)))), // 对二维数组的每个数字保留两位小数
+                        'sugarData.normalTimes': parseFloat(message.normal.toFixed(1)), // 保留1位小数
+                        'sugarData.highTimes': parseFloat(message.high.toFixed(1)),     // 保留1位小数
+                        'sugarData.lowTimes': parseFloat(message.low.toFixed(1)),       // 保留1位小数
+                        'sugarData.sumTimes': parseFloat(message.total.toFixed(1))      // 保留1位小数
+                    });
+                    
+                    sugarChartData[0].value = parseFloat(message.normal.toFixed(1));
+                    sugarChartData[1].value = parseFloat(message.high.toFixed(1));
+                    sugarChartData[2].value = parseFloat(message.low.toFixed(1));
+                    sugarChart.setOption(sugarChartOption, true);
+
+
+                }
+            }
+        })
+    },
+    getFoodData() {
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/diet?Action=Report`,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token'),
+            },
+            data: {
+                end_time: this.data.foodData.endTime
+            },
+            success: (res) => {
+                console.log(res)
+                if (res.data.code == 200) {
+                    var diets=res.data.message.diets;
+                    var sumTimes=0;
+                    var threeTimes=0;
+                    var twoTimes=0;
+                    var oneTimes=0;
+                    var snackTimes=0;
+                    var breakfastList=[],lunchList=[],dinnerList=[],snackList=[];
+                    var proteinList=[],cbdList=[],fatList=[];
+                    for(var diet of diets){
+                        var times=0;
+                        breakfastList.push(diet.breakfast);
+                        lunchList.push(diet.lunch);
+                        dinnerList.push(diet.dinner);
+                        // snackList.push(diet.snack);
+                        snackList.push(0);//待修改
+
+                        proteinList.push(diet.protein);
+                        cbdList.push(diet.cbd);
+                        fatList.push(diet.fat);
+
+                        times=diet.breakfast+diet.lunch+diet.dinner;
+                        if(times>0)
+                        sumTimes+=1;
+                        switch(times){
+                            case 1:
+                                oneTimes+=1;
+                                break;
+                            case 2:
+                                twoTimes+=1;
+                                break;
+                            case 3:
+                                threeTimes+=1;
+                                break;
+                            default:
+                                break;
+                        }
+                        // snackTimes+=diet.snack;//待修改
+
+                    }
+                    var dateData={
+                        'breakfast':breakfastList,
+                        'lunch':lunchList,
+                        'dinner':dinnerList,
+                        'snack':snackList,
+                    }
+                    console.log(dateData)
+                    this.setData({
+                        'foodData.dateData':dateData,
+                        'foodData.sumTimes':sumTimes,
+                        'foodData.threeTimes':threeTimes,
+                        'foodData.twoTimes':twoTimes,
+                        'foodData.oneTimes':oneTimes,
+                        'foodData.snackTimes':snackTimes,
+                    })
+                    
+                    foodChartData.protein=proteinList;
+                    foodChartData.cbd=cbdList;
+                    foodChartData.fat=fatList;
+                    foodChartOption.series[0].data = foodChartData.protein;
+                    foodChartOption.series[1].data = foodChartData.cbd;
+                    foodChartOption.series[2].data = foodChartData.fat;
+                    foodChart.setOption(foodChartOption,true);
+
+
+                }
+            }
+        })
+    },
+    getSportData() {
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/sport?Action=Report`,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token'),
+            },
+            data: {
+                end_time: this.data.sportData.endTime
+            },
+            success: (res) => {
+                console.log(res)
+                if (res.data.code == 200) {
+                    var hearts=res.data.message.hearts;
+                    var averageList=[],highestList=[],lowestList=[];
+                    for(var heart of hearts)
+                    {
+                        averageList.push(heart.average);
+                        highestList.push(heart.highest);
+                        lowestList.push(heart.lowest);
+
+                    }
+                    this.setData({
+                        'sportData.highestHeartRate': highestList,
+                        'sportData.lowestHeartRate': lowestList,
+                    });
+                    
+                    sportChartData.value = averageList;
+                    sportChartOption.series[0].data = sportChartData.value;
+                    sportChart.setOption(sportChartOption, true);
+
+
+                }
+            }
+        })
+    },
+
+
     /**
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-
+        this.getBloodSugarData();
+        this.getFoodData();
+        this.getSportData();
     },
 
     /**
