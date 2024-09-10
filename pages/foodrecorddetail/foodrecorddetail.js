@@ -631,7 +631,7 @@ Component({
           
           const index = Math.abs(hashCode(this.data.customFoodName[i].toString())) % 5;
           
-          console.log("hashCode",hashCode(this.data.customFoodName[i].toString()))
+          console.log("hashCode",index)
 
           foods.push({
             food: segmentResults[i].food,
