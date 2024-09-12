@@ -53,38 +53,75 @@
 
 .yearSelect {
     position: relative;
+    display: flex;
     height: 40px;
-    text-align: center;
-    vertical-align: middle;
+    width: 100%;
+    margin-bottom: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.left-arrow-box {
+    position: relative;
+    width: 40px;
+    height: 30px;
+    margin-right: 40px;
+
+
 }
 
 .left-arrow {
     position: absolute;
-    display: block;
-    width: 15rpx;
-    height: 15rpx;
-    left: 30%;
-    top: 8px;
+    width: 10px;
+    height: 10px;
+    left: 50%;
+    top: 20%;
+    transform:translateX(-50%);
     border-top: 4rpx solid #BDBDBD;
     border-right: 4rpx solid #BDBDBD;
     transform: rotate(-135deg);
+
+}
+
+.year-box {
+    position: relative;
+    width: 80px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
 }
 
 .year {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 0px;
-    height: 15px;
-    display: block;
+    margin: 0 auto;
+    width: 100%;
     text-align: center;
     font-weight: 900;
     font-size: 20px;
     color: #00BB84;
 }
 
+.right-arrow-box {
+    position: relative;
+    /* display: inline-block; */
+    width: 40px;
+    height: 30px;
+    margin-left: 40px;
+
+}
+
 .right-arrow {
     position: absolute;
+    width: 10px;
+    height: 10px;
+    right: 50%;
+    top: 20%;
+    transform:translateX(-50%);
+    border-top: 4rpx solid #BDBDBD;
+    border-right: 4rpx solid #BDBDBD;
+    transform: rotate(45deg);
+
+    /* position: absolute;
     display: block;
     width: 15rpx;
     height: 15rpx;
@@ -92,7 +129,7 @@
     top: 8px;
     border-top: 4rpx solid #BDBDBD;
     border-right: 4rpx solid#BDBDBD;
-    transform: rotate(45deg);
+    transform: rotate(45deg); */
 
 }
 
@@ -137,7 +174,7 @@
 
     position: absolute;
     left: 10px;
-    top: -15px;
+    top: -40rpx;
 
 }
 
@@ -150,7 +187,7 @@
 .circle-img-box {
     position: absolute;
     left: 5px;
-    top:-2px;
+    top: -2px;
 }
 
 .circle-img {

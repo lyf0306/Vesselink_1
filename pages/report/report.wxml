@@ -34,7 +34,7 @@
 
                 <view class="tr-sugar" wx:for="{{timeData.dates}}" wx:key="index">
                     <view class="td-sugar headCol-sugar">{{item}}</view>
-                    <view wx:for="{{sugarData.dateData[index]}}" wx:key="subIndex" wx:for-item="subItem" class="td-sugar {{ subItem< sugarLowLabel ? 'td-sugar-low' : subItem > sugarHighLabel ? 'td-sugar-high' : 'td-sugar-normal' }}" >{{subItem}}</view>
+                    <view wx:for="{{sugarData.dateData[index]}}" wx:key="subIndex" wx:for-item="subItem" class="td-sugar {{ subItem< sugarLowLabel ? 'td-sugar-low' : subItem > sugarHighLabel ? 'td-sugar-high' : 'td-sugar-normal' }}">{{subItem}}</view>
                 </view>
             </view>
 
@@ -111,14 +111,24 @@
                 </view>
                 <view class="sportTextBox">
                     <text class="sportText">
-                        根据心率变化分析
-                        您本周共运动 <text>{{sportData.sumTimes}}</text> 天
-
-                        总消耗卡路里： <text class="sportBoldText">{{sportData.sumCalorie}}</text> 千卡
-                        较上周{{sportData.deltaText}}了 <text>{{sportData.deltaCalorie}}</text> 千卡
-
-                        日均消耗相当于
-                        <text class="sportBoldText">{{sportData.calibration}}</text> 个鸡腿
+                        <text>
+                            根据心率变化分析
+                        </text>
+                        <text>
+                            您本周共运动 <text>{{sportData.sumTimes}}</text> 天
+                        </text>
+                        <text>
+                            总消耗卡路里： <text class="sportBoldText">{{sportData.sumCalorie}}</text> 千卡
+                        </text>
+                        <text>
+                            较上周{{sportData.deltaText}}了 <text>{{sportData.deltaCalorie}}</text> 千卡
+                        </text>
+                        <text>
+                            日均消耗相当于
+                        </text>
+                        <text>
+                            <text class="sportBoldText">{{sportData.calibration}}</text> 个鸡腿
+                        </text>
 
                         继续加油！
                     </text>

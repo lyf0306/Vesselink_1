@@ -14,9 +14,15 @@
             <image class="bar-img" src="/static/report/bar.png" alt="aspectFit" />
         </view>
         <view class="yearSelect">
-            <view class="left-arrow" bind:tap="goLastYear" hidden="{{year<=MIN_YEAR}}"></view>
-            <view class="year" bind:tap="yearClick">{{year}}年</view>
-            <view class="right-arrow" bind:tap="goNextYear" hidden="{{year>=MAX_YEAR}}"></view>
+            <view class="left-arrow-box" bind:tap="goLastYear">
+                <view class="left-arrow" hidden="{{year<=MIN_YEAR}}"></view>
+            </view>
+            <view class="year-box">
+                <view class="year" bind:tap="yearClick">{{year}}年</view>
+            </view>
+            <view class="right-arrow-box" bind:tap="goNextYear">
+                <view class="right-arrow" hidden="{{year>=MAX_YEAR}}"></view>
+            </view>
         </view>
         <view class="months" wx:for="{{months}}" wx:key="index">
             <view class="month">{{monthsLength-index}}月</view>
