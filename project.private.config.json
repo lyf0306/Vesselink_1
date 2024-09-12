@@ -9,6 +9,13 @@
         "miniprogram": {
             "list": [
                 {
+                    "name": "pages/reportdate/reportdate",
+                    "pathName": "pages/reportdate/reportdate",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
                     "name": "pages/report/report",
                     "pathName": "pages/report/report",
                     "query": "",

@@ -1,0 +1,198 @@
+/* pages/reportdate/reportdate.wxss */
+.pageBox {
+    background-color: rgba(0, 189, 113, 0.5);
+}
+
+.title {
+    height: 200px;
+    position: relative;
+}
+
+.logoBox {
+    width: 180px;
+    position: absolute;
+    left: -10px;
+    top: -25px;
+
+}
+
+.logo {
+    width: 100%;
+}
+
+.title .text {
+    position: absolute;
+    color: white;
+    font-size: 45px;
+    font-weight: 900;
+    top: 60px;
+    right: 30px;
+    text-align: right;
+
+}
+
+.main {
+    position: relative;
+    background-color: white;
+    border-radius: 50px 50px 0 0;
+    overflow: hidden;
+}
+
+.bar-box {
+    position: relative;
+    margin: 20px 0;
+    height: 20px;
+    text-align: center;
+}
+
+.bar-img {
+    position: relative;
+    height: 7px;
+    width: 65px;
+}
+
+.yearSelect {
+    position: relative;
+    height: 40px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.left-arrow {
+    position: absolute;
+    display: block;
+    width: 15rpx;
+    height: 15rpx;
+    left: 30%;
+    top: 8px;
+    border-top: 4rpx solid #BDBDBD;
+    border-right: 4rpx solid #BDBDBD;
+    transform: rotate(-135deg);
+}
+
+.year {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0px;
+    height: 15px;
+    display: block;
+    text-align: center;
+    font-weight: 900;
+    font-size: 20px;
+    color: #00BB84;
+}
+
+.right-arrow {
+    position: absolute;
+    display: block;
+    width: 15rpx;
+    height: 15rpx;
+    right: 30%;
+    top: 8px;
+    border-top: 4rpx solid #BDBDBD;
+    border-right: 4rpx solid#BDBDBD;
+    transform: rotate(45deg);
+
+}
+
+.months {
+    width: 100%;
+    margin: 0 30px;
+}
+
+.month {
+    position: relative;
+    display: flex;
+    width: 74px;
+    height: 36px;
+    color: rgb(255, 255, 255);
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 36px;
+    letter-spacing: 0px;
+    text-align: right;
+    border-radius: 10px;
+    background: rgb(0, 187, 132);
+    z-index: 999;
+}
+
+.weeks {
+    position: relative;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    line-height: 40px;
+}
+
+.line-box {
+    position: absolute;
+    left: 20px;
+    width: 20px;
+}
+
+.line-img-box {
+
+    position: absolute;
+    left: 10px;
+    top: -15px;
+
+}
+
+.line-img {
+    width: 100%;
+    width: 2px;
+    height: 40px;
+}
+
+.circle-img-box {
+    position: absolute;
+    left: 5px;
+    top:-2px;
+}
+
+.circle-img {
+    width: 100%;
+    width: 12px;
+    height: 12px;
+}
+
+.weekText {
+    position: absolute;
+    left: 60px;
+    color: rgb(0, 187, 132);
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 36px;
+    letter-spacing: 0px;
+    text-align: right;
+}
+
+.noteText {
+    position: absolute;
+    left: 150px;
+    color: rgb(189, 189, 189);
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 36px;
+    letter-spacing: 0px;
+    text-align: left;
+}
+
+.item-right-arrow {
+    position: absolute;
+    display: block;
+    width: 15rpx;
+    height: 15rpx;
+    right: 100rpx;
+    top: 27rpx;
+
+    border-top: 4rpx solid #BDBDBD;
+    border-right: 4rpx solid#BDBDBD;
+    transform: rotate(45deg);
+
+}

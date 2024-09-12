@@ -1,0 +1,42 @@
+<!--pages/reportdate/reportdate.wxml-->
+<view class="pageBox">
+    <view class="title">
+        <view class="logoBox">
+            <image class="logo" src="/static/login/logo2.png" mode='aspectFit' />
+        </view>
+        <view class="text">
+            <view class=" app-name">VesseLink</view>
+            <view class=" page-name">周报数据</view>
+        </view>
+    </view>
+    <view class="main">
+        <view class="bar-box">
+            <image class="bar-img" src="/static/report/bar.png" alt="aspectFit" />
+        </view>
+        <view class="yearSelect">
+            <view class="left-arrow" bind:tap="goLastYear" hidden="{{year<=MIN_YEAR}}"></view>
+            <view class="year" bind:tap="yearClick">{{year}}年</view>
+            <view class="right-arrow" bind:tap="goNextYear" hidden="{{year>=MAX_YEAR}}"></view>
+        </view>
+        <view class="months" wx:for="{{months}}" wx:key="index">
+            <view class="month">{{monthsLength-index}}月</view>
+
+            <view class="weeks" wx:for="{{months[index]}}" wx:key="subIndex" wx:for-index="subIndex" wx:for-item="subItem" bind:tap="{{subItem.clickable?'toReport':''}}" data-data="{{subItem}}">
+                <view class="line-box">
+                    <view class="line-img-box">
+                        <image class="line-img" src="/static/report/line.png" alt="" />
+                    </view>
+                    <view class="circle-img-box">
+                        <image class="circle-img" src="/static/report/circle.png" alt="aspectFit" />
+                    </view>
+                </view>
+                <view class="weekText">第{{subItem.index}}周周报</view>
+                <view class="noteText">{{subItem.note}}</view>
+                <view class="item-right-arrow"></view>
+            </view>
+
+        </view>
+    </view>
+    <t-date-time-picker title="选择年份" visible="{{pickerVisible}}" mode="year" value="{{MAX_TIME}}" default-value="{{MAX_TIME}}" format="YYYY" bindconfirm="onPickerConfirm" start="{{MIN_TIME}}" end="{{MAX_TIME}}" />
+
+</view>
