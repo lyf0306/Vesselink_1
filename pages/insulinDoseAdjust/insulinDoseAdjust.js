@@ -17,15 +17,25 @@ Page({
         idealBG: [79.2, 124.2, 120.6, 144.0], //目标血糖控制水平【餐前低值、餐前高值、餐后低值、餐后高值】
         //当日血糖数据(mmol/L)
         bloodGlucose: {
-            preBedtimeBG: 172.8, //前一天睡前
-            midnightBG: 106.2, //三点
-            fastingBG: 108.0, //早餐前（空腹）
-            postBreakfastBG: 212.4, //早餐后
-            preLunchBG: 120.6, //午餐前
-            postLunchBG: 189.0, //午餐后
-            preDinnerBG: 104.4, //晚餐前
-            postDinnerBG: 154.8, //晚餐后
-            bedtimeBG: 198, //当天睡前
+            // preBedtimeBG: 172.8, //前一天睡前
+            // midnightBG: 106.2, //三点
+            // fastingBG: 108.0, //早餐前（空腹）
+            // postBreakfastBG: 212.4, //早餐后
+            // preLunchBG: 120.6, //午餐前
+            // postLunchBG: 189.0, //午餐后
+            // preDinnerBG: 104.4, //晚餐前
+            // postDinnerBG: 154.8, //晚餐后
+            // bedtimeBG: 198, //当天睡前
+
+            preBedtimeBG: 9.6, //前一天睡前
+            midnightBG: 5.9, //三点
+            fastingBG: 6.0, //早餐前（空腹）
+            postBreakfastBG: 11.8, //早餐后
+            preLunchBG: 6.7, //午餐前
+            postLunchBG: 10.5, //午餐后
+            preDinnerBG: 5.8, //晚餐前
+            postDinnerBG: 8.6, //晚餐后
+            bedtimeBG: 11, //当天睡前
         },
         showOld: true,
         //历史胰岛素方案

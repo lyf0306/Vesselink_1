@@ -122,15 +122,19 @@
                         </text>
                         <text>
                             较上周{{sportData.deltaText}}了 <text>{{sportData.deltaCalorie}}</text> 千卡
+                        
                         </text>
                         <text>
                             日均消耗相当于
                         </text>
                         <text>
                             <text class="sportBoldText">{{sportData.calibration}}</text> 个鸡腿
+                            
+                        </text>
+                        <text>
+                            继续加油！
                         </text>
 
-                        继续加油！
                     </text>
                 </view>
             </view>
