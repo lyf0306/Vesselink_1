@@ -33,10 +33,9 @@ Page({
   patientLogin: function () {
     console.log("patient login");
     wx.login({
-      // 发送 res.code 到后台换取 openId, sessionKey, unionId
       success: (res) => {
         console.log(res.code);
-        wx.request({ // 调用登录接口，获取用户登录凭证token
+        wx.request({
           url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/auth?Action=LogIn`,
           method: 'POST',
           header: {
@@ -46,24 +45,32 @@ Page({
             "role": 0,
             "wechatId": res.code,
           },
-          success: (res) => { // 接口调用成功，获取token并缓存
+          success: (res) => {
             console.log(res);
             if (res.statusCode == 200) {
               console.log('token', res.data.message.token);
-              wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
+              wx.setStorageSync('token', res.data.message.token);
               this.getUserInfo();
-              wx.removeStorageSync('role')
+              wx.removeStorageSync('role');
               wx.setStorageSync('role', "patient");
-              setTimeout(() => {
-                wx.switchTab({
-                  url: '/pages/foodrecord/foodrecord',
+
+              // 检查是否是第一次登录
+              const isFirstLogin = wx.getStorageSync('isFirstLogin');
+              if (!isFirstLogin) {
+                // 如果是第一次登录，设置标志并跳转到另一个页面
+                wx.setStorageSync('isFirstLogin', true);
+                wx.navigateTo({
+                  url: '/pages/firstLogin/firstLogin'
                 });
-                // wx.navigateTo({
-                //   url:`/pages/firstLogin/firstLogin`
-                // })
-              }, 300)
+              } else {
+                // 如果不是第一次登录，跳转到正常页面
+                setTimeout(() => {
+                  wx.switchTab({
+                    url: '/pages/foodrecord/foodrecord',
+                  });
+                }, 300);
+              }
             } else {
-              // console.log("dfsafsdafasdfa");
               wx.showModal({
                 title: '登录错误',
                 content: "抱歉，我们将尽快检修",
@@ -75,12 +82,13 @@ Page({
             wx.showModal({
               title: '登录错误',
               content: '抱歉 我们将尽快检修',
-            })
+            });
           }
-        })
+        });
       }
-    })
+    });
   },
+
   // 医生登录
   doctorLogin() {
     //   console.log("doctor login");
@@ -112,15 +120,15 @@ Page({
             "wechatId": res.code,
           },
           success: (res) => { // 接口调用成功，获取token并缓存
-            console.log(res);          
+            console.log(res);
             if (res.statusCode == 200) {
-              console.log('token',res.data.message.token);
+              console.log('token', res.data.message.token);
               wx.setStorageSync('token', res.data.message.token); // 将token进行缓存到'token'字段
               this.getUserInfo();
               wx.removeStorageSync('role')
               wx.setStorageSync('role', "doctor");
               if (!wx.getStorageSync("visitedPatients")) {
-                  console.log(wx.getStorageSync("visitedPatients"))
+                console.log(wx.getStorageSync("visitedPatients"))
                 wx.setStorageSync('visitedPatients', []);
               }
               setTimeout(() => {

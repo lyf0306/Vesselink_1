@@ -1,16 +1,27 @@
-// pages/firstLogin/firstLogin.js
 var app = getApp();
 
 Page({
   data: {
-    birthday: formatDate(new Date()), // 使用自定义函数格式化当前时间
-    identityOptions: ['医生', '患者'],
-    identityIndex: 0,
-    preferredSchoolIndex: 0,
-    illnessDuration: 0,
-    // date: formatDate(new Date()), // 使用自定义函数格式化当前时间
+    gender: '', // 性别
+    date: '', // 出生日期
+    height: '', // 身高
+    weight: '', // 体重
+    illnessDuration: '', // 患病时长
+    bloodSugarUnit: 'mmol/L', // 偏好的血糖单位，默认值
     dateVisible: false,
     second: undefined, // 使用自定义函数格式化当前时间
+    activeGender: '',
+    activeUnit: '',
+  },
+
+  selectGender(e) {
+    const gender = e.currentTarget.dataset.gender;
+    // 更新性别并设置激活按钮
+    this.setData({
+      gender,
+      activeGender: gender // 新增字段来跟踪当前激活的性别,
+    });
+
   },
 
   showPicker(e) {
@@ -31,7 +42,6 @@ Page({
       [`${mode}Visible`]: false,
     });
   },
-
   onConfirm(e) {
     const {
       value
@@ -42,136 +52,141 @@ Page({
     this.setData({
       [mode]: value,
     });
-    // this.setData({
-    //   dietInfo: {}
-    // })
+    this.setData({
+      dietInfo: {}
+    })
     this.hidePicker();
   },
   onColumnChange(e) {
     console.log('pick', e?.detail?.value);
   },
 
-  onBirthdayChange(e) {
+  // 处理输入
+  onInput(e) {
+    const {
+      value
+    } = e.detail;
+    const {
+      field
+    } = e.currentTarget.dataset; // 使用 data-field 属性
+
     this.setData({
-      birthday: e.detail.value
-    })
+      [field]: value,
+    });
   },
 
-  onIdentityChange(e) {
+  // 选择血糖单位
+  selectBloodSugarUnit(e) {
+    const unit = e.currentTarget.dataset.unit;
     this.setData({
-      identityIndex: e.detail.value
-    })
+      bloodSugarUnit: unit,
+      activeUnit: unit
+    });
   },
 
-  onPreferredSchoolChange(e) {
-    this.setData({
-      preferredSchoolIndex: e.detail.value
-    })
-  },
-
-  onIllnessDurationInput(e) {
-    this.setData({
-      illnessDuration: parseInt(e.detail.value)
-    })
-  },
-
+  // 提交信息
   onSubmit() {
     const {
-      birthday,
-      identityOptions,
-      identityIndex,
-      preferredSchoolOptions,
-      preferredSchoolIndex,
-      illnessDuration
-    } = this.data
+      gender,
+      date,
+      height,
+      weight,
+      illnessDuration,
+      bloodSugarUnit,
+    } = this.data;
 
     // 表单验证
-    if (!birthday || identityIndex === -1 || preferredSchoolIndex === -1 || !illnessDuration) {
+    if (!gender) {
       wx.showToast({
-        title: '请填写所有必填项',
+        title: '请选择性别',
+        icon: 'none'
+      });
+      return;
+    }
+    if (!date) {
+      wx.showToast({
+        title: '请选择出生日期',
+        icon: 'none'
+      });
+      return;
+    }
+    if (!height) {
+      wx.showToast({
+        title: '请填写身高',
+        icon: 'none'
+      });
+      return;
+    }
+    if (!weight) {
+      wx.showToast({
+        title: '请填写体重',
+        icon: 'none'
+      });
+      return;
+    }
+    if (!illnessDuration) {
+      wx.showToast({
+        title: '请填写患病时长',
         icon: 'none'
       });
       return;
     }
 
-    const formData = {
-      gender: identityIndex === 0 ? '男' : '女',
-      birthday,
-      identity: identityOptions[identityIndex],
-      illnessDuration,
-      preferredUnit: identityIndex === 0 ? 'mmol/L' : 'mol/L',
-    }
-    console.log('Form Data:', formData);
-
-    // 提交表单
-    wx.showLoading({
-      title: '信息提交中...'
-    });
-    wx.request({ // 调用接口
-      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/files/upload?Name=avatar`,
-      method: 'POST',
-      header: {
-        "Content-Type": "image/jpeg",
-        "x-api-key": wx.getStorageSync('token')
-      },
-      data: ab,
-      success: (res) => { // 接口调用成功，获取token并缓存
-        if (res.statusCode == 200) {
-          console.log("request");
-          console.log(res.data.message);
-          that.setData({
-            imgId: res.data.message,
-            predHid: false
-          });
-          console.log("upload successfully");
-        } else {
-          console.log("upload unsuccessfully");
-        }
-      },
-      fail() {
-        console.log("upload unsuccessfully");
-      }
-    });
-
-    wx.request({
-      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user`,
-      method: 'POST',
-      data: formData,
+    // 获取用户信息
+    wx.getUserProfile({
+      desc: '获取用户昵称用于提交', // 说明
       success: (res) => {
-        wx.hideLoading();
-        if (res.data.success) {
-          wx.showToast({
-            title: '提交成功',
-            icon: 'success'
-          });
-          // 重置表单
-          this.setData({
-            birthday: '',
-            identityIndex: -1,
-            preferredSchoolIndex: -1,
-            illnessDuration: ''
-          });
-        } else {
-          wx.showToast({
-            title: '提交失败',
-            icon: 'none'
-          });
-        }
+        const userInfo = res.userInfo; // 获取用户信息
+        // 打印提交信息
+        console.log('提交信息:', {
+          username: userInfo.nickName, // 获取用户名
+          gender,
+          date,
+          height,
+          weight,
+          illnessDuration,
+          bloodSugarUnit,
+        });
+
+        wx.request({
+          url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user`,
+          method: 'POST',
+          data: {
+            username: userInfo.nickName, // 将用户名作为参数传入
+            gender,
+            date,
+            height,
+            weight,
+            illnessDuration,
+            bloodSugarUnit,
+          },
+          success: (res) => {
+            // 处理成功响应
+            if (res.statusCode == 200) {
+              console.log("upload successfully");
+              wx.switchTab({
+                url: '/pages/foodrecord/foodrecord',
+              });
+            } else {
+              console.log("upload unsuccessfully");
+            }
+          },
+          fail: (err) => {
+            // 处理错误
+            console.log("upload unsuccessfully");
+          }
+        });
       },
       fail: (err) => {
-        wx.hideLoading();
         wx.showToast({
-          title: '网络错误,请稍后重试',
+          title: '获取用户信息失败',
           icon: 'none'
         });
-        console.error('Form submission error:', err);
+        console.error('获取用户信息失败:', err);
       }
     });
-    wx.switchTab({
-      url: '/pages/foodrecord/foodrecord',
-    });
   }
-})
+});
 
 function formatDate(date) {
   var year = date.getFullYear();
