@@ -29,7 +29,7 @@ let sugarChartOption = {
         left: '75%', //图例距离左的距离
         y: 'center', //图例上下居中
     },
-    color: ['#00D868', '#F19696', '#ffca28'], 
+    color: ['#00D868', '#F19696', '#ffca28'],
     series: [{
         name: '血糖',
         type: 'pie',
@@ -77,10 +77,10 @@ function initSugarChart(canvas, width, height, dpr) {
 //饮食图表
 let foodChart;
 let foodChartData = {
-    date:['12', '13', '14', '15', '16', '17', '18'],
-    protein:[0, 0, 0, 0, 20, 0, 5],//蛋白质
-    cbd:[10, 10, 10, 10, 25, 0, 6],//碳水
-    fat:[5, 5, 5, 5, 20, 30, 60],//脂肪
+    date: ['12', '13', '14', '15', '16', '17', '18'],
+    protein: [0, 0, 0, 0, 20, 0, 5], //蛋白质
+    cbd: [10, 10, 10, 10, 25, 0, 6], //碳水
+    fat: [5, 5, 5, 5, 20, 30, 60], //脂肪
 
 
 }
@@ -127,7 +127,7 @@ let foodChartOption = {
 
     xAxis: {
         type: 'category',
-        data: foodChartData.date ,
+        data: foodChartData.date,
         axisLine: {
             onZero: true
         },
@@ -158,13 +158,13 @@ let foodChartOption = {
         },
         {
             name: "碳水",
-            data:foodChartData.cbd ,
+            data: foodChartData.cbd,
             type: 'line',
             smooth: false, //
         },
         {
             name: "脂肪",
-            data:foodChartData.fat ,
+            data: foodChartData.fat,
             type: 'line',
             smooth: false, //
         }
@@ -186,10 +186,10 @@ function initFoodChart(canvas, width, height, dpr) {
 // 运动图表
 let sportChart;
 let sportChartData = {
-    date:['12', '13', '14', '15', '16', '17', '18'],
-    value:[10, 22, 15, 15, 9, 16, 20]
+    date: ['12', '13', '14', '15', '16', '17', '18'],
+    value: [10, 22, 15, 15, 9, 16, 20]
 }
-    
+
 let sportChartOption = {
     xAxis: {
         data: sportChartData.date
@@ -241,8 +241,18 @@ Page({
      * 页面的初始数据
      */
     data: {
-        sugarLowLabel:3.9,
-        sugarHighLabel:10,
+        timeData: {
+            year: '2024年',
+            month: '1月',
+            dates: ['1/1', '1/2', '1/3', '1/4', '1/5', '1/6', '1/7'],
+            startDate: '01.01', // 格式化为 YYYY-MM-DD
+            startTime: Math.floor(new Date().getTime() / 1000),
+            endDate: '01.07',
+            endTime: Math.floor(new Date().getTime() / 1000),
+            note: '01.1-01.07'
+        },
+        sugarLowLabel: 3.9,
+        sugarHighLabel: 10,
         sugarChart: {
             onInit: initSugarChart
         },
@@ -254,20 +264,14 @@ Page({
         },
         showedModel: "sugar",
         sugarData: {
-            startTime: 1717948800,
-            endTime: 1718553599,
-            date:['8/12','8/13','8/14','8/15','8/16','8/17','8/18',],
-            dateData:{},
+            dateData: {},
             sumTimes: 2,
             normalTimes: 1,
             highTimes: 1,
             lowTimes: 0,
         },
         foodData: {
-            startTime: 1719158400,
-            endTime: 1719763199,
-            date:['8/12','8/13','8/14','8/15','8/16','8/17','8/18',],
-            dateData:{},
+            dateData: {},
             sumTimes: 7,
             threeTimes: 3,
             twoTimes: 3,
@@ -275,10 +279,8 @@ Page({
             snackTimes: 3
         },
         sportData: {
-            end_time:1725507147,
-            highestHeartRate:[],
-            lowestHeartRate:[],
-        
+            highestHeartRate: [],
+            lowestHeartRate: [],
 
             sumTimes: 3,
             sumCalorie: 1197,
@@ -302,20 +304,20 @@ Page({
                 "x-api-key": wx.getStorageSync('token'),
             },
             data: {
-                end_time: this.data.sugarData.endTime
+                end_time: this.data.timeData.endTime
             },
             success: (res) => {
                 console.log(res)
                 if (res.data.code == 200) {
-                    var message=res.data.message;
+                    var message = res.data.message;
                     this.setData({
                         'sugarData.dateData': message.average.map(row => row.map(num => parseFloat(num.toFixed(1)))), // 对二维数组的每个数字保留两位小数
                         'sugarData.normalTimes': parseFloat(message.normal.toFixed(1)), // 保留1位小数
-                        'sugarData.highTimes': parseFloat(message.high.toFixed(1)),     // 保留1位小数
-                        'sugarData.lowTimes': parseFloat(message.low.toFixed(1)),       // 保留1位小数
-                        'sugarData.sumTimes': parseFloat(message.total.toFixed(1))      // 保留1位小数
+                        'sugarData.highTimes': parseFloat(message.high.toFixed(1)), // 保留1位小数
+                        'sugarData.lowTimes': parseFloat(message.low.toFixed(1)), // 保留1位小数
+                        'sugarData.sumTimes': parseFloat(message.total.toFixed(1)) // 保留1位小数
                     });
-                    
+
                     sugarChartData[0].value = parseFloat(message.normal.toFixed(1));
                     sugarChartData[1].value = parseFloat(message.high.toFixed(1));
                     sugarChartData[2].value = parseFloat(message.low.toFixed(1));
@@ -335,73 +337,76 @@ Page({
                 "x-api-key": wx.getStorageSync('token'),
             },
             data: {
-                end_time: this.data.foodData.endTime
+                end_time: this.data.timeData.endTime
             },
             success: (res) => {
                 console.log(res)
                 if (res.data.code == 200) {
-                    var diets=res.data.message.diets;
-                    var sumTimes=0;
-                    var threeTimes=0;
-                    var twoTimes=0;
-                    var oneTimes=0;
-                    var snackTimes=0;
-                    var breakfastList=[],lunchList=[],dinnerList=[],snackList=[];
-                    var proteinList=[],cbdList=[],fatList=[];
-                    for(var diet of diets){
-                        var times=0;
+                    var diets = res.data.message.diets;
+                    var sumTimes = 0;
+                    var threeTimes = 0;
+                    var twoTimes = 0;
+                    var oneTimes = 0;
+                    var snackTimes = 0;
+                    var breakfastList = [],
+                        lunchList = [],
+                        dinnerList = [],
+                        snackList = [];
+                    var proteinList = [],
+                        cbdList = [],
+                        fatList = [];
+                    for (var diet of diets) {
+                        var times = 0;
                         breakfastList.push(diet.breakfast);
                         lunchList.push(diet.lunch);
                         dinnerList.push(diet.dinner);
-                        // snackList.push(diet.snack);
-                        snackList.push(0);//待修改
+                        snackList.push(diet.snack);
 
                         proteinList.push(diet.protein);
                         cbdList.push(diet.cbd);
                         fatList.push(diet.fat);
 
-                        times=diet.breakfast+diet.lunch+diet.dinner;
-                        if(times>0)
-                        sumTimes+=1;
-                        switch(times){
+                        times = diet.breakfast + diet.lunch + diet.dinner;
+                        if (times > 0)
+                            sumTimes += 1;
+                        switch (times) {
                             case 1:
-                                oneTimes+=1;
+                                oneTimes += 1;
                                 break;
                             case 2:
-                                twoTimes+=1;
+                                twoTimes += 1;
                                 break;
                             case 3:
-                                threeTimes+=1;
+                                threeTimes += 1;
                                 break;
                             default:
                                 break;
                         }
-                        // snackTimes+=diet.snack;//待修改
-
+                        snackTimes += diet.snack;
                     }
-                    var dateData={
-                        'breakfast':breakfastList,
-                        'lunch':lunchList,
-                        'dinner':dinnerList,
-                        'snack':snackList,
+                    var dateData = {
+                        'breakfast': breakfastList,
+                        'lunch': lunchList,
+                        'dinner': dinnerList,
+                        'snack': snackList,
                     }
-                    console.log(dateData)
                     this.setData({
-                        'foodData.dateData':dateData,
-                        'foodData.sumTimes':sumTimes,
-                        'foodData.threeTimes':threeTimes,
-                        'foodData.twoTimes':twoTimes,
-                        'foodData.oneTimes':oneTimes,
-                        'foodData.snackTimes':snackTimes,
+                        'foodData.dateData': dateData,
+                        'foodData.sumTimes': sumTimes,
+                        'foodData.threeTimes': threeTimes,
+                        'foodData.twoTimes': twoTimes,
+                        'foodData.oneTimes': oneTimes,
+                        'foodData.snackTimes': snackTimes,
                     })
-                    
-                    foodChartData.protein=proteinList;
-                    foodChartData.cbd=cbdList;
-                    foodChartData.fat=fatList;
+
+                    foodChartData.protein = proteinList;
+                    foodChartData.cbd = cbdList;
+                    foodChartData.fat = fatList;
                     foodChartOption.series[0].data = foodChartData.protein;
                     foodChartOption.series[1].data = foodChartData.cbd;
                     foodChartOption.series[2].data = foodChartData.fat;
-                    foodChart.setOption(foodChartOption,true);
+                    foodChartOption.xAxis.data=foodChartData.date;
+                    foodChart.setOption(foodChartOption, true);
 
 
                 }
@@ -417,15 +422,16 @@ Page({
                 "x-api-key": wx.getStorageSync('token'),
             },
             data: {
-                end_time: this.data.sportData.endTime
+                end_time: this.data.timeData.endTime
             },
             success: (res) => {
                 console.log(res)
                 if (res.data.code == 200) {
-                    var hearts=res.data.message.hearts;
-                    var averageList=[],highestList=[],lowestList=[];
-                    for(var heart of hearts)
-                    {
+                    var hearts = res.data.message.hearts;
+                    var averageList = [],
+                        highestList = [],
+                        lowestList = [];
+                    for (var heart of hearts) {
                         averageList.push(heart.average);
                         highestList.push(heart.highest);
                         lowestList.push(heart.lowest);
@@ -435,11 +441,39 @@ Page({
                         'sportData.highestHeartRate': highestList,
                         'sportData.lowestHeartRate': lowestList,
                     });
-                    
+
                     sportChartData.value = averageList;
                     sportChartOption.series[0].data = sportChartData.value;
+                    sportChartOption.xAxis.data=sportChartData.date;
                     sportChart.setOption(sportChartOption, true);
 
+
+                }
+            }
+        })
+    },
+
+    getCalorieData() {
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/sport?Action=ReportCalorie`,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token'),
+            },
+            data: {
+                end_time: this.data.timeData.endTime
+            },
+            success: (res) => {
+                console.log(res)
+                if (res.data.code == 200) {
+                    var message = res.data.message;
+                    this.setData({
+                        'sportData.sumTimes': message.days,
+                        'sportData.sumCalorie': message.calorie,
+                        'sportData.deltaCalorie': Math.abs(message.change),
+                        'sportData.deltaText': message.change>=0?'增加':'减少',                        'sportData.calibration': message.chick_leg
+                    });
 
                 }
             }
@@ -451,9 +485,26 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
+        var data = JSON.parse(options.data)
+        var dateObj = new Date(data.startTime * 1000);
+        var dates = []
+        for (var i = 0; i < 7; i++) {
+            var month = dateObj.getMonth() + 1;
+            var date = dateObj.getDate();
+            dates.push(month.toString() + '/' + date.toString())
+            dateObj.setDate(dateObj.getDate() + 1);
+        }
+        data.dates = dates;
+        foodChartData.date = dates
+        sportChartData.date = dates
+        this.setData({
+            timeData: data
+        })
+        console.log(this.data.timeData)
         this.getBloodSugarData();
         this.getFoodData();
         this.getSportData();
+        this.getCalorieData();
     },
 
     /**

@@ -18,8 +18,8 @@
         "pages/insulinDoseOriginal/insulinDoseOriginal",
         "pages/insulinDoseAdjust/insulinDoseAdjust",
         "pages/dataupload/dataupload",
-        "pages/firstLogin/firstLogin"
-
+        "pages/firstLogin/firstLogin",
+        "pages/reportdate/reportdate"
     ],
     "tabBar": {
         "custom": true,

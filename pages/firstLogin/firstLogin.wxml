@@ -6,11 +6,12 @@
 
   <view class="table-container">
     <view class="table-header">填写您的基础信息</view>
+
     <view class="table-row">
       <view class="table-cell section-title">性别</view>
       <view class="table-cell gender-selector">
-        <view class="gender-btn gender-btn-left">我是男性</view>
-        <view class="gender-btn gender-btn-right">我是女性</view>
+        <view class="gender-btn gender-btn-left {{activeGender === 'male' ? 'active' : ''}}" data-gender="male" bindtap="selectGender">我是男性</view>
+        <view class="gender-btn gender-btn-right {{activeGender === 'female' ? 'active' : ''}}" data-gender="female" bindtap="selectGender">我是女性</view>
       </view>
     </view>
 
@@ -24,29 +25,29 @@
     <view class="table-row">
       <view class="table-cell section-title">身高</view>
       <view class="table-cell">
-        <input placeholder="请输入您的身高(cm)" bindinput="onIllnessDurationInput" />
+        <input placeholder="请输入您的身高(cm)" bindinput="onInput" data-field="height" />
       </view>
     </view>
 
     <view class="table-row">
       <view class="table-cell section-title">体重</view>
       <view class="table-cell">
-        <input placeholder="请输入您的体重(kg)" bindinput="onIllnessDurationInput" />
+        <input placeholder="请输入您的体重(kg)" bindinput="onInput" data-field="weight" />
       </view>
     </view>
 
     <view class="table-row">
       <view class="table-cell section-title">患病时长</view>
       <view class="table-cell">
-        <input placeholder="请输入患病时长(年)" bindinput="onIllnessDurationInput" />
+        <input placeholder="请输入患病时长(年)" bindinput="onInput" data-field="illnessDuration" />
       </view>
     </view>
 
     <view class="table-row">
       <view class="table-cell section-title">偏好的血糖单位</view>
       <view class="table-cell gender-selector">
-        <view class="gender-btn gender-btn-left">mmol/L</view>
-        <view class="gender-btn gender-btn-right">mol/L</view>
+        <view class="gender-btn gender-btn-left {{activeUnit === 'mmol/L' ? 'active' : ''}}" data-unit="mmol/L" bindtap="selectBloodSugarUnit">mmol/L</view>
+        <view class="gender-btn gender-btn-right {{activeUnit === 'mol/L' ? 'active' : ''}}" data-unit="mol/L" bindtap="selectBloodSugarUnit">mol/L</view>
       </view>
     </view>
   </view>

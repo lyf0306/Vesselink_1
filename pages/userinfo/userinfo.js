@@ -44,7 +44,7 @@ Page({
         // })
         // return
         wx.navigateTo({
-            url: '../report/report',
+            url: '../reportdate/reportdate',
         })
     },
     goToEditPage: function () {
