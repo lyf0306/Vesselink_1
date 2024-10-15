@@ -2,11 +2,12 @@ var app = getApp();
 
 Page({
   data: {
-    gender: '', // 性别
+    gender: 0, // 性别
     date: '', // 出生日期
-    height: '', // 身高
-    weight: '', // 体重
-    illnessDuration: '', // 患病时长
+    formatDate: undefined,
+    height: undefined, // 身高
+    weight: undefined, // 体重
+    illnessDuration: undefined, // 患病时长
     bloodSugarUnit: 'mmol/L', // 偏好的血糖单位，默认值
     dateVisible: false,
     second: undefined, // 使用自定义函数格式化当前时间
@@ -16,12 +17,16 @@ Page({
 
   selectGender(e) {
     const gender = e.currentTarget.dataset.gender;
-    // 更新性别并设置激活按钮
     this.setData({
-      gender,
       activeGender: gender // 新增字段来跟踪当前激活的性别,
     });
 
+    const genderValue = gender === 'male' ? 1 : gender === 'female' ? 2 : null;
+
+    // 更新性别并设置激活按钮
+    this.setData({
+      gender: genderValue,
+    });
   },
 
   showPicker(e) {
@@ -52,9 +57,6 @@ Page({
     this.setData({
       [mode]: value,
     });
-    this.setData({
-      dietInfo: {}
-    })
     this.hidePicker();
   },
   onColumnChange(e) {
@@ -70,8 +72,11 @@ Page({
       field
     } = e.currentTarget.dataset; // 使用 data-field 属性
 
+    // 将输入的字符串转换为浮点数
+    const numericValue = parseFloat(value);
+
     this.setData({
-      [field]: value,
+      [field]: numericValue, // 更新为浮点数
     });
   },
 
@@ -86,9 +91,14 @@ Page({
 
   // 提交信息
   onSubmit() {
+    this.setData({
+      formatDate: Math.floor(new Date(this.data.date).getTime() / 1000)
+    });
+
     const {
       gender,
       date,
+      formatDate,
       height,
       weight,
       illnessDuration,
@@ -133,58 +143,59 @@ Page({
     }
 
     // 获取用户信息
-    wx.getUserProfile({
-      desc: '获取用户昵称用于提交', // 说明
-      success: (res) => {
-        const userInfo = res.userInfo; // 获取用户信息
-        // 打印提交信息
-        console.log('提交信息:', {
-          username: userInfo.nickName, // 获取用户名
-          gender,
-          date,
-          height,
-          weight,
-          illnessDuration,
-          bloodSugarUnit,
-        });
+    const username = wx.getStorageSync('userInfo').username;
+    // 打印提交信息
+    console.log('提交信息:', {
+      username: username, // 获取用户名
+      gender,
+      formatDate,
+      height,
+      weight,
+      illnessDuration,
+      bloodSugarUnit,
+    });
 
-        wx.request({
-          url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user`,
-          method: 'POST',
-          data: {
-            username: userInfo.nickName, // 将用户名作为参数传入
-            gender,
-            date,
-            height,
-            weight,
-            illnessDuration,
-            bloodSugarUnit,
-          },
-          success: (res) => {
-            // 处理成功响应
-            if (res.statusCode == 200) {
-              console.log("upload successfully");
-              wx.switchTab({
-                url: '/pages/foodrecord/foodrecord',
-              });
-            } else {
-              console.log("upload unsuccessfully");
-            }
-          },
-          fail: (err) => {
-            // 处理错误
-            console.log("upload unsuccessfully");
-          }
-        });
+    wx.request({
+      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/user?Action=UpdateUserInfo`,
+      method: 'POST',
+      header: {
+        "Content-Type": "application/json",
+        "x-api-key": wx.getStorageSync('token'),
+      },
+      data: {
+        "username": username, // 将用户名作为参数传入
+        "avatar": "",
+        "gender": gender,
+        "birthday": formatDate,
+        "height": height,
+        "weight": weight,
+        "illness_duration": illnessDuration,
+        "glucose_unit": bloodSugarUnit,
+      },
+      success: (res) => {
+        // 处理成功响应
+        if (res.statusCode == 200) {
+          wx.switchTab({
+            url: '/pages/foodrecord/foodrecord',
+          });
+        } else {
+          console.log(res.data.message)
+          console.log("upload unsuccessfully");
+        }
       },
       fail: (err) => {
-        wx.showToast({
-          title: '获取用户信息失败',
-          icon: 'none'
-        });
-        console.error('获取用户信息失败:', err);
+        // 处理错误
+        console.log(err)
+        console.log("upload unsuccessfully");
       }
     });
+  },
+  fail: (err) => {
+    wx.showToast({
+      title: '获取用户信息失败',
+      icon: 'none'
+    });
+    console.error('获取用户信息失败:', err);
   }
 });
 
@@ -195,16 +206,16 @@ function formatDate(date) {
   return year + '-' + month + '-' + day;
 }
 
-// 自定义函数，格式化日期时间
-function formatTime(date) {
-  var hours = date.getHours();
-  var minutes = padZero(date.getMinutes());
-  // var seconds = padZero(date.getSeconds());
-  // console.log(date)
-  return hours + ':' + minutes;
-}
+// // 自定义函数，格式化日期时间
+// function formatTime(date) {
+//   var hours = date.getHours();
+//   var minutes = padZero(date.getMinutes());
+//   // var seconds = padZero(date.getSeconds());
+//   // console.log(date)
+//   return hours + ':' + minutes;
+// }
 
-// 自定义函数，补零
-function padZero(num) {
-  return (num < 10 ? '0' : '') + num;
-}
+// // 自定义函数，补零
+// function padZero(num) {
+//   return (num < 10 ? '0' : '') + num;
+// }
