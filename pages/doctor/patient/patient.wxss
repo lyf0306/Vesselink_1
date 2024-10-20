@@ -258,7 +258,7 @@
 
 
 .subTitleText{
-    width: 28%;
+    width: 30%;
     margin: 10px 10px;
     color: #02571F;
     font-family: Poppins;
