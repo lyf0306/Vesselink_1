@@ -258,7 +258,7 @@
 
 
 .subTitleText{
-    width: 90%;
+    width: 28%;
     margin: 10px 10px;
     color: #02571F;
     font-family: Poppins;
@@ -267,7 +267,15 @@
     line-height: 24px;
     letter-spacing: 0px;
     text-align: left;
+    /* background-color: rgb(112, 79, 37); */
 }
+
+.subTitleTextWithIcon {
+  display: flex;
+  align-items: center; /* 垂直居中对齐 */
+  justify-content: flex-start; /* 子元素紧挨在一起 */
+}
+
 .patientSugar{
     width: 90%;
     height: 100%;

@@ -415,35 +415,6 @@ Component({
     //页面数据
     data: {
         
-        // config: {
-        //     canvasSize: {
-        //         width: 400,
-        //         height: 400
-        //     },
-        //     percent: 80,
-        //     barStyle: [{
-        //         width: 20,
-        //         fillStyle: '#f0f0f0'
-        //     }, {
-        //         width: 20,
-        //         fillStyle: [{
-        //             position: 0,
-        //             color: '#56B37F'
-        //         }, {
-        //             position: 1,
-        //             color: '#c0e674'
-        //         }]
-        //     }],
-        //     needDot: true,
-        //     dotStyle: [{
-        //         r: 20,
-        //         fillStyle: '#FCFCFC',
-        //         shadow: 'rgba(0,0,0,.15)'
-        //     }, {
-        //         r: 10,
-        //         fillStyle: '#56B37F'
-        //     }]
-        // },
         percentage: 0,
         existedData: '',
         predictedData: '',
@@ -585,10 +556,10 @@ Component({
                     "x-api-key": wx.getStorageSync('token')
                 },
                 data: {
-                    "patient_id": this.data.patient_id,
+                    "patient_id": parseInt(this.data.patient_id),
                 },
                 success: (res) => {
-                    console.log(res);
+                    console.log("getYears successfully",res);
                     if (res.statusCode == 200) {
                         var yearsList = res.data.message.filters;
                         this.setData({
@@ -611,11 +582,11 @@ Component({
                     "x-api-key": wx.getStorageSync('token')
                 },
                 data: {
-                    "patient_id": this.data.patient_id,
+                    "patient_id": parseInt(this.data.patient_id),
                     "year": year,
                 },
                 success: (res) => {
-                    console.log(res);
+                  console.log("getYears getMonths",res);
                     var monthsList = res.data.message.filters;
                     this.setData({
                         months: monthsList
@@ -627,6 +598,12 @@ Component({
             this.setData({
                 days: []
             })
+            const requestData = {
+              "patient_id": parseInt(this.data.patient_id),
+              "year": year,
+              "month": month + 1
+            }
+            console.log("requestData in getYears",requestData)
             wx.request({ // 调用接口
                 url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=GetBgFilter`,
                 method: 'POST',
@@ -634,14 +611,9 @@ Component({
                     "Content-Type": "application/json",
                     "x-api-key": wx.getStorageSync('token')
                 },
-                data: {
-                    "patient_id": this.data.patient_id,
-                    "year": year,
-                    "month": month + 1
-
-                },
+                data: requestData,
                 success: (res) => {
-                    console.log(res);
+                  console.log("getDays successfully",res);
                     var daysList = res.data.message.filters;
                     var spotsList = [];
                     if (daysList != null)
@@ -665,13 +637,13 @@ Component({
                     "x-api-key": wx.getStorageSync('token')
                 },
                 data: {
-                    "patient_id": this.data.patient_id,
+                    "patient_id": parseInt(this.data.patient_id),
                     "start": time,
                     "end": time + 24 * 60 * 60 - 1
                 },
 
                 success: (res) => { // 接口调用成功，获取token并缓存
-                    console.log(res);
+                  console.log("getBloodSugarData successfully",res);
                     if (res.statusCode == 200) {
                         var bgs = startToCurrentFilter(res.data.message.bgs);
                         console.log(bgs);
@@ -719,7 +691,7 @@ Component({
                     "time": time
                 },
                 success: (res) => { // 接口调用成功，获取token并缓存
-                    console.log(res);
+                  console.log("getPredictedBloodSugarData successfully",res);
                     if (res.statusCode == 200) {
                         var results = res.data.message;
                         if (results.length > 0) {
@@ -757,7 +729,6 @@ Component({
      * 在组件实例进入页面节点树时执行
      */
     attached() {
-        console.log(3321)
         var today = new Date();
         today.setHours(0, 0, 0, 0); //改成十位日期形式
         this.setData({

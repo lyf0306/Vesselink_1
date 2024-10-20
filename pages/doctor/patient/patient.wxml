@@ -2,103 +2,106 @@
 <!-- <text>pages/doctor/patient/patient.wxml</text> -->
 
 <view class="patient-info-wrapper">
-    <view class="WelcomeBar">
-        <view class="hello">你好</view>
-        <view class="name">患者基础信息</view>
-    </view>
+  <view class="WelcomeBar">
+    <view class="hello">你好</view>
+    <view class="name">患者基础信息</view>
+  </view>
 
-    <view class="Card">
-        <view class="info-tag">基础信息</view>
-        <view class="info-item verticalLayout">
-            <view class="horizontalLayout">
-                <view class="info-label">体重(kg)</view>
-                <t-stepper defaultValue="{{basalInfo.bw}}" theme="outline" value="{{basalInfo.bw}}" bind:change="updateBW" />
-            </view>
+  <view class="Card">
+    <view class="info-tag">基础信息</view>
+    <view class="info-item verticalLayout">
+      <view class="horizontalLayout">
+        <view class="info-label">体重(kg)</view>
+        <t-stepper defaultValue="{{basalInfo.bw}}" theme="outline" value="{{basalInfo.bw}}" bind:change="updateBW" />
+      </view>
 
-            <view class="info-divider"></view>
+      <view class="info-divider"></view>
 
-            <view class="horizontalLayout">
-                <view class="info-label">年龄段</view>
-                <view class="info-picker">
-                    <view>{{ageGroup[basalInfo.ageIndex]}}</view>
-                    <picker bindchange="ageGroupBindPickerChange" value="{{basalInfo.ageIndex}}" range="{{ageGroup}}">
-                        <t-icon name="chevron-down" size="25px"></t-icon>
-                    </picker>
-                </view>
-            </view>
-
-            <view class="info-divider"></view>
-
-            <view class="horizontalLayout">
-                <view class="info-label">糖尿病类型</view>
-                <view class="info-picker">
-                    <view>{{diaTypeArray[basalInfo.diaTypeIndex]}}</view>
-                    <picker bindchange="diaTypeBindPickerChange" value="{{basalInfo.diaTypeIndex}}" range="{{diaTypeArray}}">
-                        <t-icon name="chevron-down" size="25px"></t-icon>
-                    </picker>
-                </view>
-            </view>
-
-            <view class="info-divider"></view>
-
-            <view class="horizontalLayout">
-                <view class="info-label">餐前目标血糖(mg/dL)</view>
-                <view class="info-range">
-                    <input bindinput="idealBGBindInput0" value="{{basalInfo.idealBG[0]}}" type="digit" class="info-input-bar" />
-                    <view>~</view>
-                    <input bindinput="idealBGBindInput1" value="{{basalInfo.idealBG[1]}}" type="digit" class="info-input-bar" />
-                </view>
-            </view>
-
-            <view class="info-divider"></view>
-
-            <view class="horizontalLayout">
-                <view class="info-label">餐后目标血糖(mg/dL)</view>
-                <view class="info-range">
-                    <input bindinput="idealBGBindInput2" value="{{basalInfo.idealBG[2]}}" type="digit" class="info-input-bar" />
-                    <view>~</view>
-                    <input bindinput="idealBGBindInput3" value="{{basalInfo.idealBG[3]}}" type="digit" class="info-input-bar" />
-                </view>
-            </view>
-
-            <view class="info-divider"></view>
-
-            <view class="horizontalLayout">
-                <view class="info-label">是否接受过治疗</view>
-                <view class="button-group">
-                    <t-button class="{{basalInfo.ifCureIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectYes">
-                        是
-                    </t-button>
-                    <t-button class="{{basalInfo.ifCureIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectNo">
-                        否
-                    </t-button>
-                </view>
-            </view>
-
-            <view class="info-divider" wx:if="{{ifShow}}"></view>
-
-            <view wx:if="{{ifShow}}" class="horizontalLayout">
-                <view class="info-label">历史治疗每日胰岛素总量</view>
-                <input bindinput="cureTDIBindInput" value="{{basalInfo.cureTDI}}" type="digit" class="myInput2" />
-            </view>
-
-            <view class="info-divider" wx:if="{{ifShow}}"></view>
-
-            <view wx:if="{{ifShow}}" class="horizontalLayout">
-                <view class="info-label">血糖控制情况</view>
-                <picker bindchange="bgConBindPickerChange" value="{{basalInfo.bgConIndex}}" range="{{BGConArray}}" class="myInput">{{BGConArray[basalInfo.bgConIndex]}}</picker>
-            </view>
+      <view class="horizontalLayout">
+        <view class="info-label">年龄段</view>
+        <view class="info-picker">
+          <view>{{ageGroup[basalInfo.ageIndex]}}</view>
+          <picker bindchange="ageGroupBindPickerChange" value="{{basalInfo.ageIndex}}" range="{{ageGroup}}">
+            <t-icon name="chevron-down" size="25px"></t-icon>
+          </picker>
         </view>
+      </view>
+
+      <view class="info-divider"></view>
+
+      <view class="horizontalLayout">
+        <view class="info-label">糖尿病类型</view>
+        <view class="info-picker">
+          <view>{{diaTypeArray[basalInfo.diaTypeIndex]}}</view>
+          <picker bindchange="diaTypeBindPickerChange" value="{{basalInfo.diaTypeIndex}}" range="{{diaTypeArray}}">
+            <t-icon name="chevron-down" size="25px"></t-icon>
+          </picker>
+        </view>
+      </view>
+
+      <view class="info-divider"></view>
+
+      <view class="horizontalLayout">
+        <view class="info-label">餐前目标血糖(mg/dL)</view>
+        <view class="info-range">
+          <input bindinput="idealBGBindInput0" value="{{basalInfo.idealBG[0]}}" type="digit" class="info-input-bar" />
+          <view>~</view>
+          <input bindinput="idealBGBindInput1" value="{{basalInfo.idealBG[1]}}" type="digit" class="info-input-bar" />
+        </view>
+      </view>
+
+      <view class="info-divider"></view>
+
+      <view class="horizontalLayout">
+        <view class="info-label">餐后目标血糖(mg/dL)</view>
+        <view class="info-range">
+          <input bindinput="idealBGBindInput2" value="{{basalInfo.idealBG[2]}}" type="digit" class="info-input-bar" />
+          <view>~</view>
+          <input bindinput="idealBGBindInput3" value="{{basalInfo.idealBG[3]}}" type="digit" class="info-input-bar" />
+        </view>
+      </view>
+
+      <view class="info-divider"></view>
+
+      <view class="horizontalLayout">
+        <view class="info-label">是否接受过治疗</view>
+        <view class="button-group">
+          <t-button class="{{basalInfo.ifCureIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectYes">
+            是
+          </t-button>
+          <t-button class="{{basalInfo.ifCureIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectNo">
+            否
+          </t-button>
+        </view>
+      </view>
+
+      <view class="info-divider" wx:if="{{ifShow}}"></view>
+
+      <view wx:if="{{ifShow}}" class="horizontalLayout">
+        <view class="info-label">历史治疗每日胰岛素总量</view>
+        <input bindinput="cureTDIBindInput" value="{{basalInfo.cureTDI}}" type="digit" class="myInput2" />
+      </view>
+
+      <view class="info-divider" wx:if="{{ifShow}}"></view>
+
+      <view wx:if="{{ifShow}}" class="horizontalLayout">
+        <view class="info-label">血糖控制情况</view>
+        <picker bindchange="bgConBindPickerChange" value="{{basalInfo.bgConIndex}}" range="{{BGConArray}}" class="myInput">{{BGConArray[basalInfo.bgConIndex]}}</picker>
+      </view>
     </view>
+  </view>
 
 
 
-    <view class="patientSugar">
-        <view class="subTitleText">近日血糖记录</view>
-        <calendar-sugar-doctor></calendar-sugar-doctor>
+  <view class="patientSugar">
+    <view class="subTitleTextWithIcon">
+      <view class="subTitleText">近日血糖记录</view>
+      <t-icon bind:tap="goPatientDataUpload" name="upload" color="#02571F" size="40rpx"></t-icon>
     </view>
+    <calendar-sugar-doctor patient_id="{{patient_id}}"></calendar-sugar-doctor>
+  </view>
 
-    <t-button bind:tap="goInsulinDoseOriginal" class="the-button">初始胰岛素剂量确定</t-button>
-    <t-button bind:tap="goInsulinDoseAdjust" class="the-button">后续胰岛素剂量调整</t-button>
+  <t-button bind:tap="goInsulinDoseOriginal" class="the-button">初始胰岛素剂量确定</t-button>
+  <t-button bind:tap="goInsulinDoseAdjust" class="the-button">后续胰岛素剂量调整</t-button>
 
 </view>

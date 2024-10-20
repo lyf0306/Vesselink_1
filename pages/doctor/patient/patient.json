@@ -2,6 +2,7 @@
     "usingComponents": {
       "t-stepper": "tdesign-miniprogram/stepper/stepper",
       "t-button": "tdesign-miniprogram/button/button",
-      "calendar-sugar-doctor": "/components/calendar-sugar-doctor/calendar-sugar-doctor"
+      "calendar-sugar-doctor": "/components/calendar-sugar-doctor/calendar-sugar-doctor",
+      "t-icon": "tdesign-miniprogram/icon/icon"
     }
 }

@@ -586,7 +586,7 @@ Component({
                 },
                 data: {},
                 success: (res) => {
-                    console.log(res);
+                    console.log("getYears",res);
                     if (res.statusCode == 200) {
                         var yearsList = res.data.message.filters;
                         this.setData({
@@ -612,7 +612,7 @@ Component({
                     "year": year,
                 },
                 success: (res) => {
-                    console.log(res);
+                    console.log("getMonths",res);
                     var monthsList = res.data.message.filters;
                     this.setData({
                         months: monthsList
@@ -666,7 +666,7 @@ Component({
                 },
 
                 success: (res) => { // 接口调用成功，获取token并缓存
-                    console.log(res);
+                    console.log("getBloodSugarData",res);
                     if (res.statusCode == 200) {
                         var bgs = startToCurrentFilter(res.data.message.bgs);
                         console.log(bgs);

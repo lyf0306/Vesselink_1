@@ -91,9 +91,14 @@ page {
     height: 100rpx;
 }
 
-.patientItem {}
-
 .loading {
-
     font-size: var(--td-loading-text-font-size);
+}
+
+.picker-button {
+  width: 100%;
+  border: 1px solid #dfdede;
+  border-radius: 10px;
+  --td-button-font-weight: 500;
+  --td-button-medium-font-size: 16px;
 }
