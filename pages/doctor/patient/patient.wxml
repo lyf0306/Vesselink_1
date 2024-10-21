@@ -42,7 +42,7 @@
       <view class="info-divider"></view>
 
       <view class="horizontalLayout">
-        <view class="info-label">餐前目标血糖(mg/dL)</view>
+        <view class="info-label">餐前目标血糖(mmol/L)</view>
         <view class="info-range">
           <input bindinput="idealBGBindInput0" value="{{basalInfo.idealBG[0]}}" type="digit" class="info-input-bar" />
           <view>~</view>
@@ -53,7 +53,7 @@
       <view class="info-divider"></view>
 
       <view class="horizontalLayout">
-        <view class="info-label">餐后目标血糖(mg/dL)</view>
+        <view class="info-label">餐后目标血糖(mmol/L)</view>
         <view class="info-range">
           <input bindinput="idealBGBindInput2" value="{{basalInfo.idealBG[2]}}" type="digit" class="info-input-bar" />
           <view>~</view>

@@ -225,9 +225,12 @@ Page({
                         duration: 2500,
                         content: '上传成功',
                     });
-                    wx.switchTab({
-                        url: '/pages/bloodsugar/bloodsugar',
-                    });
+                    setTimeout(function () {
+                      wx.navigateBack();
+                    }, 1000); // 延时 2000 毫秒（2 秒）
+                    // wx.switchTab({
+                    //     url: '/pages/bloodsugar/bloodsugar',
+                    // });
                     // wx.showModal({
                     //     title: '上传成功',
                     //     confirmText: "确定",
@@ -429,10 +432,13 @@ Page({
                         duration: 2500,
                         content: '数据上传成功',
                     });
+                    setTimeout(function () {
+                      wx.navigateBack();
+                    }, 1000);
                     // wx.navigateBack();
-                    wx.switchTab({
-                        url: '/pages/bloodsugar/bloodsugar',
-                    });
+                    // wx.switchTab({
+                    //     url: '/pages/bloodsugar/bloodsugar',
+                    // });
 
                 } else {
                     Message.error({

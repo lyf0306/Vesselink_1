@@ -7,11 +7,7 @@
     <view class="helloText">你好</view>
     <view class="pageText">血糖仪表盘</view>
 
-    <!-- <t-tabs defaultValue="6" bind:change="onTabsChange" bind:click="onTabsClick" t-class="custom-tabs" sticky='true'>
-    <t-tab-panel wx:for="{{dateList}}" wx:key="index" class="date-item" label="{{dateList[index].date}}" value="{{index}}" />
-</t-tabs> -->
-
-    <calendar-sugar-patient showUploadBox="true" showPredictBox="true"> </calendar-sugar-patient>
+    <calendar-sugar-patient id="calendarSugarPatient" showUploadBox="true" showPredictBox="true"> </calendar-sugar-patient>
 
 </view>
 <!-- 解决tabbar遮挡问题 -->

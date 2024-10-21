@@ -17,5 +17,8 @@
         "t-picker-item": "tdesign-miniprogram/picker-item/picker-item",
         "fab": "/components/fab/fab",
         "my-calendar": "/components/calendar/calendar"
+    },
+    "properties": {
+      "refreshId": 0
     }
 }
