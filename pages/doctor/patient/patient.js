@@ -10,6 +10,7 @@ Page({
     //基础信息
     basalInfo: {
       bw: 92, //体重
+      bh: 175, //身高
       ageIndex: 0, //年龄段
       diaTypeIndex: 0, //糖尿病类型
       ifCureIndex: 0, //是否接受过治疗
@@ -31,7 +32,19 @@ Page({
 
   // 跳转到InsulinDoseOriginal页面
   goInsulinDoseOriginal() {
+    var basalInfo = this.data.basalInfo
+    console.log('basalInfo',basalInfo)
+    if(this.data.diaTypeArray[basalInfo.diaTypeIndex] == '2型糖尿病'){
+      const BMI = basalInfo.bw / (basalInfo.bh * basalInfo.bh / 100 / 100)
+      console.log('BMI',BMI)
+      if (BMI<=23.9){
+        basalInfo.bw *= 0.5
+      }else if(BMI>=24.0 && BMI<=27.9){
+        basalInfo.bw *= 0.7
+      }
+    }
     const basalInfoStr = encodeURIComponent(JSON.stringify(this.data.basalInfo));
+    
     // console.log("hello", this.data.patient_id)
     wx.navigateTo({
       url: `/pages/insulinDoseOriginal/insulinDoseOriginal?patient_id=${this.data.patient_id}&basalInfo=${basalInfoStr}`,
@@ -55,6 +68,14 @@ Page({
     this.setData({
       basalInfo: baseInfo // 将用户输入的内容保存到 data 中
     });
+  },
+
+  onInputBh: function (e) {
+    console.log('picker发送选择改变，携带值为', e.detail.value)
+    this.setData({
+      ['basalInfo.bh']: parseInt(e.detail.value)
+    })
+    console.log(this.data.basalInfo)
   },
 
   selectYes() {
