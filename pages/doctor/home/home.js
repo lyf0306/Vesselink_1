@@ -64,13 +64,13 @@ Page({
     var id = parseInt(e.currentTarget.dataset.id);
     var index = e.currentTarget.dataset.index;
     var title = e.currentTarget.dataset.title;
-    console.log("id",id)
-    console.log("index",index)
-    console.log("title",title)
-    
-    if(title != 'test-patient'){
+    console.log("id", id)
+    console.log("index", index)
+    console.log("title", title)
+
+    if (title != 'test-patient') {
       console.log(this.data[title][index])
-      this.addVisitedPatients(this.data[title][index])
+      // this.addVisitedPatients(this.data[title][index])
     }
     this.setData({
       showDeveloping: true
@@ -326,20 +326,51 @@ Page({
     })
   },
 
+  // addVisitedPatients: function (patient) {
+  //   var visitedPatients = this.data.visitedPatients
+  //   var index = visitedPatients.findIndex(item => item.id === patient.id);
+  //   if (index != -1) {
+  //     visitedPatients.splice(index, 1)
+  //   }
+  //   visitedPatients.unshift(patient);
+  //   if (visitedPatients.length > 3) {
+  //     visitedPatients.pop();
+  //   }
+  //   this.setData({
+  //     visitedPatients: visitedPatients
+  //   })
+  // },
   addVisitedPatients: function (patient) {
-    var visitedPatients = this.data.visitedPatients
-    var index = visitedPatients.findIndex(item => item.id === patient.id);
-    if (index != -1) {
-      visitedPatients.splice(index, 1)
+    // 确保 visitedPatients 是一个数组
+    var visitedPatients = this.data.visitedPatients;
+    if (!Array.isArray(visitedPatients)) {
+      console.error('visitedPatients should be an array');
+      return; // 退出函数
     }
+
+    var index = visitedPatients.findIndex(item =>
+      typeof item === 'object' && item !== null && 'id' in item && item.id === patient.id
+    );
+
+    // 如果找到相同 id 的患者，则移除
+    if (index !== -1) {
+      visitedPatients.splice(index, 1);
+    }
+
+    // 将新患者添加到数组的开始位置
     visitedPatients.unshift(patient);
+
+    // 如果患者数量超过3个，则移除最后一个
     if (visitedPatients.length > 3) {
       visitedPatients.pop();
     }
+
+    // 更新数据
     this.setData({
       visitedPatients: visitedPatients
-    })
+    });
   },
+
 
   toggleAddPatientDialog() {
     this.setData({
@@ -445,7 +476,7 @@ Page({
         duration: 1000,
         content: '请输入正确的电话号码',
       });
-    }else{
+    } else {
       Message.info({
         context: this,
         offset: [20, 32],
