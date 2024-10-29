@@ -530,8 +530,10 @@ Component({
     },
 
     onGoUploadClick(e) {
+      const userInfo  = wx.getStorageSync('userInfo')
+      console.log('userInfo', userInfo)
       wx.navigateTo({
-        url: '../../pages/dataupload/dataupload',
+        url: `../../pages/dataupload/dataupload?patient_id=${userInfo.user_id}`,
       })
     },
 

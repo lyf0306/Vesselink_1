@@ -10,23 +10,24 @@ Page({
     //基础信息
     basalInfo: {
       bw: 92, //体重
-      bh: 175, //身高
+      bh: 1.75, //身高
       ageIndex: 0, //年龄段
       diaTypeIndex: 0, //糖尿病类型
       ifCureIndex: 0, //是否接受过治疗
-      cureTDI: 46, //已接受治疗的患者的每日胰岛素总量（U）
+      cureTDI: 23, //已接受治疗的患者的每日胰岛素总量（U）
       bgConIndex: 0, //血糖控制情况
       idealBG: [4.2, 6.6, 6.4, 7.6], 
     },
     ageGroup: ['青春期前期', '青春期至成年人', '成年人'],
     diaTypeArray: ['1型糖尿病', '2型糖尿病', '妊娠性糖尿病', '其他'],
     ifCureArray: ['否', '是'],
+    BGConArray:['控制良好','经常低血糖','经常高血糖'],
   },
 
   // 跳转到PatientDataUpload界面
   goPatientDataUpload() {
     wx.navigateTo({
-      url: `/pages/doctor/patientDataUpload/patientDataUpload?patient_id=${this.data.patient_id}`,
+      url: `/pages/dataupload/dataupload?patient_id=${this.data.patient_id}`,
     });
   },
 
@@ -34,15 +35,15 @@ Page({
   goInsulinDoseOriginal() {
     var basalInfo = this.data.basalInfo
     console.log('basalInfo',basalInfo)
-    if(this.data.diaTypeArray[basalInfo.diaTypeIndex] == '2型糖尿病'){
-      const BMI = basalInfo.bw / (basalInfo.bh * basalInfo.bh / 100 / 100)
-      console.log('BMI',BMI)
-      if (BMI<=23.9){
-        basalInfo.bw *= 0.5
-      }else if(BMI>=24.0 && BMI<=27.9){
-        basalInfo.bw *= 0.7
-      }
-    }
+    // if(this.data.diaTypeArray[basalInfo.diaTypeIndex] == '2型糖尿病'){
+    //   const BMI = basalInfo.bw / (basalInfo.bh * basalInfo.bh / 100 / 100)
+    //   console.log('BMI',BMI)
+    //   if (BMI<=23.9){
+    //     basalInfo.bw *= 0.5
+    //   }else if(BMI>=24.0 && BMI<=27.9){
+    //     basalInfo.bw *= 0.7
+    //   }
+    // }
     const basalInfoStr = encodeURIComponent(JSON.stringify(this.data.basalInfo));
     
     // console.log("hello", this.data.patient_id)
@@ -82,18 +83,22 @@ Page({
     var baseInfo = this.data.basalInfo
     baseInfo.ifCureIndex = 1
     this.setData({
-      basalInfo: baseInfo
+      basalInfo: baseInfo,
+      ifShow: baseInfo.ifCureIndex > 0 ? true : false,
     });
     console.log("baseInfo", baseInfo)
+    console.log("ifShow", this.data.ifShow)
   },
 
   selectNo() {
     var baseInfo = this.data.basalInfo
     baseInfo.ifCureIndex = 0
     this.setData({
-      basalInfo: baseInfo
+      basalInfo: baseInfo,
+      ifShow: baseInfo.ifCureIndex > 0 ? true : false,
     });
     console.log("baseInfo", baseInfo)
+    console.log("ifShow", this.data.ifShow)
   },
 
   //数字输入框（体重）
@@ -169,8 +174,9 @@ Page({
   bgConBindPickerChange: function (e) {
     console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
-      ['basalInfo.bgConIndex']: e.detail.value
+      ['basalInfo.bgConIndex']: parseInt(e.detail.value)
     })
+    console.log('basalInfo',this.data.basalInfo)
   },
 
   //早餐时间
@@ -224,7 +230,8 @@ Page({
         console.log("返回患者信息：", patient)
 
         this.setData({
-          ['basalInfo.bw']: patient.weight
+          ['basalInfo.bw']: patient.weight,
+          ['basalInfo.bh']: patient.height
         })
 
         var age = patient.age;

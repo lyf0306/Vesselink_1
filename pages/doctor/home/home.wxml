@@ -10,7 +10,7 @@
 
   <view class="subTitleText">最近管理</view>
   <view class="visitedPatientBox">
-    <t-cell data-id="6" title="测试患者" data-index="0" data-title="allPatients" bind:tap="goPatient" note="查看详情" hover arrow left-icon="/static/icon/collected.png">
+    <t-cell data-id="6" title="测试患者" data-index="0" data-title="test-patient" bind:tap="goPatient" note="查看详情" hover arrow left-icon="/static/icon/collected.png">
     </t-cell>
 
     <t-cell wx:for="{{visitedPatients}}" wx:key="index" data-index="{{index}}" data-title="visitedPatients" data-id="{{item.id}}" title="{{item.username}}" bind:tap="goPatient" note="查看详情" hover arrow>

@@ -64,8 +64,14 @@ Page({
     var id = parseInt(e.currentTarget.dataset.id);
     var index = e.currentTarget.dataset.index;
     var title = e.currentTarget.dataset.title;
-    console.log(this.data[title][index])
-    this.addVisitedPatients(this.data[title][index])
+    console.log("id",id)
+    console.log("index",index)
+    console.log("title",title)
+    
+    if(title != 'test-patient'){
+      console.log(this.data[title][index])
+      this.addVisitedPatients(this.data[title][index])
+    }
     this.setData({
       showDeveloping: true
     })

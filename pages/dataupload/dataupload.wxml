@@ -6,7 +6,7 @@
     </view>
 
     <view class="pageDetail">
-        <view class="submitByHandBox">
+        <view class="submitByHandBox"  wx:if="{{role === 'patient'}}">
             <t-cell class="handInput" title="手动输入" hover>
                 <!-- slot用于代替某个属性图标 -->
                 <t-button class="submit" theme="primary" bindtap="submitByHand" slot="right-icon">提交</t-button>
@@ -14,7 +14,7 @@
 
             <t-input label="血糖值" placeholder="0.0" suffix="mmol/L" align="right" bindchange="onGlucoseInput" tips="{{glucoseError ? '请输入正确的血糖指标' : ''}}" t-class-tips="tips" />
 
-            <t-cell class="block" title="类型" arrow hover note="{{typeText}}" bind:click="onTypePicker" />
+            <t-cell class="block" title="类型" data-mode="type" arrow hover note="{{type}}" bind:click="onTypePicker" />
             <t-cell title="记录时间" hover note="{{minuteText}}" arrow data-mode="minute" bindtap="showPicker" t-class="pannel-item" />
         </view>
 
@@ -23,11 +23,12 @@
             <t-cell class="fileUpload" title="文件上传">
                 <t-button class="submit" theme="primary" bindtap="submitByFile" slot="right-icon">提交</t-button>
             </t-cell>
+            <t-cell class="block" title="文件类型" data-mode="fileType" arrow hover note="{{fileType}}" bind:click="onTypePicker" />
             <t-cell title="请选择文件" note="{{fileName}}" bind:tap="chooseFile" hover arrow />
-            <view class="fileTempletBox">
+            <!-- <view class="fileTempletBox">
                 <view class="fileNotice">文件后缀必须为.xslx，表格形式请参考模板</view>
                 <t-link class="fileTemplate" theme="primary" size="small" content="下载模板" prefixIcon="link" hover />
-            </view>
+            </view> -->
         </view>
 
         <view class="submitByDeviceBox">
@@ -42,6 +43,10 @@
 <!-- 选择类型 -->
 <t-picker visible="{{typeVisible}}" value="{{typeValue}}" data-key="type" title="选择类型" cancelBtn="取消" confirmBtn="确认" bindchange="onPickerChange" bindcancel="onPickerCancel">
     <t-picker-item options="{{types}}"></t-picker-item>
+</t-picker>
+
+<t-picker visible="{{fileTypeVisible}}" value="{{fileTypeValue}}" data-key="fileType" title="选择类型" cancelBtn="取消" confirmBtn="确认" bindchange="onPickerChange" bindcancel="onPickerCancel">
+    <t-picker-item options="{{fileTypes}}"></t-picker-item>
 </t-picker>
 
 <!-- 时分 -->
