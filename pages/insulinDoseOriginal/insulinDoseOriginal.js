@@ -170,7 +170,7 @@ Page({
     var ifCure = parseInt(this.data.basalInfo.ifCureIndex);
     console.log('调整前体重',this.data.basalInfo.bw)
     if (this.data.diaTypeArray[this.data.basalInfo.diaTypeIndex] == '2型糖尿病') {
-      const BMI = this.data.basalInfo.bw / (this.data.basalInfo.bh * this.data.basalInfo.bh)
+      const BMI = this.data.basalInfo.bw / (this.data.basalInfo.bh * this.data.basalInfo.bh / 100 / 100)
       console.log('BMI', BMI)
       if (BMI <= 23.9) {
         this.setData({

@@ -10,7 +10,7 @@ Page({
     //基础信息
     basalInfo: {
       bw: 92, //体重
-      bh: 1.75, //身高
+      bh: 175, //身高
       ageIndex: 0, //年龄段
       diaTypeIndex: 0, //糖尿病类型
       ifCureIndex: 0, //是否接受过治疗
@@ -231,7 +231,7 @@ Page({
 
         this.setData({
           ['basalInfo.bw']: patient.weight,
-          ['basalInfo.bh']: patient.height
+          ['basalInfo.bh']: patient.height * 100
         })
 
         var age = patient.age;
