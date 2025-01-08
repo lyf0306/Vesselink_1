@@ -19,7 +19,8 @@
         "pages/insulinDoseAdjust/insulinDoseAdjust",
         "pages/dataupload/dataupload",
         "pages/firstLogin/firstLogin",
-        "pages/reportdate/reportdate"
+        "pages/reportdate/reportdate",
+        "pages/doctor/addpatient/addpatient"
     ],
     "tabBar": {
         "custom": true,

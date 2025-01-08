@@ -99,6 +99,8 @@ page {
   width: 100%;
   border: 1px solid #dfdede;
   border-radius: 10px;
+  --td-button-default-color: #000000;
+  --td-button-default-bg-color: #FFFFFF;
   --td-button-font-weight: 500;
   --td-button-medium-font-size: 16px;
 }

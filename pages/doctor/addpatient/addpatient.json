@@ -1,0 +1,8 @@
+{
+    "usingComponents": {
+        "t-stepper": "tdesign-miniprogram/stepper/stepper",
+        "t-icon": "tdesign-miniprogram/icon/icon",
+        "t-button": "tdesign-miniprogram/button/button",
+        "t-message": "tdesign-miniprogram/message/message"
+    }
+}

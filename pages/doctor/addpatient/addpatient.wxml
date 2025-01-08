@@ -1,0 +1,170 @@
+<!--pages/doctor/addpatient/addpatient.wxml-->
+<view class="addpatient-container">
+    <view class="WelcomeBar">
+        <view class="hello">你好</view>
+        <view class="name">添加患者</view>
+    </view>
+
+    <view class="Card">
+        <view class="info-tag">基础信息</view>
+        <view class="info-item verticalLayout">
+
+            <view class="horizontalLayout">
+                <view class="info-label">姓名</view>
+                <view class="info-range">
+                    <input bindinput="onInputName" value="{{basalInfo.name}}" type="text" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">电话</view>
+                <view class="info-range">
+                    <input bindinput="onInputPhone" value="{{basalInfo.phone}}" type="number" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">性别</view>
+                <view class="button-group">
+                    <t-button class="{{basalInfo.ifGenderIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectMale">
+                        男
+                    </t-button>
+                    <t-button class="{{basalInfo.ifGenderIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectFemale">
+                        女
+                    </t-button>
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">年龄</view>
+                <view class="info-range">
+                    <input bindinput="onInputAge" value="{{basalInfo.age}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">体重(kg)</view>
+                <view class="info-range">
+                    <input bindinput="onInputBw" value="{{basalInfo.bw}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">身高(cm)</view>
+                <view class="info-range">
+                    <input bindinput="onInputBh" value="{{basalInfo.bh}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
+
+            <!-- <view class="info-divider"></view> -->
+
+            <!-- <view class="horizontalLayout">
+                <view class="info-label">BMI</view>
+                <view class="info-range">
+                    <input bindinput="onInputBMI" value="{{basalInfo.BMI}}" type="digit" class="info-input-bar" />
+                </view>
+            </view> -->
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">吸烟年限</view>
+                <view class="info-range">
+                    <input bindinput="onInputSmoke" value="{{basalInfo.smoke}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">是否饮酒</view>
+                <view class="button-group">
+                    <t-button class="{{basalInfo.ifDrinkIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectDrinkYes">
+                        是
+                    </t-button>
+                    <t-button class="{{basalInfo.ifDrinkIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectDrinkNo">
+                        否
+                    </t-button>
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">糖尿病年限</view>
+                <view class="info-range">
+                    <!-- duration of illness -->
+                    <input bindinput="onInputDI" value="{{basalInfo.di}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">是否患大血管并发症</view>
+                <view class="button-group">
+                    <t-button class="{{basalInfo.ifMacroIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectMacroYes">
+                        是
+                    </t-button>
+                    <t-button class="{{basalInfo.ifMacroIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectMacroNo">
+                        否
+                    </t-button>
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">是否患微血管并发症</view>
+                <view class="button-group">
+                    <t-button class="{{basalInfo.ifMicroIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectMicroYes">
+                        是
+                    </t-button>
+                    <t-button class="{{basalInfo.ifMicroIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectMicroNo">
+                        否
+                    </t-button>
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">血糖蛋白指标</view>
+                <view class="info-range">
+                    <!-- 糖化血红蛋白 -->
+                    <input bindinput="onInputHba1c" value="{{basalInfo.hba1c}}" type="digit" class="info-input-bar" />
+                </view>
+            </view>
+
+            <view class="info-divider"></view>
+
+            <view class="horizontalLayout">
+                <view class="info-label">是否低血糖</view>
+                <view class="button-group">
+                    <t-button class="{{basalInfo.ifHypoglycemiaIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectHypoglycemiaYes">
+                        是
+                    </t-button>
+                    <t-button class="{{basalInfo.ifHypoglycemiaIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectHypoglycemiaNo">
+                        否
+                    </t-button>
+                </view>
+            </view>
+
+            <view class="info-divider" wx:if="{{ifShow}}"></view>
+        </view>
+    </view>
+
+    <t-button bind:tap="submitInfo" class="submit-button">确认上传</t-button>
+</view>
+
+<t-message id="t-message" />

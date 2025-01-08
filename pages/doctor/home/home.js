@@ -486,6 +486,12 @@ Page({
     }
   },
 
+  goAddPatient(){
+    wx.navigateTo({
+        url: '/pages/doctor/addpatient/addpatient' 
+      })
+  },
+
   /**
    * 生命周期函数--监听页面加载
    */
