@@ -22,7 +22,7 @@ Page({
         diaTypeArray: ['1型糖尿病', '2型糖尿病', '妊娠性糖尿病', '其他'],
         ifCureArray: ['否', '是'],
         BGConArray: ['控制良好', '经常低血糖', '经常高血糖'],
-        drugRecommend: null
+        drugRecommend: []
     },
 
     // 跳转到PatientDataUpload界面
@@ -272,17 +272,32 @@ Page({
                 "x-api-key": wx.getStorageSync('token'),
             },
             data: {
-                "time" : Math.round(new Date().getTime()/1000),
+                "time": Math.round(new Date().getTime() / 1000),
                 //这里要用parseInt，不然后端会将id值识别为string，即使前端确实传的是数值
                 "patient_id": parseInt(this.data.patient_id)
             },
             success: (res) => {
-                console.log("返回用药推荐信息：",  res.data.message)
-                this.setData({
-                    drugRecommend: res.data.message,
-                })
+                console.log(res)
+                if (Object.keys(res.data).length > 0) {
+                    console.log("返回用药推荐信息：", res.data.message)
+                    this.setData({
+                        drugRecommend: this.groupDrugs(res.data.message)
+                    });
+                }
             }
         })
+    },
+    groupDrugs(message) {
+        var drugRecommend = []
+        for (let i = 0; i < message.length; i++) {
+            var drugs = message[i]
+            var group = []
+            for (let j = 0; j < drugs.length; j += 2) {
+                group.push(drugs.slice(j, j + 2));
+            }
+            drugRecommend.push(group)
+        }
+        return drugRecommend
     },
 
     /**

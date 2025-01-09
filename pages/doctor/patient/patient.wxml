@@ -117,12 +117,21 @@
         <calendar-sugar-doctor patient_id="{{patient_id}}"></calendar-sugar-doctor>
     </view>
 
-    <view class="Card" wx:if="{{drugRecommend.length > 0}}">
+    <view class="Card">
         <view class="info-tag">药物推荐</view>
         <view class="info-item verticalLayout">
+            <view wx:if="{{drugRecommend.length == 0}}">
+                <view class="drug-horizontalLayout">
+                    <view class="info-label">无需辅助药物</view>
+                </view>
+                <view class="info-divider"></view>
+            </view>
 
             <view wx:for="{{drugRecommend}}" wx:key="index">
-                <view class="horizontalLayout">
+                <view class="drug-horizontalLayout ">
+                    <view class="info-label">推荐类别{{index+1}}</view>
+                </view>
+                <view wx:for="{{item}}" wx:key="index" class="drug-horizontalLayout">
                     <view class="info-label">{{item}}</view>
                 </view>
                 <view class="info-divider"></view>
