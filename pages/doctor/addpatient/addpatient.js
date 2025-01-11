@@ -306,7 +306,7 @@ Page({
                 content: '请填写身高',
             });
             return false;
-        } else if (isNaN(basalInfo.bh) == true) {
+        } else if (isNaN(basalInfo.bh) == true || basalInfo.bh > 3) {
             Message.error({
                 context: this,
                 offset: [0, 0],

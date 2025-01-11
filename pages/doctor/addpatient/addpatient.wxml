@@ -60,7 +60,7 @@
             <view class="info-divider"></view>
 
             <view class="horizontalLayout">
-                <view class="info-label">身高(cm)</view>
+                <view class="info-label">身高(m)</view>
                 <view class="info-range">
                     <input bindinput="onInputBh" value="{{basalInfo.bh}}" type="digit" class="info-input-bar" />
                 </view>
@@ -139,7 +139,7 @@
             <view class="info-divider"></view>
 
             <view class="horizontalLayout">
-                <view class="info-label">血糖蛋白指标</view>
+                <view class="info-label">糖化血红蛋白</view>
                 <view class="info-range">
                     <!-- 糖化血红蛋白 -->
                     <input bindinput="onInputHba1c" value="{{basalInfo.hba1c}}" type="digit" class="info-input-bar" />
