@@ -4,5 +4,5 @@
     "t-icon": "tdesign-miniprogram/icon/icon",
     "t-button": "tdesign-miniprogram/button/button"
   },
-  "navigationBarTitleText": "胰岛素剂量调整"
+  "navigationBarTitleText": "胰岛素剂量确定"
 }

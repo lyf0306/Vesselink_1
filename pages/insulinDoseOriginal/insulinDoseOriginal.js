@@ -60,6 +60,7 @@ Page({
     });
     console.log('mode',mode)
     console.log('value',value)
+    this.convert(this.data.oldInsulinPlan.oldBasalTDI,this.data.oldInsulinPlan.oldBolusTDI)
   },
 
   onLoad(options) {
@@ -172,51 +173,88 @@ Page({
 
     if (diaType == 1) {
       var BWD = 0.5 * this.data.basalInfo.bw; //体重剂量
-    } else if (diaType == 2) {
-      const BMI = this.data.basalInfo.bw / (this.data.basalInfo.bh * this.data.basalInfo.bh / 100 / 100)
-      var BWD
-      if (BMI <= 23.9) {
-        BWD = 0.5 * this.data.basalInfo.bw
-      } else if (BMI >= 24.0 && BMI <= 27.9) {
-        BWD = 0.7 * this.data.basalInfo.bw
-      }else{
-        BWD = 1.0 * this.data.basalInfo.bw
+      if (ifCure) {
+        console.log("接收过治疗")
+        var bgControl = this.data.basalInfo.bgConIndex;
+  
+        if (bgControl == 0)
+          var ID = this.data.basalInfo.cureTDI * 0.8;
+        else if (bgControl == 1)
+          var ID = this.data.basalInfo.cureTDI * 0.7;
+        else if (bgControl == 2)
+          var ID = this.data.basalInfo.cureTDI * 1;
+  
+        console.log("此前注射治疗总量", ID)
+        var TDI = (BWD + ID) / 2;
+      } else{
+        var TDI = BWD;
       }
+  
+      console.log("糖尿病类型：", diaType)
+      console.log("每日注射总量：", TDI)
+  
+      console.log("修改后年龄段：", this.data.basalInfo.ageIndex)
+  
+      var ageRange = this.data.basalInfo.ageIndex
+      if (ageRange == 0) {
+        var basal = TDI * 0.4;
+        var bolus = TDI * 0.6;
+      } else if (ageRange == 1) {
+        var basal = TDI * 0.4;
+        var bolus = TDI * 0.6;
+      } else if (ageRange == 2) {
+        var basal = TDI * 0.5;
+        var bolus = TDI * 0.5;
+      }
+    } 
+    else if (diaType == 2) {
+      var basal = 0
+      var bolus = 0
+      wx.request({
+        url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/algorithm?Action=Csii`,
+        method: 'POST',
+        header: {
+          "Content-Type": "application/json",
+          "x-api-key": wx.getStorageSync('token'),
+        },
+        data:{
+          "time" : 1707196265,
+          "patient_id": 8
+        },
+        success: (res) => {
+          console.log("获取basal及bolus", res)
+          if (res.data.code == 200) {
+            basal = res.message.basal
+            bolus = res.message.bolus
+          } else {
+            console.log("获取basal及bolus失败")
+          }
+        },
+        fail:(res)=>{
+          console.log("获取basal及bolus失败")
+        }
+      })
     }
 
-    if (ifCure) {
-      console.log("接收过治疗")
-      var bgControl = this.data.basalInfo.bgConIndex;
-
-      if (bgControl == 0)
-        var ID = this.data.basalInfo.cureTDI * 0.8;
-      else if (bgControl == 1)
-        var ID = this.data.basalInfo.cureTDI * 0.7;
-      else if (bgControl == 2)
-        var ID = this.data.basalInfo.cureTDI * 1;
-
-      console.log("此前注射治疗总量", ID)
-      var TDI = (BWD + ID) / 2;
-    } else
-      var TDI = BWD;
-    console.log("糖尿病类型：", diaType)
-    console.log("每日注射总量：", TDI)
-
-    console.log("修改后年龄段：", this.data.basalInfo.ageIndex)
-
-    var ageRange = this.data.basalInfo.ageIndex
-    if (ageRange == 0) {
-      var basal = TDI * 0.4;
-      var bolus = TDI * 0.6;
-    } else if (ageRange == 1) {
-      var basal = TDI * 0.4;
-      var bolus = TDI * 0.6;
-    } else if (ageRange == 2) {
-      var basal = TDI * 0.5;
-      var bolus = TDI * 0.5;
-    }
     console.log("每日基础总量，餐时总剂量：", basal, bolus)
-    var basalrate = basal / 24.0;
+
+    this.convert(basal,bolus)
+
+    this.setData({
+      showOld: true
+    })
+
+    this.setData({
+      showSave: true
+    })
+
+  },
+
+  convert(basal, bolus){
+    console.log("每日基础总量，餐时总剂量：", basal, bolus)
+
+    const basalrate = basal / 24.0
+    const TDI = basal + bolus
 
     this.setData({
       oldInsulinPlan: {
@@ -237,15 +275,6 @@ Page({
         bedtimeBasal: ((0.6 * 3 + 1.2 * 5 + 1.0 * 4 + 1.1 * 4 + 0.8 * 4) * basalrate + (0.1 + basalrate) * 4).toFixed(1), //睡前（长效）
       }
     })
-
-    this.setData({
-      showOld: true
-    })
-
-    this.setData({
-      showSave: true
-    })
-
   },
 
   //保存胰岛素方案
