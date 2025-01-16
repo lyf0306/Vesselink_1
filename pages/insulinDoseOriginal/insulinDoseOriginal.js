@@ -210,6 +210,11 @@ Page({
     else if (diaType == 2) {
       var basal = 0
       var bolus = 0
+      const requestData = {
+        "time" : Math.floor(new Date().getTime() / 1000),
+        "patient_id": this.data.patient_id
+      }
+      console.log("Action=Csii requestData",requestData)
       wx.request({
         url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/algorithm?Action=Csii`,
         method: 'POST',
@@ -217,10 +222,7 @@ Page({
           "Content-Type": "application/json",
           "x-api-key": wx.getStorageSync('token'),
         },
-        data:{
-          "time" : 1707196265,
-          "patient_id": 8
-        },
+        data:requestData,
         success: (res) => {
           console.log("获取basal及bolus", res)
           if (res.data.code == 200) {
