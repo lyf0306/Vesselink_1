@@ -168,26 +168,20 @@ Page({
   oldCurePlanDecide: function () {
     var diaType = parseInt(this.data.basalInfo.diaTypeIndex) + 1;
     var ifCure = parseInt(this.data.basalInfo.ifCureIndex);
-    console.log('调整前体重',this.data.basalInfo.bw)
-    if (this.data.diaTypeArray[this.data.basalInfo.diaTypeIndex] == '2型糖尿病') {
-      const BMI = this.data.basalInfo.bw / (this.data.basalInfo.bh * this.data.basalInfo.bh / 100 / 100)
-      console.log('BMI', BMI)
-      if (BMI <= 23.9) {
-        this.setData({
-          ['basalInfo.bw']:this.data.basalInfo.bw * 0.5
-        })
-      } else if (BMI >= 24.0 && BMI <= 27.9) {
-        this.setData({
-          ['basalInfo.bw']:this.data.basalInfo.bw * 0.5
-        })
-      }
-    }
     console.log('调整后体重',this.data.basalInfo.bw)
 
     if (diaType == 1) {
       var BWD = 0.5 * this.data.basalInfo.bw; //体重剂量
     } else if (diaType == 2) {
-      var BWD = 0.8 * this.data.basalInfo.bw;
+      const BMI = this.data.basalInfo.bw / (this.data.basalInfo.bh * this.data.basalInfo.bh / 100 / 100)
+      var BWD
+      if (BMI <= 23.9) {
+        BWD = 0.5 * this.data.basalInfo.bw
+      } else if (BMI >= 24.0 && BMI <= 27.9) {
+        BWD = 0.7 * this.data.basalInfo.bw
+      }else{
+        BWD = 1.0 * this.data.basalInfo.bw
+      }
     }
 
     if (ifCure) {
