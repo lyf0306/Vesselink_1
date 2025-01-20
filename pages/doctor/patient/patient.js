@@ -9,17 +9,17 @@ Page({
         patient_id: 0,
         //基础信息
         basalInfo: {
-            bw: 92, //体重
-            bh: 175, //身高
+            // bw: 92, //体重
+            // bh: 175, //身高
             ageIndex: 0, //年龄段
-            diaTypeIndex: 0, //糖尿病类型
+            // diaTypeIndex: 0, //糖尿病类型
             ifCureIndex: 0, //是否接受过治疗
             cureTDI: 23, //已接受治疗的患者的每日胰岛素总量（U）
             bgConIndex: 0, //血糖控制情况
             idealBG: [4.2, 6.6, 6.4, 7.6],
         },
         ageGroup: ['青春期前期', '青春期至成年人', '成年人'],
-        diaTypeArray: ['1型糖尿病', '2型糖尿病', '妊娠性糖尿病', '其他'],
+        // diaTypeArray: ['1型糖尿病', '2型糖尿病', '妊娠性糖尿病', '其他'],
         ifCureArray: ['否', '是'],
         BGConArray: ['控制良好', '经常低血糖', '经常高血糖'],
         drugRecommend: []
@@ -60,25 +60,25 @@ Page({
         });
     },
 
-    // 更新体重
-    updateBW(e) {
-        const {
-            value
-        } = e.detail;
-        var baseInfo = this.data.basalInfo
-        baseInfo.bw = value;
-        this.setData({
-            basalInfo: baseInfo // 将用户输入的内容保存到 data 中
-        });
-    },
+    // // 更新体重
+    // updateBW(e) {
+    //     const {
+    //         value
+    //     } = e.detail;
+    //     var baseInfo = this.data.basalInfo
+    //     baseInfo.bw = value;
+    //     this.setData({
+    //         basalInfo: baseInfo // 将用户输入的内容保存到 data 中
+    //     });
+    // },
 
-    onInputBh: function (e) {
-        console.log('picker发送选择改变，携带值为', e.detail.value)
-        this.setData({
-            ['basalInfo.bh']: parseInt(e.detail.value)
-        })
-        console.log(this.data.basalInfo)
-    },
+    // onInputBh: function (e) {
+    //     console.log('picker发送选择改变，携带值为', e.detail.value)
+    //     this.setData({
+    //         ['basalInfo.bh']: parseInt(e.detail.value)
+    //     })
+    //     console.log(this.data.basalInfo)
+    // },
 
     selectYes() {
         var baseInfo = this.data.basalInfo
@@ -102,13 +102,13 @@ Page({
         console.log("ifShow", this.data.ifShow)
     },
 
-    //数字输入框（体重）
-    bwBindInput: function (e) {
-        console.log('input发送选择改变，携带值为', e.detail.value)
-        this.setData({
-            ['basalInfo.bw']: e.detail.value
-        })
-    },
+    // //数字输入框（体重）
+    // bwBindInput: function (e) {
+    //     console.log('input发送选择改变，携带值为', e.detail.value)
+    //     this.setData({
+    //         ['basalInfo.bw']: e.detail.value
+    //     })
+    // },
 
     //普通选择器（年龄段）
     ageGroupBindPickerChange: function (e) {
@@ -118,13 +118,13 @@ Page({
         })
     },
 
-    //普通选择器（糖尿病类型）
-    diaTypeBindPickerChange: function (e) {
-        console.log('picker发送选择改变，携带值为', e.detail.value)
-        this.setData({
-            ['basalInfo.diaTypeIndex']: e.detail.value
-        })
-    },
+    // //普通选择器（糖尿病类型）
+    // diaTypeBindPickerChange: function (e) {
+    //     console.log('picker发送选择改变，携带值为', e.detail.value)
+    //     this.setData({
+    //         ['basalInfo.diaTypeIndex']: e.detail.value
+    //     })
+    // },
 
     //数字输入框（目标血糖）
     idealBGBindInput0: function (e) {
@@ -230,10 +230,10 @@ Page({
                 var patient = res.data.message
                 console.log("返回患者信息：", patient)
 
-                this.setData({
-                    ['basalInfo.bw']: patient.weight,
-                    ['basalInfo.bh']: patient.height * 100
-                })
+                // this.setData({
+                //     ['basalInfo.bw']: patient.weight,
+                //     ['basalInfo.bh']: patient.height * 100
+                // })
 
                 var age = patient.age;
                 if (age >= 10 && age <= 14) {
@@ -250,16 +250,16 @@ Page({
                     })
                 }
 
-                var diaType = patient.type_of_diabetes
-                if (diaType == "T1DM") {
-                    this.setData({
-                        ['basalInfo.diaTypeIndex']: 0
-                    })
-                } else if (diaType == "T2DM") {
-                    this.setData({
-                        ['basalInfo.diaTypeIndex']: 1
-                    })
-                }
+                // var diaType = patient.type_of_diabetes
+                // if (diaType == "T1DM") {
+                //     this.setData({
+                //         ['basalInfo.diaTypeIndex']: 0
+                //     })
+                // } else if (diaType == "T2DM") {
+                //     this.setData({
+                //         ['basalInfo.diaTypeIndex']: 1
+                //     })
+                // }
             }
         })
 
