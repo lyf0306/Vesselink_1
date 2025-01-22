@@ -66,6 +66,18 @@
                 </view>
             </view>
 
+            <view class="info-divider"></view>
+            
+            <view class="horizontalLayout">
+                <view class="info-label">糖尿病类型</view>
+                <view class="info-picker">
+                    <view>{{diaTypeArray[basalInfo.diaTypeIndex]}}</view>
+                    <picker bindchange="diaTypeBindPickerChange" value="{{basalInfo.diaTypeIndex}}" range="{{diaTypeArray}}">
+                        <t-icon name="chevron-down" size="25px"></t-icon>
+                    </picker>
+                </view>
+            </view>
+
             <!-- <view class="info-divider"></view> -->
 
             <!-- <view class="horizontalLayout">
