@@ -7,6 +7,7 @@ Page({
    */
   data: {
     patient_id: 0,
+    isEditing: false,
     //基础信息
     basalInfo: {
       name: null, //姓名
@@ -68,6 +69,12 @@ Page({
   goInsulinDoseAdjust() {
     wx.navigateTo({
       url: `/pages/insulinDoseAdjust/insulinDoseAdjust?patient_id=${this.data.patient_id}`,
+    });
+  },
+
+  toggleEdit() {
+    this.setData({
+      isEditing: !this.data.isEditing
     });
   },
 

@@ -1,44 +1,44 @@
 /* pages/doctor/patient/patient.wxss */
-.myButton{
+.myButton {
   background-color: #DDE7DC;
-  width:100px;
+  width: 100px;
 }
 
-.navigateBox{
+.navigateBox {
   /* margin-top: 10px;
   margin-left: 10%; */
   margin: 10px 20%;
   height: 60px;
   line-height: 60px;
-  border-radius:10px;
+  border-radius: 10px;
   /* border-top-left-radius: 10px;
   border-bottom-left-radius: 10px; */
   text-align: center;
   background-color: #03975C;
 }
 
-.navigateText{
+.navigateText {
   font-size: 20px;
-  color:azure;
+  color: azure;
 }
 
-.patient-info-wrapper{
+.patient-info-wrapper {
   width: 100%;
-  display: flex; 
-  flex-direction: column; 
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  margin-top:20px;
+  margin-top: 20px;
 }
 
-.the-button{
+.the-button {
   width: 60%;
   margin-bottom: 20px;
   --td-button-default-color: #F8F8F8;
   --td-button-default-bg-color: #03975C;
   --td-button-font-weight: 600;
   --td-button-medium-font-size: 16px;
-  --td-button-medium-height:80rpx;
-  --td-button-border-radius:30rpx;
+  --td-button-medium-height: 80rpx;
+  --td-button-border-radius: 30rpx;
 }
 
 .insulin-container {
@@ -84,6 +84,13 @@
   align-items: center;
 }
 
+.info-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .info-tag {
   width: 250rpx;
   height: 30px;
@@ -99,6 +106,15 @@
   /* 与容器高度相同的 line-height */
   box-shadow: 4px -4px 8px rgba(0, 0, 0, 0.2);
   /* 设置阴影 */
+}
+
+.edit-button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-weight: bold;
+  color: #229D5A;
 }
 
 .info-item {
@@ -129,11 +145,11 @@
 }
 
 .drug-horizontalLayout {
-    display: flex;
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
 
 .verticalLayout {
   display: flex;
@@ -141,7 +157,7 @@
   justify-content: space-around;
 }
 
-.small-width{
+.small-width {
   width: 90%;
 }
 
@@ -151,7 +167,7 @@
   /* RGB value of #025734 with 60% opacity */
 }
 
-.left-label{
+.left-label {
   text-align: left;
 }
 
@@ -160,33 +176,43 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-weight:600;
+  font-weight: 600;
   color: #1B1D1E;
+  font-size: 14px;
   /* background-color: aquamarine; */
 }
 
-.info-range{
+.info-range {
   width: 40%;
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
   align-items: center;
   /* background-color: aquamarine; */
-  /* font-weight:600;
-  color: #1B1D1E; */
+  font-weight: 600;
+  color: #1B1D1E;
+  font-size: 14px;
 }
 
 .info-input-bar {
   width: 100%;
   font-weight: 600;
-  border-radius: 10px;  
-  opacity: 0.7;       
-  display: flex;      
-  align-items: center; 
-  padding: 0 5px;     
+  border-radius: 10px;
+  /* opacity: 0.7; */
+  display: flex;
+  padding: 0 5px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-  text-align: center;
+  text-align: left;
 }
 
+.none-edit-info {
+  width: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: left;
+  align-items: left;
+}
 
 .info-divider {
   width: 100%;
@@ -209,8 +235,8 @@
   --td-button-default-bg-color: #03975C;
   --td-button-font-weight: 600;
   --td-button-medium-font-size: 16px;
-  --td-button-medium-height:100%;
-  --td-button-border-radius:30rpx;
+  --td-button-medium-height: 100%;
+  --td-button-border-radius: 30rpx;
 }
 
 .unselected {
@@ -220,19 +246,19 @@
   --td-button-default-bg-color: rgba(3, 151, 92, 0.32);
   --td-button-font-weight: 600;
   --td-button-medium-font-size: 16px;
-  --td-button-medium-height:100%;
-  --td-button-border-radius:30rpx;
+  --td-button-medium-height: 100%;
+  --td-button-border-radius: 30rpx;
 }
 
-.caculate-button{
+.caculate-button {
   width: 60%;
   margin-bottom: 20px;
   --td-button-default-color: #F8F8F8;
   --td-button-default-bg-color: #03975C;
   --td-button-font-weight: 600;
   --td-button-medium-font-size: 16px;
-  --td-button-medium-height:80rpx;
-  --td-button-border-radius:30rpx;
+  --td-button-medium-height: 80rpx;
+  --td-button-border-radius: 30rpx;
 }
 
 .myTableRow {
@@ -266,28 +292,30 @@
 }
 
 
-.subTitleText{
-    width: 30%;
-    margin: 10px 10px;
-    color: #02571F;
-    font-family: Poppins;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 24px;
-    letter-spacing: 0px;
-    text-align: left;
-    /* background-color: rgb(112, 79, 37); */
+.subTitleText {
+  width: 30%;
+  margin: 10px 10px;
+  color: #02571F;
+  font-family: Poppins;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: left;
+  /* background-color: rgb(112, 79, 37); */
 }
 
 .subTitleTextWithIcon {
   display: flex;
-  align-items: center; /* 垂直居中对齐 */
-  justify-content: flex-start; /* 子元素紧挨在一起 */
+  align-items: center;
+  /* 垂直居中对齐 */
+  justify-content: flex-start;
+  /* 子元素紧挨在一起 */
 }
 
-.patientSugar{
-    width: 90%;
-    height: 100%;
+.patientSugar {
+  width: 90%;
+  height: 100%;
 }
 
 /* .drug-title{

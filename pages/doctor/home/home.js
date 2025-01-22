@@ -282,19 +282,26 @@ Page({
         "x-api-key": wx.getStorageSync('token')
       },
       success: (res) => {
-        // console.log(res);
+        // console.log(res.data.message);
         if (res.data.code === 200) {
           var patients = res.data.message.patients;
-          var thiscollectedPatients = [];
-          var thisCollectedPatientsIdList = [];
-          for (var item of patients) {
-            thiscollectedPatients.push(item);
-            thisCollectedPatientsIdList.push(item.id)
-          }
-          this.setData({
-            collectedPatients: thiscollectedPatients,
-            collectedPatientsIdList: thisCollectedPatientsIdList
-          });
+
+          // 检查 patients 是否为有效数组
+          if (Array.isArray(patients)) {
+            var thiscollectedPatients = [];
+            var thisCollectedPatientsIdList = [];
+            for (var item of patients) {
+              thiscollectedPatients.push(item);
+              thisCollectedPatientsIdList.push(item.id);
+            }
+            this.setData({
+              collectedPatients: thiscollectedPatients,
+              collectedPatientsIdList: thisCollectedPatientsIdList
+            });
+          } 
+          // else {
+          //   console.error("patients组数无效", patients);
+          // }
         }
       }
     })
@@ -486,10 +493,10 @@ Page({
     }
   },
 
-  goAddPatient(){
+  goAddPatient() {
     wx.navigateTo({
-        url: '/pages/doctor/addpatient/addpatient' 
-      })
+      url: '/pages/doctor/addpatient/addpatient'
+    })
   },
 
   /**
