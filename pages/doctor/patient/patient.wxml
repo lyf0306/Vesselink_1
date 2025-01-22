@@ -42,7 +42,7 @@
           <t-button class="{{basalInfo.ifGenderIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectMale">
             男
           </t-button>
-          <t-button class="{{basalInfo.ifGenderIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectFemale">
+          <t-button class="{{basalInfo.ifGenderIndex == 2 ? 'selected' : 'unselected'}}" bindtap="selectFemale">
             女
           </t-button>
         </view>
@@ -60,23 +60,6 @@
         <view class="info-range">
           <input wx:if="{{isEditing}}" bindinput="onInputAge" value="{{basalInfo.age}}" type="digit" class="info-input-bar" />
           <view wx:elif="{{!isEditing}}" class="non-edit-info">{{basalInfo.age}}</view>
-        </view>
-      </view>
-
-      <view class="info-divider"></view>
-
-      <view class="horizontalLayout">
-        <view class="info-label">年龄段</view>
-        <view wx:if="{{isEditing}}" class="info-picker">
-          <view>{{ageGroup[basalInfo.ageIndex]}}</view>
-          <picker bindchange="ageGroupBindPickerChange" value="{{basalInfo.ageIndex}}" range="{{ageGroup}}">
-            <t-icon name="chevron-down" size="25px"></t-icon>
-          </picker>
-        </view>
-        <view wx:elif="{{!isEditing}}" class="info-range">
-          <view class="non-edit-info">
-            {{ageGroup[basalInfo.ageIndex]}}
-          </view>
         </view>
       </view>
 
@@ -226,15 +209,34 @@
       </view>
 
       <view class="info-divider"></view>
+      <view style="height:20px; width:90%;background-color: rgba(2, 87, 52, 0.6);"></view>
+      <view class="info-divider"></view>
+
+      <view class="horizontalLayout">
+        <view class="info-label">年龄段</view>
+        <!-- <view wx:if="{{isEditing}}" class="info-picker">
+          <view>{{ageGroup[basalInfo.ageIndex]}}</view>
+          <picker bindchange="ageGroupBindPickerChange" value="{{basalInfo.ageIndex}}" range="{{ageGroup}}">
+            <t-icon name="chevron-down" size="25px"></t-icon>
+          </picker>
+        </view> -->
+        <view class="info-range">
+          <view class="non-edit-info">
+            {{ageGroup[basalInfo.ageIndex]}}
+          </view>
+        </view>
+      </view>
+
+      <view class="info-divider"></view>
 
       <view class="horizontalLayout">
         <view class="info-label">餐前目标血糖(mmol/L)</view>
         <view class="info-range">
-          <input wx:if="{{isEditing}}" bindinput="idealBGBindInput0" value="{{basalInfo.idealBG[0]}}" type="digit" class="info-input-bar" />
-          <view wx:elif="{{!isEditing}}" class="non-edit-info">{{basalInfo.idealBG[0]}}</view>
+          <!-- <input wx:if="{{isEditing}}" bindinput="idealBGBindInput0" value="{{basalInfo.idealBG[0]}}" type="digit" class="info-input-bar" /> -->
+          <view class="non-edit-info">{{basalInfo.idealBG[0]}}</view>
           <view>~</view>
-          <input wx:if="{{isEditing}}" bindinput="idealBGBindInput1" value="{{basalInfo.idealBG[1]}}" type="digit" class="info-input-bar" />
-          <view wx:elif="{{!isEditing}}" class="non-edit-info">{{basalInfo.idealBG[1]}}
+          <!-- <input wx:if="{{isEditing}}" bindinput="idealBGBindInput1" value="{{basalInfo.idealBG[1]}}" type="digit" class="info-input-bar" /> -->
+          <view class="non-edit-info">{{basalInfo.idealBG[1]}}
           </view>
         </view>
       </view>
@@ -244,11 +246,11 @@
       <view class="horizontalLayout">
         <view class="info-label">餐后目标血糖(mmol/L)</view>
         <view class="info-range">
-          <input wx:if="{{isEditing}}" bindinput="idealBGBindInput2" value="{{basalInfo.idealBG[2]}}" type="digit" class="info-input-bar" />
-          <view wx:elif="{{!isEditing}}" class="non-edit-info">{{basalInfo.idealBG[2]}}</view>
+          <!-- <input wx:if="{{isEditing}}" bindinput="idealBGBindInput2" value="{{basalInfo.idealBG[2]}}" type="digit" class="info-input-bar" /> -->
+          <view class="non-edit-info">{{basalInfo.idealBG[2]}}</view>
           <view>~</view>
-          <input wx:if="{{isEditing}}" bindinput="idealBGBindInput3" value="{{basalInfo.idealBG[3]}}" type="digit" class="info-input-bar" />
-          <view wx:elif="{{!isEditing}}" class="non-edit-info">{{basalInfo.idealBG[3]}}
+          <!-- <input wx:if="{{isEditing}}" bindinput="idealBGBindInput3" value="{{basalInfo.idealBG[3]}}" type="digit" class="info-input-bar" /> -->
+          <view class="non-edit-info">{{basalInfo.idealBG[3]}}
           </view>
         </view>
       </view>
@@ -257,15 +259,15 @@
 
       <view class="horizontalLayout">
         <view class="info-label">是否接受过治疗</view>
-        <view wx:if="{{isEditing}}" class="button-group">
+        <!-- <view wx:if="{{isEditing}}" class="button-group">
           <t-button class="{{basalInfo.ifCureIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectYes">
             是
           </t-button>
           <t-button class="{{basalInfo.ifCureIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectNo">
             否
           </t-button>
-        </view>
-        <view wx:elif="{{!isEditing}}" class="info-range">
+        </view> -->
+        <view class="info-range">
           <view class="non-edit-info">
             {{basalInfo.ifCureIndex == 1 ? '是' : '否'}}
           </view>

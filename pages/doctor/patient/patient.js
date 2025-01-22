@@ -14,8 +14,8 @@ Page({
       phone: "暂无", //电话
       ifGenderIndex: null, //性别
       age: null, //年龄
-      bw: 92, //体重
-      bh: 175, //身高
+      bw: 62.0, //体重
+      bh: 1.75, //身高
       diaTypeIndex: 0, //糖尿病类型
       smoke: 0, //吸烟年限
       ifDrinkIndex: null, //是否饮酒
@@ -30,6 +30,7 @@ Page({
       bgConIndex: 0, //血糖控制情况
       idealBG: [4.2, 6.6, 6.4, 7.6],
     },
+
     ageGroup: ['青春期前期', '青春期至成年人', '成年人'],
     diaTypeArray: ['1型糖尿病', '2型糖尿病', '妊娠性糖尿病', '其他'],
     ifCureArray: ['否', '是'],
@@ -73,8 +74,70 @@ Page({
   },
 
   toggleEdit() {
+    const {
+      isEditing
+    } = this.data;
+    if (isEditing) {
+      this.saveData();
+    }
+
     this.setData({
-      isEditing: !this.data.isEditing
+      isEditing: !isEditing,
+    });
+  },
+
+  saveData() {
+    const {
+      basalInfo
+    } = this.data;
+
+    wx.request({
+      url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=UpdatePatient`,
+      method: 'POST',
+      header: {
+        "Content-Type": "application/json",
+        "x-api-key": wx.getStorageSync('token'),
+      },
+      data: {
+        "id": parseInt(this.data.patient_id),
+        "name": basalInfo.name,
+        "phone": basalInfo.phone,
+        "gender": basalInfo.ifGenderIndex,
+        "age": parseFloat(basalInfo.age),
+        "weight": parseFloat(basalInfo.bw),
+        "height": parseFloat(basalInfo.bh),
+        "smoke": parseFloat(basalInfo.smoke),
+        "alcohol": basalInfo.ifDrinkIndex,
+        "diabetes": parseFloat(basalInfo.di),
+        "macro": basalInfo.ifMacroIndex,
+        "micro": basalInfo.ifMicroIndex,
+        "hba1c": parseFloat(basalInfo.hba1c),
+        "hypoglycemia": basalInfo.ifHypoglycemiaIndex,
+        "typeofdiabetes": basalInfo.diaTypeIndex.toString(),
+      },
+      success: (res) => {
+        console.log(res);
+        if (res.data.code === 200) {
+          wx.showToast({
+            title: '更新患者成功',
+            icon: 'success',
+            duration: 2500,
+          });
+        } else {
+          wx.showToast({
+            title: '更新患者失败',
+            icon: 'none',
+            duration: 2500,
+          });
+        }
+      },
+      fail: (res) => {
+        wx.showToast({
+          title: '更新患者失败',
+          icon: 'none',
+          duration: 2500,
+        });
+      }
     });
   },
 
@@ -142,6 +205,18 @@ Page({
     })
     console.log(this.data.basalInfo)
   },
+
+    // 更新体重
+    updateBh(e) {
+      const {
+        value
+      } = e.detail;
+      var baseInfo = this.data.basalInfo
+      baseInfo.bh = value;
+      this.setData({
+        basalInfo: baseInfo // 将用户输入的内容保存到 data 中
+      });
+    },
 
   selectYes() {
     var baseInfo = this.data.basalInfo
@@ -400,7 +475,7 @@ Page({
           ['basalInfo.ifGenderIndex']: patient.gender,
           ['basalInfo.age']: patient.age,
           ['basalInfo.bw']: patient.weight,
-          ['basalInfo.bh']: patient.height * 100,
+          ['basalInfo.bh']: patient.height,
           ['basalInfo.smoke']: patient.smoking_history,
           ['basalInfo.di']: patient.duration_of_diabetes,
           ['basalInfo.hba1c']: patient.hba1c,
@@ -472,7 +547,6 @@ Page({
             ['basalInfo.ifMicroIndex']: 1
           })
         }
-
       }
     })
 
@@ -500,6 +574,7 @@ Page({
       }
     })
   },
+
   groupDrugs(message) {
     var drugRecommend = []
     for (let i = 0; i < message.length; i++) {

@@ -74,7 +74,7 @@ Page({
 
   //普通选择器（糖尿病类型）
   diaTypeBindPickerChange: function (e) {
-    // console.log('picker发送选择改变，携带值为', e.detail.value)
+    console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
       ['basalInfo.diaTypeIndex']: e.detail.value
     })
