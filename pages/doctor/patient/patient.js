@@ -206,7 +206,7 @@ Page({
     console.log(this.data.basalInfo)
   },
 
-    // 更新体重
+    // 更新身高
     updateBh(e) {
       const {
         value
