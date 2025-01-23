@@ -171,6 +171,14 @@ Page({
     var ifCure = parseInt(this.data.basalInfo.ifCureIndex);
     console.log('调整后体重',this.data.basalInfo.bw)
 
+    this.setData({
+      showOld: true
+    })
+
+    this.setData({
+      showSave: true
+    })
+
     if (diaType == 1) {
       var BWD = 0.5 * this.data.basalInfo.bw; //体重剂量
       if (ifCure) {
@@ -206,10 +214,10 @@ Page({
         var basal = TDI * 0.5;
         var bolus = TDI * 0.5;
       }
+      console.log("每日基础总量，餐时总剂量：", basal, bolus)
+      this.convert(basal,bolus)
     } 
     else if (diaType == 2) {
-      var basal = 0
-      var bolus = 0
       const requestData = {
         "time" : Math.floor(new Date().getTime() / 1000),
         "patient_id": this.data.patient_id
@@ -226,8 +234,10 @@ Page({
         success: (res) => {
           console.log("获取basal及bolus", res)
           if (res.data.code == 200) {
-            basal = res.message.basal
-            bolus = res.message.bolus
+            const basal = res.data.message.basal
+            const bolus = res.data.message.bolus
+            console.log("每日基础总量，餐时总剂量：", basal, bolus)
+            this.convert(basal,bolus)
           } else {
             console.log("获取basal及bolus失败")
           }
@@ -237,19 +247,6 @@ Page({
         }
       })
     }
-
-    console.log("每日基础总量，餐时总剂量：", basal, bolus)
-
-    this.convert(basal,bolus)
-
-    this.setData({
-      showOld: true
-    })
-
-    this.setData({
-      showSave: true
-    })
-
   },
 
   convert(basal, bolus){
