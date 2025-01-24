@@ -248,6 +248,26 @@
     background-color: rgba(3, 151, 92, 0.10);
 }
 
+.th-adjust,
+.td-adjust {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid azure;
+    width: 49%;
+}
+
+.th-adjust {
+    font-weight: 800;
+    background-color: rgba(3, 151, 92, 0.27);
+}
+
+.td-adjust {
+    background-color: rgba(3, 151, 92, 0.10);
+}
 
 .th,
 .td {

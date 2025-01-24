@@ -11,7 +11,7 @@
     <view class="Card" wx:if="{{showOld}}">
         <view class="info-tag">历史胰岛素方案</view>
         <view class="info-item verticalLayout">
-            <view class="horizontalLayout">
+            <!-- <view class="horizontalLayout">
                 <view class="info-label">全天胰岛素总量：</view>
                 <t-stepper decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldTDI)}} U</t-stepper>
             </view>
@@ -30,7 +30,7 @@
                 <t-stepper decode="{{true}}">{{filters.toFix1(oldInsulinPlan.oldBolusTDI)}} U</t-stepper>
             </view>
 
-            <view class="info-divider"></view>
+            <view class="info-divider"></view> -->
 
             <view class="verticalLayout small-width">
                 <view class="info-label left-label">全天各时段基础胰岛素注射率：</view>
@@ -70,7 +70,7 @@
                     <view class="td-history">{{filters.toFix1(oldInsulinPlan.oldBolusSlice[2])}}</view>
                 </view>
             </view>
-
+            <!-- 
             <view class="info-divider"></view>
 
             <view class="verticalLayout small-width">
@@ -95,13 +95,13 @@
                 <view class="myTableRow">
                     <view class="td-history">睡前（长效）</view>
                     <view class="td-history">{{filters.toFix1(oldInjectPlan.bedtimeBasal)}}</view>
-                </view>
+                </view> 
 
-            </view>
+            </view>  -->
         </view>
     </view>
 
-    <view class="Card">
+    <view wx:if="{{basalInfo.diaTypeIndex==0}}" class="Card">
         <view class="info-tag">当日血糖数据</view>
         <view class="info-item verticalLayout">
             <view class="horizontalLayout">
@@ -201,15 +201,16 @@
                 <view class="info-label left-label">全天各时段基础胰岛素注射率：</view>
 
                 <view class="myTableRow">
-                    <view class="th-r">时间段</view>
-                    <view class="th">方案一</view>
-                    <view class="th">方案二</view>
+                    <view class="th-adjust">时间段</view>
+                    <view class="th-adjust">基础注射率</view>
                 </view>
                 <view wx:for="{{pumpTimeSlice}}" wx:key="index">
                     <view class="myTableRow">
-                        <view class="td-r">{{item}}</view>
-                        <view class="td">{{filters.toFix1(newInsulinPlan.newPumpSlice[index])}}</view>
-                        <view class="td">{{filters.toFix1(oldInsulinPlan.oldPumpSlice[index]*(1+biasRatio))}}</view>
+                        <view class="td-adjust">{{item}}</view>
+                        <view class="td-adjust">
+                            <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newPumpSlice[index])}}" data-mode="newInsulinPlan1.newPumpSlice[{{index}}]" bind:change="adjustPlan" step="{{0.1}}" />
+                            <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newPumpSlice[index])}}" data-mode="newInsulinPlan2.newPumpSlice[{{index}}]" bind:change="adjustPlan" step="{{0.1}}" />
+                        </view>
                     </view>
                 </view>
 
@@ -221,29 +222,34 @@
                 <view class="info-label left-label">各餐前注射剂量：</view>
 
                 <view class="myTableRow">
-                    <view class="th-r">注射时间</view>
-                    <view class="th">方案一</view>
-                    <view class="th">方案二</view>
+                    <view class="th-adjust">注射时间</view>
+                    <view class="th-adjust">注射剂量</view>
                 </view>
                 <view class="myTableRow">
-                    <view class="td-r">早餐前</view>
-                    <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[0])}}</view>
-                    <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[0]*(1+biasRatio))}}</view>
+                    <view class="td-adjust">早餐前</view>
+                    <view class="td-adjust">
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[0])}}" data-mode="newInsulinPlan1.newBolusSlice[0]" bind:change="adjustPlan" step="{{0.1}}" />
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[0])}}" data-mode="newInsulinPlan2.newBolusSlice[0]" bind:change="adjustPlan" step="{{0.1}}" />
+                    </view>
                 </view>
                 <view class="myTableRow">
-                    <view class="td-r">午餐前</view>
-                    <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[1])}}</view>
-                    <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[1]*(1+biasRatio))}}</view>
+                    <view class="td-adjust">午餐前</view>
+                    <view class="td-adjust">
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[1])}}" data-mode="newInsulinPlan1.newBolusSlice[1]" bind:change="adjustPlan" step="{{0.1}}" />
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[1])}}" data-mode="newInsulinPlan2.newBolusSlice[1]" bind:change="adjustPlan" step="{{0.1}}" />
+                    </view>
                 </view>
                 <view class="myTableRow">
-                    <view class="td-r">晚餐前</view>
-                    <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[2])}}</view>
-                    <view class="td">{{filters.toFix1(newInsulinPlan.newBolusSlice[2]*(1+biasRatio))}}</view>
+                    <view class="td-adjust">晚餐前</view>
+                    <view class="td-adjust">
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[2])}}" data-mode="newInsulinPlan1.newBolusSlice[2]" bind:change="adjustPlan" step="{{0.1}}" />
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[2])}}" data-mode="newInsulinPlan2.newBolusSlice[2]" bind:change="adjustPlan" step="{{0.1}}" />
+                    </view>
                 </view>
 
             </view>
 
-            <view class="info-divider"></view>
+            <!-- <view class="info-divider"></view>
 
             <view class="verticalLayout small-width">
                 <view class="info-label left-label">每日多次注射剂量【泵转针剂】：</view>
@@ -274,22 +280,22 @@
                     <view class="td">{{filters.toFix1(newInjectPlan.bedtimeBasal*(1+biasRatio))}}</view>
                 </view>
 
-            </view>
+            </view> -->
         </view>
 
-        <!-- <view wx:if="{{showSave}}">
+        <view wx:if="{{showSave}}">
             <t-button bind:tap="saveTherapy" class="save-button">保存胰岛素剂量方案</t-button>
-        </view> -->
+        </view>
 
     </view>
 
-    <view class="evaluationBox">
+    <!-- <view class="evaluationBox">
         <view class="subTitleText">对计算结果评价</view>
         <t-button bind:tap="" class="evaluation-button correct-button">准确</t-button>
         <t-button bind:tap="" class="evaluation-button wrong-button">不准确</t-button>
     </view>
 
-    <t-textarea t-class="external-class" class="evaluationText" placeholder="在此输入您的反馈或建议" disableDefaultPadding="{{true}}" />
+    <t-textarea t-class="external-class" class="evaluationText" placeholder="在此输入您的反馈或建议" disableDefaultPadding="{{true}}" /> -->
 </view>
 <!-- 解决tabbar遮挡问题 -->
 <view style="position: relative; height: 100rpx;"></view>

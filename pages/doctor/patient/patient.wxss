@@ -270,7 +270,27 @@
   line-height: 30px;
 }
 
-.th,
+.th-history,
+.td-history {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid azure;
+    width: 49%;
+}
+
+.th-history {
+    font-weight: 800;
+    background-color: rgba(3, 151, 92, 0.27);
+}
+
+.td-history {
+    background-color: rgba(3, 151, 92, 0.10);
+}
+/* .th,
 .td {
   display: flex;
   flex-direction: row;
@@ -289,7 +309,7 @@
 
 .td {
   background-color: rgba(3, 151, 92, 0.10);
-}
+} */
 
 
 .subTitleText {

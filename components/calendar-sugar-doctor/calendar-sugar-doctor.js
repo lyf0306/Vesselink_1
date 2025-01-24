@@ -248,7 +248,7 @@ let option = {
         type: 'value',
         name: 'mmol/L',
         min: 0,
-        max: 20,
+        max: 23,
         interval: 3,
 
         boundaryGap: false, // 距离坐标原点是否有间隙

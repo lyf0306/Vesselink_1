@@ -27,15 +27,25 @@ Page({
             // postDinnerBG: 154.8, //晚餐后
             // bedtimeBG: 198, //当天睡前
 
-            preBedtimeBG: 9.6, //前一天睡前
-            midnightBG: 5.9, //三点
-            fastingBG: 6.0, //早餐前（空腹）
-            postBreakfastBG: 11.8, //早餐后
-            preLunchBG: 6.7, //午餐前
-            postLunchBG: 10.5, //午餐后
-            preDinnerBG: 5.8, //晚餐前
-            postDinnerBG: 8.6, //晚餐后
-            bedtimeBG: 11, //当天睡前
+            // preBedtimeBG: 9.6, //前一天睡前
+            // midnightBG: 5.9, //三点
+            // fastingBG: 6.0, //早餐前（空腹）
+            // postBreakfastBG: 11.8, //早餐后
+            // preLunchBG: 6.7, //午餐前
+            // postLunchBG: 10.5, //午餐后
+            // preDinnerBG: 5.8, //晚餐前
+            // postDinnerBG: 8.6, //晚餐后
+            // bedtimeBG: 11, //当天睡前
+
+            preBedtimeBG: 0.0, //前一天睡前
+            midnightBG: 0.0, //三点
+            fastingBG: 0.0, //早餐前（空腹）
+            postBreakfastBG: 0.0, //早餐后
+            preLunchBG: 0.0, //午餐前
+            postLunchBG: 0.0, //午餐后
+            preDinnerBG: 0.0, //晚餐前
+            postDinnerBG: 0.0, //晚餐后
+            bedtimeBG: 0.0, //当天睡前
         },
         showOld: true,
         //历史胰岛素方案
@@ -56,9 +66,9 @@ Page({
         },
         showNew: false,
         //KNN调整偏移率
-        biasRatio:0,
-        //调整后胰岛素方案
-        newInsulinPlan: {
+        biasRatio: 0,
+        //调整后胰岛素方案1
+        newInsulinPlan1: {
             newTDI: 20, //全天胰岛素总剂量
             newBasalTDI: 18, //全天基础胰岛素总量
             newBolusTDI: 2, //全天餐时胰岛素总量
@@ -66,8 +76,24 @@ Page({
             newPumpSlice: [0.5, 1.2, 0.8, 0.9, 1.1, 0.8], //六个基础时间段胰岛素注射率
             newBolusSlice: [9, 9, 9], //三个餐时胰岛素剂量
         },
-        //调整后针剂方案
-        newInjectPlan: {
+        //调整后针剂方案1
+        newInjectPlan1: {
+            morningBolus: 10, //早餐前（速效）
+            afternoonBolus: 10, //午餐前（速效）
+            eveningBolus: 10, //晚餐前（速效）
+            bedtimeBasal: 8, //睡前（长效）
+        },
+        //调整后胰岛素方案2
+        newInsulinPlan2: {
+            newTDI: 20, //全天胰岛素总剂量
+            newBasalTDI: 18, //全天基础胰岛素总量
+            newBolusTDI: 2, //全天餐时胰岛素总量
+            newBasalInject: 1.2, //基础注射率（24小时平均）
+            newPumpSlice: [0.5, 1.2, 0.8, 0.9, 1.1, 0.8], //六个基础时间段胰岛素注射率
+            newBolusSlice: [9, 9, 9], //三个餐时胰岛素剂量
+        },
+        //调整后针剂方案2
+        newInjectPlan2: {
             morningBolus: 10, //早餐前（速效）
             afternoonBolus: 10, //午餐前（速效）
             eveningBolus: 10, //晚餐前（速效）
@@ -232,7 +258,7 @@ Page({
         })
 
         this.setData({
-            newInsulinPlan: {
+            newInsulinPlan1: {
                 newTDI: basal + bolus, //全天胰岛素总剂量
                 newBasalTDI: basal, //全天基础胰岛素总量
                 newBolusTDI: bolus, //全天餐时胰岛素总量
@@ -243,7 +269,7 @@ Page({
         })
 
         this.setData({
-            newInjectPlan: {
+            newInjectPlan1: {
                 morningBolus: bolusSlice[0], //早餐前（速效）
                 afternoonBolus: bolusSlice[1], //午餐前（速效）
                 eveningBolus: bolusSlice[2], //晚餐前（速效）
@@ -268,23 +294,55 @@ Page({
             },
             success: (res) => {
                 console.log(res);
-                var prescription=res.data.message.prescription;
-                var biasRatio=0;
-                if(prescription=="Increase"){
-                    biasRatio=0.1;
-                }
-                else if(prescription=="Decrease"){
-                    biasRatio=-0.1;
-                }
-                else;
+                var prescription = res.data.message.prescription;
+                var biasRatio = 0;
+                if (prescription == "Increase") {
+                    biasRatio = 0.1;
+                } else if (prescription == "Decrease") {
+                    biasRatio = -0.1;
+                } else;
 
                 this.setData({
-                    biasRatio:biasRatio
+                    biasRatio: biasRatio
                 })
+
             }
         })
+        var pumpSlice = this.data.oldInsulinPlan.oldPumpSlice;
+        var bolusSlice = this.data.oldInsulinPlan.oldBolusSlice;
+
+        var biasRatio = this.data.biasRatio
+        pumpSlice.forEach(item => {
+            item = item * (1 + biasRatio)
+        })
+        bolusSlice.forEach(item => {
+            item = item * (1 + biasRatio)
+        })
+
+        var basal = pumpSlice[0] * 3 + pumpSlice[1] * 5 + pumpSlice[2] * 4 + pumpSlice[3] * 4 + pumpSlice[4] * 4 + pumpSlice[5] * 4;
+        var bolus = bolusSlice[0] + bolusSlice[1] + bolusSlice[2];
+
+        this.setData({
+            newInsulinPlan2: {
+                newTDI: basal + bolus, //全天胰岛素总剂量
+                newBasalTDI: basal, //全天基础胰岛素总量
+                newBolusTDI: bolus, //全天餐时胰岛素总量
+                newBasalInject: basal / 24.0, //基础注射率（24小时平均）
+                newPumpSlice: pumpSlice, //六个基础时间段胰岛素注射率
+                newBolusSlice: bolusSlice, //三个餐时胰岛素剂量
+            }
+        })
+
+        this.setData({
+            newInjectPlan2: {
+                morningBolus: bolusSlice[0], //早餐前（速效）
+                afternoonBolus: bolusSlice[1], //午餐前（速效）
+                eveningBolus: bolusSlice[2], //晚餐前（速效）
+                bedtimeBasal: basal, //睡前（长效）
+            },
+        })
     },
-    planDecideOnClick:function(){
+    planDecideOnClick: function () {
         this.newCurePlanDecideOption1();
         this.newCurePlanDecideOption2();
 
@@ -294,26 +352,72 @@ Page({
         })
 
     },
+    adjustPlan(e) {
+        const {
+            mode
+        } = e.currentTarget.dataset;
+        const {
+            value
+        } = e.detail;
+        this.setData({
+            [mode]: value // 将用户输入的内容保存到 data 中
+        });
+        this.updatePlan()
+    },
+    updatePlan() {
+        var pumpSlice = this.data.oldInsulinPlan.oldPumpSlice;
+        var bolusSlice = this.data.oldInsulinPlan.oldBolusSlice;
 
+        var basal = pumpSlice[0] * 3 + pumpSlice[1] * 5 + pumpSlice[2] * 4 + pumpSlice[3] * 4 + pumpSlice[4] * 4 + pumpSlice[5] * 4;
+        var bolus = bolusSlice[0] + bolusSlice[1] + bolusSlice[2];
+
+        this.setData({
+            newInsulinPlan2: {
+                newTDI: basal + bolus, //全天胰岛素总剂量
+                newBasalTDI: basal, //全天基础胰岛素总量
+                newBolusTDI: bolus, //全天餐时胰岛素总量
+                newBasalInject: basal / 24.0, //基础注射率（24小时平均）
+                newPumpSlice: pumpSlice, //六个基础时间段胰岛素注射率
+                newBolusSlice: bolusSlice, //三个餐时胰岛素剂量
+            }
+        })
+
+        this.setData({
+            newInjectPlan2: {
+                morningBolus: bolusSlice[0], //早餐前（速效）
+                afternoonBolus: bolusSlice[1], //午餐前（速效）
+                eveningBolus: bolusSlice[2], //晚餐前（速效）
+                bedtimeBasal: basal, //睡前（长效）
+            },
+        })
+    },
     //保存胰岛素方案
     saveTherapy: function () {
+        var diaTypeIndex = this.data.basalInfo.diaTypeIndex
+        if (diaTypeIndex == 0) {
+            var newInsulinPlan = this.data.newInsulinPlan1
+            var newInjectPlan = this.data.newInjectPlan1
+        } else {
+            var newInsulinPlan = this.data.newInsulinPlan2
+            var newInjectPlan = this.data.newInjectPlan2
+        }
         var requestData = {
             "patient_id": parseInt(this.data.patient_id),
             "save_time": Math.floor(Date.now() / 1000),
-            "tdi": parseFloat(this.data.newInsulinPlan.newTDI),
-            "basal_tdi": parseFloat(this.data.newInsulinPlan.newBasalTDI),
-            "bolus_tdi": parseFloat(this.data.newInsulinPlan.newBolusTDI),
-            "basal_inject": parseFloat(this.data.newInsulinPlan.newBasalInject),
-            "pump_0_3": parseFloat(this.data.newInsulinPlan.newPumpSlice[0]),
-            "pump_3_8": parseFloat(this.data.newInsulinPlan.newPumpSlice[1]),
-            "pump_8_12": parseFloat(this.data.newInsulinPlan.newPumpSlice[2]),
-            "pump_12_16": parseFloat(this.data.newInsulinPlan.newPumpSlice[3]),
-            "pump_16_20": parseFloat(this.data.newInsulinPlan.newPumpSlice[4]),
-            "pump_20_24": parseFloat(this.data.newInsulinPlan.newPumpSlice[5]),
-            "breakfast_bolus": parseFloat(this.data.newInsulinPlan.newBolusSlice[0]),
-            "lunch_bolus": parseFloat(this.data.newInsulinPlan.newBolusSlice[1]),
-            "dinner_bolus": parseFloat(this.data.newInsulinPlan.newBolusSlice[2]),
-            "bedtime_basal": parseFloat(this.data.newInjectPlan.bedtimeBasal)
+            "tdi": parseFloat(newInsulinPlan.newTDI),
+            "basal_tdi": parseFloat(newInsulinPlan.newBasalTDI),
+            "bolus_tdi": parseFloat(newInsulinPlan.newBolusTDI),
+            "basal_inject": parseFloat(newInsulinPlan.newBasalInject),
+            "pump_0_3": parseFloat(newInsulinPlan.newPumpSlice[0]),
+            "pump_3_8": parseFloat(newInsulinPlan.newPumpSlice[1]),
+            "pump_8_12": parseFloat(newInsulinPlan.newPumpSlice[2]),
+            "pump_12_16": parseFloat(newInsulinPlan.newPumpSlice[3]),
+            "pump_16_20": parseFloat(newInsulinPlan.newPumpSlice[4]),
+            "pump_20_24": parseFloat(newInsulinPlan.newPumpSlice[5]),
+            "breakfast_bolus": parseFloat(newInsulinPlan.newBolusSlice[0]),
+            "lunch_bolus": parseFloat(newInsulinPlan.newBolusSlice[1]),
+            "dinner_bolus": parseFloat(newInsulinPlan.newBolusSlice[2]),
+            "bedtime_basal": parseFloat(newInjectPlan.bedtimeBasal)
         };
 
         wx.request({
@@ -333,8 +437,12 @@ Page({
                     wx.showToast({
                         title: '保存成功',
                         icon: 'success',
-                        duration: 2000 //持续的时间
+                        duration: 1500 //持续的时间
                     })
+                    // 延迟执行 navigateBack
+                    setTimeout(() => {
+                        wx.navigateBack();
+                    }, 1500);
                 } else {
                     wx.showToast({
                         title: '请稍后重试',
@@ -419,5 +527,121 @@ Page({
             ['bloodGlucose.postDinnerBG']: e.detail.value
         })
     },
+    getOldInsulinPlan() {
+        wx.request({
+            url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/insulin?Action=GetInsulinTherapy`,
+            method: 'POST',
+            header: {
+                "Content-Type": "application/json",
+                "x-api-key": wx.getStorageSync('token'),
+            },
+            data: {
+                'patient_id': this.data.patient_id,
+                'before': Math.floor(Date.now() / 1000),
+            },
+            success: (res) => {
+                console.log("历史方案：", res)
+                var therapy = res.data.message.therapy
+                if (res.data.code == 200) {
+                    var oldInsulinPlan = {
+                        oldTDI: therapy.tdi, //全天胰岛素总剂量
+                        oldBasalTDI: therapy.basal_tdi, //全天基础胰岛素总量
+                        oldBolusTDI: therapy.bolus_tdi, //全天餐时胰岛素总量
+                        oldBasalInject: therapy.basal_inject, //基础注射率（24小时平均）
+                        oldPumpSlice: [
+                            therapy.pump_0_3,
+                            therapy.pump_3_8,
+                            therapy.pump_8_12,
+                            therapy.pump_12_16,
+                            therapy.pump_16_20,
+                            therapy.pump_20_24,
+                        ], //六个基础时间段胰岛素注射率
+                        oldBolusSlice: [
+                            therapy.breakfast_bolus,
+                            therapy.lunch_bolus,
+                            therapy.dinner_bolus,
+                        ], //三个餐时胰岛素剂量
+                    }
+                    //历史针剂方案
+                    var oldInjectPlan = {
+                        morningBolus: therapy.breakfast_bolus, //早餐前（速效）
+                        afternoonBolus: therapy.lunch_bolus, //午餐前（速效）
+                        eveningBolus: therapy.dinner_bolus, //晚餐前（速效）
+                        bedtimeBasal: therapy.bedtime_basal, //睡前（长效）
+                    }
+                    this.setData({
+                        oldInsulinPlan: oldInsulinPlan,
+                        oldInjectPlan: oldInjectPlan
+                    })
+                } else {
+                    wx.showToast({
+                        title: '历史方案获取失败',
+                        icon: 'none',
+                        duration: 2000 //持续的时间
+                    })
+                }
+            }
+        })
+    },
+    /**
+     * 生命周期函数--监听页面加载
+     */
+    onLoad(options) {
+        this.setData({
+            patient_id: parseInt(options.patient_id),
+            basalInfo: JSON.parse(decodeURIComponent(options.basalInfo))
+        })
+        console.log("患者ID：", this.data.patient_id)
+        console.log("患者基础信息：", this.data.basalInfo)
+        this.getOldInsulinPlan()
+    },
 
+    /**
+     * 生命周期函数--监听页面初次渲染完成
+     */
+    onReady() {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面显示
+     */
+    onShow() {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面隐藏
+     */
+    onHide() {
+
+    },
+
+    /**
+     * 生命周期函数--监听页面卸载
+     */
+    onUnload() {
+
+    },
+
+    /**
+     * 页面相关事件处理函数--监听用户下拉动作
+     */
+    onPullDownRefresh() {
+
+    },
+
+    /**
+     * 页面上拉触底事件的处理函数
+     */
+    onReachBottom() {
+
+    },
+
+    /**
+     * 用户点击右上角分享
+     */
+    onShareAppMessage() {
+
+    }
 })
