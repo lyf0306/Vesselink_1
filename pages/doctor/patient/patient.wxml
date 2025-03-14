@@ -198,7 +198,7 @@
                     <t-button class="{{basalInfo.ifHypoglycemiaIndex == 1 ? 'selected' : 'unselected'}}" bindtap="selectHypoglycemiaYes">
                         是
                     </t-button>
-                    <t-button class="{{basalInfo.ifHypoglycemiaIndex == 0 ? 'selected' : 'unselected'}}" bindtap="selectHypoglycemiaNo">
+                    <t-button class="{{basalInfo.ifHypoglycemiaIndex == 2 ? 'selected' : 'unselected'}}" bindtap="selectHypoglycemiaNo">
                         否
                     </t-button>
                 </view>

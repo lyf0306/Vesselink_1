@@ -191,7 +191,7 @@ Page({
 
   selectFemale(e) {
     var basalInfo = this.data.basalInfo
-    basalInfo.ifGenderIndex = 0
+    basalInfo.ifGenderIndex = 2
     this.setData({
       basalInfo: basalInfo,
     });
@@ -407,7 +407,7 @@ Page({
 
   selectHypoglycemiaNo(e) {
     var basalInfo = this.data.basalInfo
-    basalInfo.ifHypoglycemiaIndex = 0
+    basalInfo.ifHypoglycemiaIndex = 2
     this.setData({
       basalInfo: basalInfo,
     });
@@ -554,7 +554,7 @@ Page({
             ['basalInfo.ifDrinkIndex']: 1
           })
         }
-
+  
         var ifMacro = patient.diabetic_macrovascular_complications
         if (ifMacro == "none") {
           this.setData({
