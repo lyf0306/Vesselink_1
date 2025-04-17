@@ -310,10 +310,24 @@ Page({
                 var bolusSlice = this.data.oldInsulinPlan.oldBolusSlice;
         
                 pumpSlice.forEach((item, index, arr) => {
-                    arr[index] = item * (1 + biasRatio);
+                    var bias=item*biasRatio
+                    if (bias<0){
+                        bias=Math.min(-0.1,bias)
+                    }
+                    else if (bias>0){
+                        bias=Math.max(0.1,bias)
+                    }
+                    arr[index] = Math.max(0,item + bias);
                 });
                 bolusSlice.forEach((item, index, arr)=> {
-                    arr[index] = item * (1 + biasRatio)
+                    var bias=item*biasRatio
+                    if (bias<0){
+                        bias=Math.min(-0.1,bias)
+                    }
+                    else if (bias>0){
+                        bias=Math.max(0.1,bias)
+                    }
+                    arr[index] = Math.max(0,item + bias);
                 })
         
                 var basal = pumpSlice[0] * 3 + pumpSlice[1] * 5 + pumpSlice[2] * 4 + pumpSlice[3] * 4 + pumpSlice[4] * 4 + pumpSlice[5] * 4;
