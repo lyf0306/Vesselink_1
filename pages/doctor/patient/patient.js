@@ -594,7 +594,7 @@ Page({
       },
       success: (res) => {
         console.log(res)
-        if (Object.keys(res.data).length > 0) {
+        if (res.data.code == 200)  {
           console.log("返回用药推荐信息：", res.data.message)
           this.setData({
             drugRecommend: this.groupDrugs(res.data.message)
