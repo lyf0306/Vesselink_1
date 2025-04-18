@@ -180,40 +180,42 @@ Page({
     })
 
     if (diaType == 1) {
-      var BWD = 0.5 * this.data.basalInfo.bw; //体重剂量
-      if (ifCure) {
-        console.log("接收过治疗")
-        var bgControl = this.data.basalInfo.bgConIndex;
+      // var BWD = 0.5 * this.data.basalInfo.bw; //体重剂量
+      // if (ifCure) {
+      //   console.log("接收过治疗")
+      //   var bgControl = this.data.basalInfo.bgConIndex;
   
-        if (bgControl == 0)
-          var ID = this.data.basalInfo.cureTDI * 0.8;
-        else if (bgControl == 1)
-          var ID = this.data.basalInfo.cureTDI * 0.7;
-        else if (bgControl == 2)
-          var ID = this.data.basalInfo.cureTDI * 1;
+      //   if (bgControl == 0)
+      //     var ID = this.data.basalInfo.cureTDI * 0.8;
+      //   else if (bgControl == 1)
+      //     var ID = this.data.basalInfo.cureTDI * 0.7;
+      //   else if (bgControl == 2)
+      //     var ID = this.data.basalInfo.cureTDI * 1;
   
-        console.log("此前注射治疗总量", ID)
-        var TDI = (BWD + ID) / 2;
-      } else{
-        var TDI = BWD;
-      }
+      //   console.log("此前注射治疗总量", ID)
+      //   var TDI = (BWD + ID) / 2;
+      // } else{
+      //   var TDI = BWD;
+      // }
   
-      console.log("糖尿病类型：", diaType)
-      console.log("每日注射总量：", TDI)
+      // console.log("糖尿病类型：", diaType)
+      // console.log("每日注射总量：", TDI)
   
-      console.log("修改后年龄段：", this.data.basalInfo.ageIndex)
+      // console.log("修改后年龄段：", this.data.basalInfo.ageIndex)
   
-      var ageRange = this.data.basalInfo.ageIndex
-      if (ageRange == 0) {
-        var basal = TDI * 0.4;
-        var bolus = TDI * 0.6;
-      } else if (ageRange == 1) {
-        var basal = TDI * 0.4;
-        var bolus = TDI * 0.6;
-      } else if (ageRange == 2) {
-        var basal = TDI * 0.5;
-        var bolus = TDI * 0.5;
-      }
+      // var ageRange = this.data.basalInfo.ageIndex
+      // if (ageRange == 0) {
+      //   var basal = TDI * 0.4;
+      //   var bolus = TDI * 0.6;
+      // } else if (ageRange == 1) {
+      //   var basal = TDI * 0.4;
+      //   var bolus = TDI * 0.6;
+      // } else if (ageRange == 2) {
+      //   var basal = TDI * 0.5;
+      //   var bolus = TDI * 0.5;
+      // }
+      const basal = 0.2 * this.data.basalInfo.bw
+      const bolus = 0.2 * this.data.basalInfo.bw
       console.log("每日基础总量，餐时总剂量：", basal, bolus)
       this.convert(basal,bolus)
     } 
