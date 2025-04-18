@@ -112,6 +112,7 @@ Page({
       basalInfo
     } = this.data;
 
+    console.log(basalInfo)
     wx.request({
       url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=UpdatePatient`,
       method: 'POST',
