@@ -388,6 +388,7 @@ Component({
           "Content-Type": "application/json",
           "x-api-key": wx.getStorageSync('token')
         },
+        timeout:120000,
         data: {
           "sid": this.data.imgId,
           "num": this.data.imageNum
