@@ -282,6 +282,7 @@ Page({
     },
     //调整后的胰岛素剂量计算及泵转针剂换算（方案二）
     newCurePlanDecideOption2: function () {
+        console.log(this.data.patient_id);
         wx.request({
             url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/algorithm?Action=Prescription`,
             method: 'POST',
@@ -290,7 +291,8 @@ Page({
                 "x-api-key": wx.getStorageSync('token'),
             },
             data: {
-                "time": Math.floor(Date.now() / 1000)
+                "time" : Math.floor(new Date().getTime() / 1000),
+                "patient_id": this.data.patient_id
             },
             success: (res) => {
                 console.log(res);
