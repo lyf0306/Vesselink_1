@@ -196,7 +196,10 @@ Page({
     var valid = this.checkInfo();
     if (valid == false)
       return;
-    var basalInfo = this.data.basalInfo
+    const {
+      basalInfo
+    } = this.data;
+    console.log(this.data.diaTypeArray[basalInfo.diaTypeIndex])
     wx.request({
       url: `${app.globalData.protocol}://${app.globalData.host}/bgmp/api/doctor?Action=CreatePatient`,
       method: 'POST',
@@ -219,7 +222,7 @@ Page({
         "micro": basalInfo.ifMicroIndex,
         "hba1c": parseFloat(basalInfo.hba1c),
         "hypoglycemia": basalInfo.ifHypoglycemiaIndex,
-        "typeofdiabetes": basalInfo.diaTypeIndex,
+        "typeofdiabetes": this.data.diaTypeArray[basalInfo.diaTypeIndex],
       },
       success: (res) => {
         console.log(res);
