@@ -14,7 +14,8 @@ Page({
             dinner: 18, //晚餐时间
         },
         dailyTime: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], //24小时
-        idealBG: [79.2, 124.2, 120.6, 144.0], //目标血糖控制水平【餐前低值、餐前高值、餐后低值、餐后高值】
+        // idealBG: [79.2, 124.2, 120.6, 144.0], //目标血糖控制水平【餐前低值、餐前高值、餐后低值、餐后高值】
+        idealBG: [4.4, 6.9, 6.7, 8.0], //目标血糖控制水平【餐前低值、餐前高值、餐后低值、餐后高值】
         //当日血糖数据(mmol/L)
         bloodGlucose: {
             // preBedtimeBG: 172.8, //前一天睡前
@@ -155,8 +156,8 @@ Page({
 
     //调整后的胰岛素剂量计算及泵转针剂换算（方案一）
     newCurePlanDecideOption1: function () {
-        var pumpSlice = this.data.oldInsulinPlan.oldPumpSlice;
-        var bolusSlice = this.data.oldInsulinPlan.oldBolusSlice;
+        var pumpSlice = JSON.parse(JSON.stringify(this.data.oldInsulinPlan.oldPumpSlice));
+        var bolusSlice = JSON.parse(JSON.stringify(this.data.oldInsulinPlan.oldBolusSlice));
 
         var pre_low = this.data.idealBG[0]
         var pre_high = this.data.idealBG[1]
@@ -199,52 +200,52 @@ Page({
                 message: "对各时间段进行精细调整"
             })
             //凌晨三点 VS 前一天睡前
-            if (this.data.bloodGlucose.midnightBG - this.data.bloodGlucose.preBedtimeBG > 30)
+            if (this.data.bloodGlucose.midnightBG - this.data.bloodGlucose.preBedtimeBG > 1.67)
                 pumpSlice[0] = pumpSlice[0] * 1.1;
-            else if (this.data.bloodGlucose.midnightBG - this.data.bloodGlucose.preBedtimeBG < -30)
+            else if (this.data.bloodGlucose.midnightBG - this.data.bloodGlucose.preBedtimeBG < -1.67)
                 pumpSlice[0] = pumpSlice[0] * 0.9;
 
             //空腹（早餐前）VS 凌晨三点
-            if (this.data.bloodGlucose.fastingBG - this.data.bloodGlucose.midnightBG > 30)
+            if (this.data.bloodGlucose.fastingBG - this.data.bloodGlucose.midnightBG > 1.67)
                 pumpSlice[1] = pumpSlice[1] * 1.1;
-            else if (this.data.bloodGlucose.fastingBG - this.data.bloodGlucose.midnightBG < -30)
+            else if (this.data.bloodGlucose.fastingBG - this.data.bloodGlucose.midnightBG < -1.67)
                 pumpSlice[1] = pumpSlice[1] * 0.9;
 
             //午餐前 VS 早餐后
-            if (this.data.bloodGlucose.preLunchBG - this.data.bloodGlucose.postBreakfastBG > 30)
+            if (this.data.bloodGlucose.preLunchBG - this.data.bloodGlucose.postBreakfastBG > 1.67)
                 pumpSlice[2] = pumpSlice[2] * 1.1;
-            else if (this.data.bloodGlucose.preLunchBG - this.data.bloodGlucose.postBreakfastBG < -30)
+            else if (this.data.bloodGlucose.preLunchBG - this.data.bloodGlucose.postBreakfastBG < -1.67)
                 pumpSlice[2] = pumpSlice[2] * 0.9;
 
             //晚餐前 VS 午餐后
-            if (this.data.bloodGlucose.preDinnerBG - this.data.bloodGlucose.postLunchBG > 30) {
+            if (this.data.bloodGlucose.preDinnerBG - this.data.bloodGlucose.postLunchBG > 1.67) {
                 pumpSlice[3] = pumpSlice[3] * 1.1;
                 pumpSlice[4] = pumpSlice[4] + 0.1;
-            } else if (this.data.bloodGlucose.preDinnerBG - this.data.bloodGlucose.postLunchBG < -30) {
+            } else if (this.data.bloodGlucose.preDinnerBG - this.data.bloodGlucose.postLunchBG < -1.67) {
                 pumpSlice[3] = pumpSlice[3] * 0.9;
                 pumpSlice[4] = pumpSlice[4] - 0.1;
             }
 
             //睡前 VS 晚餐后
-            if (this.data.bloodGlucose.bedtimeBG - this.data.bloodGlucose.postDinnerBG > 30)
+            if (this.data.bloodGlucose.bedtimeBG - this.data.bloodGlucose.postDinnerBG > 1.67)
                 pumpSlice[5] = pumpSlice[5] * 1.1;
-            else if (this.data.bloodGlucose.bedtimeBG - this.data.bloodGlucose.postDinnerBG < -30)
+            else if (this.data.bloodGlucose.bedtimeBG - this.data.bloodGlucose.postDinnerBG < -1.67)
                 pumpSlice[5] = pumpSlice[5] * 0.9;
 
             //早餐前后
-            if (this.data.bloodGlucose.postBreakfastBG - this.data.bloodGlucose.fastingBG > 50)
+            if (this.data.bloodGlucose.postBreakfastBG - this.data.bloodGlucose.fastingBG > 2.78)
                 bolusSlice[0] = bolusSlice[0] * 1.1;
             else if (this.data.bloodGlucose.postBreakfastBG - this.data.bloodGlucose.fastingBG < 0)
                 bolusSlice[0] = bolusSlice[0] * 0.9;
 
             //午餐前后
-            if (this.data.bloodGlucose.postLunchBG - this.data.bloodGlucose.preLunchBG > 50)
+            if (this.data.bloodGlucose.postLunchBG - this.data.bloodGlucose.preLunchBG > 2.78)
                 bolusSlice[1] = bolusSlice[1] * 1.1;
             else if (this.data.bloodGlucose.postLunchBG - this.data.bloodGlucose.preLunchBG < 0)
                 bolusSlice[1] = bolusSlice[1] * 0.9;
 
             //晚餐前后
-            if (this.data.bloodGlucose.postDinnerBG - this.data.bloodGlucose.preDinnerBG > 50)
+            if (this.data.bloodGlucose.postDinnerBG - this.data.bloodGlucose.preDinnerBG > 2.78)
                 bolusSlice[2] = bolusSlice[2] * 1.1;
             else if (this.data.bloodGlucose.postDinnerBG - this.data.bloodGlucose.preDinnerBG < 0)
                 bolusSlice[2] = bolusSlice[2] * 0.9;
@@ -297,6 +298,7 @@ Page({
             success: (res) => {
                 console.log(res);
                 var prescription = res.data.message.prescription;
+                var therapy=res.data.message.therapy;
                 var biasRatio = 0;
                 console.log(prescription)
                 if (prescription == "Increase") {
@@ -308,29 +310,31 @@ Page({
                 this.setData({
                     biasRatio: biasRatio
                 })
-                var pumpSlice = this.data.oldInsulinPlan.oldPumpSlice;
-                var bolusSlice = this.data.oldInsulinPlan.oldBolusSlice;
+                // var pumpSlice = JSON.parse(JSON.stringify(this.data.oldInsulinPlan.oldPumpSlice));
+                // var bolusSlice = JSON.parse(JSON.stringify(this.data.oldInsulinPlan.oldBolusSlice));
         
-                pumpSlice.forEach((item, index, arr) => {
-                    var bias=item*biasRatio
-                    if (bias<0){
-                        bias=Math.min(-0.1,bias)
-                    }
-                    else if (bias>0){
-                        bias=Math.max(0.1,bias)
-                    }
-                    arr[index] = Math.max(0,item + bias);
-                });
-                bolusSlice.forEach((item, index, arr)=> {
-                    var bias=item*biasRatio
-                    if (bias<0){
-                        bias=Math.min(-0.1,bias)
-                    }
-                    else if (bias>0){
-                        bias=Math.max(0.1,bias)
-                    }
-                    arr[index] = Math.max(0,item + bias);
-                })
+                // pumpSlice.forEach((item, index, arr) => {
+                //     var bias=item*biasRatio
+                //     if (bias<0){
+                //         bias=Math.min(-0.1,bias)
+                //     }
+                //     else if (bias>0){
+                //         bias=Math.max(0.1,bias)
+                //     }
+                //     arr[index] = Math.max(0,item + bias);
+                // });
+                // bolusSlice.forEach((item, index, arr)=> {
+                //     var bias=item*biasRatio
+                //     if (bias<0){
+                //         bias=Math.min(-0.1,bias)
+                //     }
+                //     else if (bias>0){
+                //         bias=Math.max(0.1,bias)
+                //     }
+                //     arr[index] = Math.max(0,item + bias);
+                // })
+                var pumpSlice=[therapy.pump_0_3,therapy.pump_3_8,therapy.pump_8_12,therapy.pump_12_16,therapy.pump_16_20,therapy.pump_20_24]
+                var bolusSlice=[therapy.breakfast_bolus,therapy.dinner_bolus,therapy.lunch_bolus]
         
                 var basal = pumpSlice[0] * 3 + pumpSlice[1] * 5 + pumpSlice[2] * 4 + pumpSlice[3] * 4 + pumpSlice[4] * 4 + pumpSlice[5] * 4;
                 var bolus = bolusSlice[0] + bolusSlice[1] + bolusSlice[2];

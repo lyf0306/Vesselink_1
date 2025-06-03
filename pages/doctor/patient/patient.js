@@ -28,7 +28,8 @@ Page({
       ifCureIndex: 0, //是否接受过治疗
       cureTDI: 23, //已接受治疗的患者的每日胰岛素总量（U）
       bgConIndex: 0, //血糖控制情况
-      idealBG: [4.2, 6.6, 6.4, 7.6],
+    //   idealBG: [4.2, 6.6, 6.4, 7.6],
+      idealBG:[4.4, 6.9, 6.7, 8.0]
     },
 
     ageGroup: ['青春期前期', '青春期至成年人', '成年人'],
@@ -298,25 +299,25 @@ Page({
   idealBGBindInput0: function (e) {
     console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
-      ['basalInfo.idealBG[0]']: e.detail.value
+      ['basalInfo.idealBG[0]']: e.detail.value.toFixed(1)
     })
   },
   idealBGBindInput1: function (e) {
     console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
-      ['basalInfo.idealBG[1]']: e.detail.value
+      ['basalInfo.idealBG[1]']: e.detail.value.toFixed(1)
     })
   },
   idealBGBindInput2: function (e) {
     console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
-      ['basalInfo.idealBG[2]']: e.detail.value
+      ['basalInfo.idealBG[2]']: e.detail.value.toFixed(1)
     })
   },
   idealBGBindInput3: function (e) {
     console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
-      ['basalInfo.idealBG[3]']: e.detail.value
+      ['basalInfo.idealBG[3]']: e.detail.value.toFixed(1)
     })
   },
 

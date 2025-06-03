@@ -38,7 +38,7 @@ App({
     //以后切回ip:port格式也在host里改
     //启用域名校验：https://ericwvi.site/bgmp/...  不能带端口号
     //不启用域名校验：http://ip:port/bgmp/...
-    host: "ericwvi.site",
+    host: "bgmp.ericwvi.site",
     port: "443",
     domainName: null
 
