@@ -334,7 +334,7 @@ Page({
                 //     arr[index] = Math.max(0,item + bias);
                 // })
                 var pumpSlice=[therapy.pump_0_3,therapy.pump_3_8,therapy.pump_8_12,therapy.pump_12_16,therapy.pump_16_20,therapy.pump_20_24]
-                var bolusSlice=[therapy.breakfast_bolus,therapy.dinner_bolus,therapy.lunch_bolus]
+                var bolusSlice=[therapy.breakfast_bolus,therapy.lunch_bolus,therapy.dinner_bolus]
         
                 var basal = pumpSlice[0] * 3 + pumpSlice[1] * 5 + pumpSlice[2] * 4 + pumpSlice[3] * 4 + pumpSlice[4] * 4 + pumpSlice[5] * 4;
                 var bolus = bolusSlice[0] + bolusSlice[1] + bolusSlice[2];
@@ -385,31 +385,57 @@ Page({
         this.updatePlan()
     },
     updatePlan() {
-        var pumpSlice = this.data.oldInsulinPlan.oldPumpSlice;
-        var bolusSlice = this.data.oldInsulinPlan.oldBolusSlice;
+        if (basalInfo.diaTypeIndex==0){
+            var pumpSlice = this.data.newInsulinPlan1.newPumpSlice;
+            var bolusSlice = this.data.newInsulinPlan1.newBolusSlice;
+        }
+        else if (basalInfo.diaTypeIndex==1){
+            var pumpSlice = this.data.newInsulinPlan2.newPumpSlice;
+            var bolusSlice = this.data.newInsulinPlan2.newBolusSlice;
+        }
+
 
         var basal = pumpSlice[0] * 3 + pumpSlice[1] * 5 + pumpSlice[2] * 4 + pumpSlice[3] * 4 + pumpSlice[4] * 4 + pumpSlice[5] * 4;
         var bolus = bolusSlice[0] + bolusSlice[1] + bolusSlice[2];
 
-        this.setData({
-            newInsulinPlan2: {
-                newTDI: basal + bolus, //全天胰岛素总剂量
-                newBasalTDI: basal, //全天基础胰岛素总量
-                newBolusTDI: bolus, //全天餐时胰岛素总量
-                newBasalInject: basal / 24.0, //基础注射率（24小时平均）
-                newPumpSlice: pumpSlice, //六个基础时间段胰岛素注射率
-                newBolusSlice: bolusSlice, //三个餐时胰岛素剂量
-            }
-        })
+        if (basalInfo.diaTypeIndex==0){
+            this.setData({
+                newInsulinPlan1: {
+                    newTDI: basal + bolus, //全天胰岛素总剂量
+                    newBasalTDI: basal, //全天基础胰岛素总量
+                    newBolusTDI: bolus, //全天餐时胰岛素总量
+                    newBasalInject: basal / 24.0, //基础注射率（24小时平均）
+                    newPumpSlice: pumpSlice, //六个基础时间段胰岛素注射率
+                    newBolusSlice: bolusSlice, //三个餐时胰岛素剂量
+                },
+                newInjectPlan1: {
+                    morningBolus: bolusSlice[0], //早餐前（速效）
+                    afternoonBolus: bolusSlice[1], //午餐前（速效）
+                    eveningBolus: bolusSlice[2], //晚餐前（速效）
+                    bedtimeBasal: basal, //睡前（长效）
+                },
+            })
+        }
+        else if (basalInfo.diaTypeIndex==1){
+            this.setData({
+                newInsulinPlan2: {
+                    newTDI: basal + bolus, //全天胰岛素总剂量
+                    newBasalTDI: basal, //全天基础胰岛素总量
+                    newBolusTDI: bolus, //全天餐时胰岛素总量
+                    newBasalInject: basal / 24.0, //基础注射率（24小时平均）
+                    newPumpSlice: pumpSlice, //六个基础时间段胰岛素注射率
+                    newBolusSlice: bolusSlice, //三个餐时胰岛素剂量
+                },
+                newInjectPlan2: {
+                    morningBolus: bolusSlice[0], //早餐前（速效）
+                    afternoonBolus: bolusSlice[1], //午餐前（速效）
+                    eveningBolus: bolusSlice[2], //晚餐前（速效）
+                    bedtimeBasal: basal, //睡前（长效）
+                },
+            })
+        }
 
-        this.setData({
-            newInjectPlan2: {
-                morningBolus: bolusSlice[0], //早餐前（速效）
-                afternoonBolus: bolusSlice[1], //午餐前（速效）
-                eveningBolus: bolusSlice[2], //晚餐前（速效）
-                bedtimeBasal: basal, //睡前（长效）
-            },
-        })
+
     },
     //保存胰岛素方案
     saveTherapy: function () {

@@ -208,8 +208,8 @@
                     <view class="myTableRow">
                         <view class="td-adjust">{{item}}</view>
                         <view class="td-adjust">
-                            <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newPumpSlice[index])}}" data-mode="newInsulinPlan1.newPumpSlice[{{index}}]" bind:change="adjustPlan" step="{{0.1}}" />
-                            <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newPumpSlice[index])}}" data-mode="newInsulinPlan2.newPumpSlice[{{index}}]" bind:change="adjustPlan" step="{{0.1}}" />
+                            <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newPumpSlice[index])}}" data-mode="newInsulinPlan1.newPumpSlice[{{index}}]" bind:change="adjustPlan" step="{{0.1}}"  integer="false" type="digit"/>
+                            <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newPumpSlice[index])}}" data-mode="newInsulinPlan2.newPumpSlice[{{index}}]" bind:change="adjustPlan" step="{{0.1}}" integer="false" type="digit"/>
                         </view>
                     </view>
                 </view>
@@ -228,22 +228,22 @@
                 <view class="myTableRow">
                     <view class="td-adjust">早餐前</view>
                     <view class="td-adjust">
-                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[0])}}" data-mode="newInsulinPlan1.newBolusSlice[0]" bind:change="adjustPlan" step="{{0.1}}" />
-                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[0])}}" data-mode="newInsulinPlan2.newBolusSlice[0]" bind:change="adjustPlan" step="{{0.1}}" />
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[0])}}" data-mode="newInsulinPlan1.newBolusSlice[0]" bind:change="adjustPlan" step="{{0.1}}"  integer="false" type="digit"/>
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[0])}}" data-mode="newInsulinPlan2.newBolusSlice[0]" bind:change="adjustPlan" step="{{0.1}}"  integer="false" type="digit"/>
                     </view>
                 </view>
                 <view class="myTableRow">
                     <view class="td-adjust">午餐前</view>
                     <view class="td-adjust">
-                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[1])}}" data-mode="newInsulinPlan1.newBolusSlice[1]" bind:change="adjustPlan" step="{{0.1}}" />
-                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[1])}}" data-mode="newInsulinPlan2.newBolusSlice[1]" bind:change="adjustPlan" step="{{0.1}}" />
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[1])}}" data-mode="newInsulinPlan1.newBolusSlice[1]" bind:change="adjustPlan" step="{{0.1}}"  integer="false" type="digit"/>
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[1])}}" data-mode="newInsulinPlan2.newBolusSlice[1]" bind:change="adjustPlan" step="{{0.1}}" integer="false" type="digit"/>
                     </view>
                 </view>
                 <view class="myTableRow">
                     <view class="td-adjust">晚餐前</view>
                     <view class="td-adjust">
-                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[2])}}" data-mode="newInsulinPlan1.newBolusSlice[2]" bind:change="adjustPlan" step="{{0.1}}" />
-                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[2])}}" data-mode="newInsulinPlan2.newBolusSlice[2]" bind:change="adjustPlan" step="{{0.1}}" />
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==0}}" theme="outline" value="{{filters.toFix1(newInsulinPlan1.newBolusSlice[2])}}" data-mode="newInsulinPlan1.newBolusSlice[2]" bind:change="adjustPlan" step="{{0.1}}"  integer="false" type="digit"/>
+                        <t-stepper wx:if="{{basalInfo.diaTypeIndex==1}}" theme="outline" value="{{filters.toFix1(newInsulinPlan2.newBolusSlice[2])}}" data-mode="newInsulinPlan2.newBolusSlice[2]" bind:change="adjustPlan" step="{{0.1}}"  integer="false" type="digit"/>
                     </view>
                 </view>
 
